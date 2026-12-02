@@ -1,17 +1,19 @@
 /* ANIME FAN.TV — плеер аниме (pages/player.html). Открывает ЛЮБОЙ тайтл каталога сайта.
  *
  * Откуда берётся видео (только официальные легальные источники):
- *   1) data/player-episodes.json — полные серии с каналов правообладателей; сериал связан с каталогом полем catalogId;
- *   2) data/anime-trailers.json  — официальный трейлер тайтла (AniList → YouTube), если полных серий в открытом доступе нет;
- *   3) иначе — понятное сообщение и ссылки на легальные площадки (список из js/watch-platforms.js).
+ *   1) data/player-episodes.json — серии с каналов правообладателей, у серии может быть несколько озвучек
+ *      (русская озвучка, русские/английские субтитры, английский дубляж…); сериал связан с каталогом полем catalogId;
+ *   2) data/anime-trailers.json  — официальный трейлер тайтла (AniList → YouTube), если серий в открытом доступе нет;
+ *   3) иначе — понятная карточка и ссылки на легальные площадки (список из js/watch-platforms.js).
  *
  * Ссылки на плеер:
  *   player.html?anime=<id из data/anime.json>   — тайтл из каталога (кнопка «Смотреть» на странице тайтла);
  *   player.html?q=<название>                    — найти тайтл по названию (пункт «ANIME FAN.TV» в окне «Где посмотреть»);
- *   player.html?series=<id>&ep=<n>&server=<s1|s2> — сериал из data/player-episodes.json, серия и сервер.
+ *   player.html?series=<id>&ep=<n>&voice=<ru|en…>&server=<s1|s2> — сериал из data/player-episodes.json.
  *
- * Типы серверов: youtube | youtube-nocookie (подставляется ID серии) | video (свой файл: src = .mp4/.webm).
- * Прогресс (последняя серия и сервер каждого тайтла) запоминается в localStorage этого браузера.
+ * Источник серии в озвучке: "ID ролика YouTube" (серверы Server 1/2) | { type: 'video', src } (свой файл .mp4/.webm)
+ *   | { type: 'iframe', src } (встраиваемый плеер: только rutube / VK Видео / OK) | [ серверы… ].
+ * Выбор озвучки запоминается: для каждого тайтла (серия, озвучка, сервер) и общий — «любимая озвучка» для новых тайтлов.
  */
 (function () {
   'use strict';
@@ -22,9 +24,11 @@
     { id: 's1', label: 'Server 1', hint: 'YouTube', type: 'youtube' },
     { id: 's2', label: 'Server 2', hint: 'YouTube без cookie', type: 'youtube-nocookie' }
   ];
+  // встраиваемые плееры, которым разрешено открываться внутри сайта (то же правило — в tools/validate-data.mjs)
+  var IFRAME_OK = /^https:\/\/(rutube\.ru\/play\/embed\/|(vkvideo\.ru|vk\.com)\/video_ext\.php\?|ok\.ru\/videoembed\/)/;
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('apStage'), msg = $('apMessage'), list = $('apEpisodes');
-  var state = { series: null, ep: 0, server: 0, yt: null, video: null, countdown: null, loadTimer: null };
+  var state = { series: null, ep: 0, voice: null, server: 0, yt: null, video: null, countdown: null, loadTimer: null };
   var db = { config: null, trailers: {}, catalog: null, byId: {} };
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -49,7 +53,7 @@
     return ytReady;
   }
 
-  // ───────── каталог (лениво: нужен для поиска и для тайтлов без полных серий) ─────────
+  // ───────── каталог (лениво: нужен для поиска, постеров и описаний) ─────────
   var catalogReady = null;
   function loadCatalog() {
     if (catalogReady) return catalogReady;
@@ -63,7 +67,7 @@
     return catalogReady;
   }
   function curatedFor(catalogId) { return (db.config.series || []).filter(function (s) { return s.catalogId === catalogId; })[0] || null; }
-  // Сериал для любого тайтла каталога: полные серии → трейлер → пустой список с объяснением
+  // Сериал для любого тайтла каталога: серии на сайте → трейлер → пустой список с объяснением
   function seriesFromCatalog(a) {
     var cur = curatedFor(a.id);
     if (cur) return cur;
@@ -73,19 +77,97 @@
       catalogId: a.id,
       title: a.title,
       titleOriginal: a.titleEnglish || a.titleOriginal || '',
-      description: a.synopsis || a.synopsisEn || '',
       poster: a.poster,
       kind: tid ? 'trailer' : 'none',
-      source: tid ? { name: 'AniList → YouTube', url: a.url, note: 'Официальный трейлер, связанный с тайтлом на AniList.' } : null,
-      servers: DEFAULT_SERVERS,
+      voices: [{ id: 'trailer', label: 'Трейлер', short: 'PV', source: { name: 'AniList → YouTube', url: a.url, note: 'Официальный трейлер, связанный с тайтлом на AniList.' } }],
       episodes: tid ? [{ n: 1, title: 'Официальный трейлер', youtube: tid, trailer: true }] : []
     };
   }
 
+  // ───────── озвучки и источники ─────────
+  // Озвучки сериала: [{ id, label, short, lang, source }] — объединяются с готовыми типами из voiceTypes
+  function voicesOf(sr) {
+    if (sr._voices) return sr._voices;
+    var types = (db.config && db.config.voiceTypes) || {};
+    var raw = Array.isArray(sr.voices) && sr.voices.length ? sr.voices : [{ id: 'main', label: 'Оригинал' }];
+    sr._voices = raw.map(function (v) {
+      if (typeof v === 'string') v = { id: v };
+      var t = types[v.id] || {};
+      return {
+        id: v.id,
+        label: v.label || t.label || v.id,
+        short: v.short || t.short || '',
+        lang: v.lang || t.lang || '',
+        source: v.source || t.source || sr.source || null
+      };
+    });
+    return sr._voices;
+  }
+  // Источники серии по озвучкам: { voiceId: источник }. Старый формат (youtube / servers) — это первая озвучка.
+  function tracksOf(ep) {
+    if (!ep) return {};
+    if (ep.voices && typeof ep.voices === 'object') return ep.voices;
+    var first = voicesOf(state.series)[0].id, t = {};
+    t[first] = Array.isArray(ep.servers) && ep.servers.length ? ep.servers : ep.youtube;
+    return t;
+  }
+  function epVoices(ep) {
+    var tr = tracksOf(ep);
+    return voicesOf(state.series).filter(function (v) { return tr[v.id] != null; });
+  }
+  // Какую озвучку включить: желаемая → любимая (общая) → русская → первая доступная
+  function pickVoice(ep, want) {
+    var av = epVoices(ep);
+    if (!av.length) return null;
+    var fav = store('animefantv_voice');
+    var by = function (id) { return av.filter(function (v) { return v.id === id; })[0]; };
+    var ru = av.filter(function (v) { return v.lang === 'ru'; })[0];
+    return (by(want) || by(fav) || ru || av[0]).id;
+  }
+  function episode() { return state.series && state.series.episodes[state.ep]; }
+  function voice() { var ep = episode(); return ep ? epVoices(ep).filter(function (v) { return v.id === state.voice; })[0] || null : null; }
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'плеер'; } }
+  // Серверы текущей серии в текущей озвучке
+  function serversFor(src) {
+    if (src == null) return [];
+    if (Array.isArray(src)) return src;
+    if (typeof src === 'string') src = { type: 'youtube', id: src };
+    if (src.type === 'video') return [{ id: 'file', label: src.label || 'Файл', hint: src.hint || 'видео на сайте', type: 'video', src: src.src, poster: src.poster }];
+    if (src.type === 'iframe') return [{ id: 'embed', label: src.label || 'Плеер', hint: src.hint || host(src.src), type: 'iframe', src: src.src }];
+    var id = src.id || src.videoId;
+    return (state.series.servers || DEFAULT_SERVERS).map(function (s) { return Object.assign({}, s, { videoId: id }); });
+  }
+  function servers() { var ep = episode(); return ep && state.voice ? serversFor(tracksOf(ep)[state.voice]) : []; }
+  function ytIdOf(src) {
+    if (typeof src === 'string') return src;
+    if (Array.isArray(src)) { for (var i = 0; i < src.length; i++) if (src[i].videoId || (src[i].type || '').indexOf('youtube') === 0) return src[i].videoId || src[i].id; return null; }
+    return src && src.type === 'youtube' ? (src.id || src.videoId) : null;
+  }
+  function thumbOf(ep) {
+    var tr = tracksOf(ep), ids = Object.keys(tr);
+    for (var i = 0; i < ids.length; i++) { var y = ytIdOf(tr[ids[i]]); if (y) return y; }
+    return null;
+  }
+  function watchUrl() {
+    var s = servers()[state.server] || {};
+    if (s.type === 'video' || s.type === 'iframe') return s.src;
+    return 'https://www.youtube.com/watch?v=' + encodeURIComponent(s.videoId || s.id || '');
+  }
+
   // ───────── сообщения поверх плеера ─────────
-  function showMessage(title, text, actions) {
+  function showMessage(title, text, actions, opts) {
+    opts = opts || {};
     msg.replaceChildren();
-    msg.append(el('b', null, title), el('p', null, text));
+    msg.className = 'ap-msg' + (opts.card ? ' is-card' : '');
+    var body = msg;
+    if (opts.card) {
+      var card = el('div', 'ap-card');
+      if (opts.poster) { var p = el('img', 'ap-card-poster'); p.src = opts.poster; p.alt = ''; card.appendChild(p); }
+      body = el('div', 'ap-card-body');
+      card.appendChild(body);
+      msg.appendChild(card);
+    }
+    body.append(el('b', null, title), el('p', null, text));
     if (actions && actions.length) {
       var row = el('div', 'ap-msg-actions');
       actions.forEach(function (a) {
@@ -93,33 +175,23 @@
         if (a.href) { b.href = a.href; b.target = '_blank'; b.rel = 'noopener noreferrer'; } else { b.type = 'button'; b.addEventListener('click', a.onClick); }
         row.appendChild(b);
       });
-      msg.appendChild(row);
+      body.appendChild(row);
     }
     msg.hidden = false;
   }
   function hideMessage() { msg.hidden = true; msg.replaceChildren(); }
   var pickAction = { label: 'Выбрать другое аниме', onClick: function () { focusPicker(); } };
 
-  // ───────── источники ─────────
-  function episode() { return state.series.episodes[state.ep]; }
-  function servers() {
-    var ep = episode();
-    if (!ep) return [];
-    if (Array.isArray(ep.servers) && ep.servers.length) return ep.servers;
-    return (state.series.servers || DEFAULT_SERVERS).map(function (s) { return Object.assign({}, s, { videoId: ep.youtube }); });
-  }
-  function watchUrl() {
-    var s = servers()[state.server] || {};
-    var id = s.videoId || s.id || (episode() || {}).youtube;
-    return s.type === 'video' ? s.src : 'https://www.youtube.com/watch?v=' + encodeURIComponent(id || '');
-  }
   function errorActions() {
     var acts = [];
     var n = servers().length;
     if (n > 1) acts.push({ label: 'Переключить на ' + servers()[(state.server + 1) % n].label, primary: true, onClick: function () { selectServer((state.server + 1) % n, true); } });
+    var other = epVoices(episode()).filter(function (v) { return v.id !== state.voice; })[0];
+    if (other) acts.push({ label: 'Озвучка: ' + other.label, primary: n < 2, onClick: function () { selectVoice(other.id); } });
     if (state.ep + 1 < state.series.episodes.length) acts.push({ label: 'Следующая серия', onClick: function () { selectEpisode(state.ep + 1, true); } });
     acts.push(pickAction);
-    acts.push({ label: 'Открыть на YouTube ↗', href: watchUrl() });
+    var s = servers()[state.server] || {};
+    acts.push({ label: (s.type === 'video' ? 'Открыть файл' : s.type === 'iframe' ? 'Открыть на ' + host(s.src) : 'Открыть на YouTube') + ' ↗', href: watchUrl() });
     return acts;
   }
   var YT_ERRORS = {
@@ -142,7 +214,7 @@
     stage.classList.remove('is-loading');
   }
 
-  // Запустить текущую серию на текущем сервере (startAt — секунды, autoplay — сразу играть)
+  // Запустить текущую серию в текущей озвучке на текущем сервере (startAt — секунды, autoplay — сразу играть)
   function play(startAt, autoplay) {
     destroyPlayers();
     hideMessage();
@@ -150,25 +222,26 @@
     if (!episode()) {
       showPoster();
       showMessage('Видео для «' + state.series.title + '» пока нет',
-        'Полных серий и официального трейлера в открытом доступе нет. Ниже — легальные площадки, где можно посмотреть тайтл, или выберите другое аниме.',
-        [Object.assign({}, pickAction, { primary: true })]);
+        'Серий и официального трейлера в открытом доступе нет. Тайтл можно посмотреть легально на площадках под плеером — или выберите другое аниме.',
+        [Object.assign({}, pickAction, { primary: true })], { card: true, poster: posterOf(state.series) });
       return;
     }
     var s = servers()[state.server];
     if (!s) { showMessage('Нет источника', 'Для этой серии не задан ни один сервер.', errorActions()); return; }
     if (s.type === 'video') return playFile(s, startAt, autoplay);
-    var host = s.type === 'youtube-nocookie' ? 'https://www.youtube-nocookie.com' : 'https://www.youtube.com';
+    if (s.type === 'iframe') return playEmbed(s);
+    var ytHost = s.type === 'youtube-nocookie' ? 'https://www.youtube-nocookie.com' : 'https://www.youtube.com';
     var holder = el('div', 'ap-frame');
     stage.appendChild(holder);
     stage.classList.add('is-loading');
-    // если API или ролик не отвечают — не «висим», а предлагаем другой сервер
+    // если API или ролик не отвечают — не «висим», а предлагаем другой сервер или озвучку
     state.loadTimer = setTimeout(function () {
       stage.classList.remove('is-loading');
       showMessage('Видео не загрузилось', 'Источник не ответил за 15 секунд — возможно, его блокирует сеть или браузер.', errorActions());
     }, 15000);
     loadYouTubeApi().then(function (YT) {
       state.yt = new YT.Player(holder, {
-        host: host,
+        host: ytHost,
         videoId: s.videoId || s.id,
         width: '100%',
         height: '100%',
@@ -180,7 +253,7 @@
             if (autoplay) { try { e.target.playVideo(); } catch (err) {} }
           },
           onStateChange: function (e) {
-            if (e.data === YT.PlayerState.PLAYING) { clearTimeout(state.loadTimer); stage.classList.remove('is-loading'); hideMessage(); remember(); }
+            if (e.data === YT.PlayerState.PLAYING) { clearTimeout(state.loadTimer); stage.classList.remove('is-loading'); hideMessage(); $('apTag').hidden = true; remember(); }
             if (e.data === YT.PlayerState.ENDED) onEnded();
           },
           onError: function (e) {
@@ -197,11 +270,13 @@
     });
   }
 
+  function posterOf(sr) { return sr.poster || (db.byId[sr.catalogId] || {}).poster || ''; }
   function showPoster() {
-    if (!state.series.poster) return;
+    var src = posterOf(state.series);
+    if (!src) return;
     var img = el('img', 'ap-poster-bg');
     img.alt = '';
-    img.src = state.series.poster;
+    img.src = src;
     stage.appendChild(img);
   }
 
@@ -213,11 +288,24 @@
     v.src = s.src;
     if (s.poster) v.poster = s.poster;
     v.addEventListener('loadedmetadata', function () { if (startAt) v.currentTime = startAt; if (autoplay) v.play().catch(function () {}); });
-    v.addEventListener('playing', remember);
+    v.addEventListener('playing', function () { $('apTag').hidden = true; remember(); });
     v.addEventListener('ended', onEnded);
     v.addEventListener('error', function () { showMessage('Файл не загрузился', 'Видеофайл недоступен или его формат не поддерживается браузером.', errorActions()); });
     stage.appendChild(v);
     state.video = v;
+  }
+
+  // Встраиваемый плеер площадки (rutube / VK Видео / OK): позицию и конец серии он сайту не сообщает
+  function playEmbed(s) {
+    if (!IFRAME_OK.test(s.src || '')) { showMessage('Источник не разрешён', 'Встраивать можно только плееры rutube, VK Видео и OK.', errorActions()); return; }
+    var f = el('iframe', 'ap-embed');
+    f.src = s.src;
+    f.title = state.series.title + ' — ' + (voice() || {}).label;
+    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    stage.appendChild(f);
+    remember();
   }
 
   function currentTime() {
@@ -245,7 +333,7 @@
   }
   function cancelCountdown() { clearInterval(state.countdown); state.countdown = null; }
 
-  // ───────── выбор тайтла, серии и сервера ─────────
+  // ───────── выбор тайтла, серии, озвучки и сервера ─────────
   function openSeries(series, opts) {
     opts = opts || {};
     state.series = series;
@@ -253,14 +341,17 @@
     try { saved = JSON.parse(store('animefantv_' + series.id) || '{}') || {}; } catch (e) {}
     var idx = opts.ep ? series.episodes.findIndex(function (e) { return e.n === opts.ep; }) : -1;
     state.ep = idx >= 0 ? idx : (saved.ep >= 0 && saved.ep < series.episodes.length ? saved.ep : 0);
+    state.voice = pickVoice(episode(), opts.voice || saved.voice);
     var sIdx = opts.server ? servers().findIndex(function (s) { return s.id === opts.server; }) : -1;
-    state.server = sIdx >= 0 ? sIdx : (saved.server >= 0 && saved.server < Math.max(1, servers().length) ? saved.server : 0);
+    var keep = opts.voice == null && saved.voice === state.voice;   // сервер из памяти — только для той же озвучки
+    state.server = sIdx >= 0 ? sIdx : (keep && saved.server >= 0 && saved.server < servers().length ? saved.server : 0);
     buildList();
     renderPicker($('apPickInput').value);
     play(0, !!opts.autoplay);
     if (!opts.keepUrl) remember(true);
     var active = list.children[state.ep];
     if (active && active.scrollIntoView && state.ep > 2) active.scrollIntoView({ block: 'nearest' });
+    if (series.catalogId && !db.byId[series.catalogId]) loadCatalog().then(function () { if (state.series === series) { fillMeta(); if (!episode()) play(0, false); } });
   }
   function openCatalogTitle(id, autoplay) {
     var cur = curatedFor(id);
@@ -274,7 +365,9 @@
   function selectEpisode(i, autoplay) {
     if (i < 0 || i >= state.series.episodes.length) return;
     state.ep = i;
-    if (state.server >= servers().length) state.server = 0;
+    var was = state.voice;
+    state.voice = pickVoice(episode(), was);
+    if (state.voice !== was || state.server >= servers().length) state.server = 0;
     play(0, autoplay);
     var item = list.children[i];
     if (item && item.scrollIntoView) item.scrollIntoView({ block: 'nearest' });
@@ -285,16 +378,26 @@
     state.server = i;
     play(t, true);
   }
+  // Сменить озвучку той же серии: продолжаем с того же места, выбор запоминаем как «любимый»
+  function selectVoice(id) {
+    if (id === state.voice || !epVoices(episode()).some(function (v) { return v.id === id; })) return;
+    var t = currentTime();
+    state.voice = id;
+    state.server = 0;
+    store('animefantv_voice', id);
+    play(t, true);
+  }
 
   function remember(urlOnly) {
     if (!state.series) return;
-    if (!urlOnly && episode()) store('animefantv_' + state.series.id, JSON.stringify({ ep: state.ep, server: state.server }));
+    if (!urlOnly && episode()) store('animefantv_' + state.series.id, JSON.stringify({ ep: state.ep, voice: state.voice, server: state.server }));
     var u = new URL(location.href);
-    ['series', 'anime', 'q', 'ep', 'server'].forEach(function (k) { u.searchParams.delete(k); });
+    ['series', 'anime', 'q', 'ep', 'voice', 'server'].forEach(function (k) { u.searchParams.delete(k); });
     if (String(state.series.id).indexOf('cat-') === 0) u.searchParams.set('anime', state.series.catalogId);
     else {
       u.searchParams.set('series', state.series.id);
       if (episode()) u.searchParams.set('ep', String(episode().n));
+      if (state.voice) u.searchParams.set('voice', state.voice);
       u.searchParams.set('server', (servers()[state.server] || {}).id || String(state.server + 1));
     }
     history.replaceState(null, '', u.pathname + u.search);
@@ -302,41 +405,70 @@
 
   // ───────── интерфейс ─────────
   function pad(n) { return String(n).padStart(2, '0'); }
+  function chipButton(cls, label, hint, pressed, onClick) {
+    var b = el('button', cls, label);
+    b.type = 'button';
+    if (hint) { b.appendChild(el('small', null, hint)); b.title = label + ' — ' + hint; }
+    b.setAttribute('aria-pressed', String(pressed));
+    b.addEventListener('click', onClick);
+    return b;
+  }
   function updateUi() {
-    var ep = episode(), sr = state.series;
+    var ep = episode(), sr = state.series, v = voice();
     $('apEpTitle').textContent = !ep ? 'Видео пока нет' : (ep.trailer ? 'Официальный трейлер' : 'Серия ' + pad(ep.n) + (ep.title && ep.title !== 'Серия ' + ep.n ? ': ' + ep.title : ''));
     $('apSeries').textContent = sr.title;
     $('apOriginal').textContent = sr.titleOriginal || '';
     $('apPrev').disabled = !ep || state.ep === 0;
     $('apNext').disabled = !ep || state.ep + 1 >= sr.episodes.length;
+    var s = servers()[state.server] || {};
     $('apYoutube').hidden = !ep;
-    if (ep) $('apYoutube').href = watchUrl();
+    if (ep) { $('apYoutube').href = watchUrl(); $('apYoutube').textContent = (s.type === 'video' ? 'Файл' : s.type === 'iframe' ? host(s.src) : 'YouTube') + ' ↗'; }
+
+    // озвучка
+    var vb = $('apVoices'), vrow = $('apVoiceRow');
+    vb.replaceChildren();
+    var av = ep && !ep.trailer ? epVoices(ep) : [];
+    vrow.hidden = !av.length;
+    av.forEach(function (x) {
+      var b = chipButton('ap-voice' + (x.lang === 'ru' ? ' is-ru' : ''), x.label, x.source ? x.source.name : '', x.id === state.voice, function () { selectVoice(x.id); });
+      if (x.short) b.insertBefore(el('i', 'ap-voice-tag', x.short), b.firstChild);
+      vb.appendChild(b);
+    });
+    // сервер
     var sv = $('apServers');
     sv.replaceChildren();
-    servers().forEach(function (s, i) {
-      var b = el('button', 'ap-server', s.label);
-      b.type = 'button';
-      if (s.hint) { b.appendChild(el('small', null, s.hint)); b.title = s.hint; }
-      b.setAttribute('aria-pressed', String(i === state.server));
-      b.addEventListener('click', function () { selectServer(i, true); });
-      sv.appendChild(b);
-    });
+    var list_ = servers();
+    $('apServerRow').hidden = !ep || list_.length < 1;
+    list_.forEach(function (x, i) { sv.appendChild(chipButton('ap-server', x.label, x.hint, i === state.server, function () { selectServer(i, true); })); });
+
+    // метка в углу экрана
+    var tag = $('apTag');
+    tag.hidden = !ep;
+    tag.className = 'ap-tag' + (ep && ep.trailer ? ' is-trailer' : v && v.lang === 'ru' ? ' is-ru' : '');
+    tag.textContent = !ep ? '' : ep.trailer ? 'ТРЕЙЛЕР' : v ? (v.short || v.label) : '';
+    if (!tag.textContent) tag.hidden = true;
+
     Array.prototype.forEach.call(list.children, function (li, i) {
       li.classList.toggle('is-active', i === state.ep);
       var b = li.querySelector('button');
       if (b) b.setAttribute('aria-current', i === state.ep ? 'true' : 'false');
     });
     renderStatus();
+    renderSource();
   }
 
-  // Статус тайтла: полные серии / только трейлер / видео нет + легальные площадки и страница тайтла
+  // Статус тайтла: серии на сайте / только трейлер / видео нет + легальные площадки и страница тайтла
   function renderStatus() {
     var sr = state.series, box = $('apStatus');
     box.replaceChildren();
     var full = sr.episodes.some(function (e) { return !e.trailer; });
     box.className = 'ap-status ' + (full ? 'is-full' : sr.episodes.length ? 'is-trailer' : 'is-none');
-    box.appendChild(el('b', null, full ? '▶ Полные серии: ' + sr.episodes.length : sr.episodes.length ? '🎞 Только официальный трейлер' : '⛔ Видео в открытом доступе нет'));
-    if (!full) box.appendChild(el('span', null, 'Полные серии этого тайтла правообладатели бесплатно не выкладывали — смотрите их легально:'));
+    var head = full ? '▶ Серий на сайте: ' + sr.episodes.length : sr.episodes.length ? '🎞 Только официальный трейлер' : '⛔ Видео в открытом доступе нет';
+    box.appendChild(el('b', null, head));
+    if (full) {
+      var vv = voicesOf(sr).map(function (x) { return x.label; }).join(' · ');
+      box.appendChild(el('span', null, 'Озвучки: ' + vv + '. Продолжение — легально на площадках:'));
+    } else box.appendChild(el('span', null, 'Серии этого тайтла правообладатели бесплатно не выкладывали — смотрите их легально:'));
     var links = el('div', 'ap-status-links');
     platformsFor(sr).forEach(function (p) {
       var a = el('a', 'ap-chip', p.name);
@@ -352,6 +484,16 @@
     }
     box.appendChild(links);
   }
+  function renderSource() {
+    var v = voice(), src = (v && v.source) || state.series.source, box = $('apSource');
+    box.replaceChildren();
+    if (!src || !episode()) return;
+    var a = el('a', null, src.name + ' ↗');
+    a.href = src.playlist || src.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    box.append('Источник' + (v && v.id !== 'trailer' && v.id !== 'main' ? ' («' + v.label + '»)' : '') + ': ', a, '. ' + (src.note || ''));
+  }
   function platformsFor(sr) {
     var all = window.WATCH_PLATFORMS || [];
     var a = db.byId[sr.catalogId] || {};
@@ -362,6 +504,10 @@
       return { name: p.name, url: p.url.replace('{q}', encodeURIComponent(q)) };
     });
   }
+  function fillMeta() {
+    var sr = state.series, a = db.byId[sr.catalogId] || {};
+    $('apDesc').textContent = sr.description || a.synopsis || a.synopsisEn || '';
+  }
 
   function buildList() {
     var sr = state.series;
@@ -371,40 +517,53 @@
       var b = el('button', 'ap-ep-btn');
       b.type = 'button';
       var thumb = el('span', 'ap-thumb');
-      if (ep.youtube) {
+      var yt = thumbOf(ep);
+      if (yt) {
         var img = new Image();
         img.alt = '';
         img.loading = 'lazy';
         img.decoding = 'async';
-        img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(ep.youtube) + '/mqdefault.jpg';
+        img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(yt) + '/mqdefault.jpg';
         thumb.appendChild(img);
       }
       thumb.appendChild(el('span', 'ap-thumb-n', ep.trailer ? 'PV' : pad(ep.n)));
       var txt = el('span', 'ap-ep-text');
       txt.append(el('b', null, ep.trailer ? 'Трейлер' : 'Серия ' + pad(ep.n)), el('small', null, ep.title || sr.titleOriginal || sr.title));
+      if (!ep.trailer) {
+        var tags = el('span', 'ap-ep-voices');
+        epVoices(ep).forEach(function (v) { tags.appendChild(el('i', v.lang === 'ru' ? 'is-ru' : '', v.short || v.label)); });
+        txt.appendChild(tags);
+      }
       b.append(thumb, txt);
       b.addEventListener('click', function () { selectEpisode(i, true); });
       li.appendChild(b);
       list.appendChild(li);
     });
     if (!sr.episodes.length) list.appendChild(el('li', 'ap-empty', 'Видео для этого тайтла пока нет.'));
-    $('apCount').textContent = sr.episodes.some(function (e) { return !e.trailer; }) ? sr.episodes.length + ' серий' : (sr.episodes.length ? 'трейлер' : '—');
-    $('apSource').replaceChildren();
-    if (sr.source) {
-      var a = el('a', null, sr.source.name + ' ↗');
-      a.href = sr.source.playlist || sr.source.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      $('apSource').append('Источник: ', a, '. ' + (sr.source.note || ''));
-    }
-    $('apDesc').textContent = sr.description || '';
+    var full = sr.episodes.some(function (e) { return !e.trailer; });
+    $('apCount').textContent = full ? sr.episodes.length + ' ' + plural(sr.episodes.length, 'серия', 'серии', 'серий') : (sr.episodes.length ? 'трейлер' : '—');
+    fillMeta();
   }
+  function plural(n, one, few, many) { var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; }
 
-  // ───────── выбор аниме: поиск по всему каталогу ─────────
-  function badge(id) {
+  // ───────── выбор аниме: поиск по всему каталогу, группы по наличию видео ─────────
+  function ruKind(s) {
+    var vs = voicesOf(s);
+    if (vs.some(function (v) { return v.lang === 'ru' && !/sub/.test(v.id); })) return 'dub';
+    if (vs.some(function (v) { return v.lang === 'ru'; })) return 'sub';
+    return '';
+  }
+  function badges(id) {
     var cur = curatedFor(id);
-    if (cur) return cur.episodes.length > 1 ? cur.episodes.length + ' серий' : '1 серия';
-    return db.trailers[id] ? 'трейлер' : 'нет видео';
+    if (cur) {
+      var n = cur.episodes.length, out = [{ cls: 'is-full', text: n + ' ' + plural(n, 'серия', 'серии', 'серий') }];
+      var rk = ruKind(cur);
+      if (rk) out.push({ cls: 'is-ru', text: rk === 'dub' ? 'RU озвучка' : 'RU субтитры' });
+      var others = voicesOf(cur).filter(function (v) { return v.lang !== 'ru'; }).map(function (v) { return v.short; }).filter(Boolean);
+      if (others.length) out.push({ cls: 'is-voice', text: others.join(' · ') });
+      return out;
+    }
+    return [db.trailers[id] ? { cls: 'is-trailer', text: 'трейлер' } : { cls: 'is-none', text: 'нет видео' }];
   }
   function pickItem(id, title, sub, poster) {
     var li = el('li', 'ap-pick-item' + (state.series && state.series.catalogId === id ? ' is-active' : ''));
@@ -413,39 +572,65 @@
     var img = el('span', 'ap-pick-poster');
     if (poster) { var i = new Image(); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; i.src = poster; img.appendChild(i); }
     var t = el('span', 'ap-pick-text');
-    var bd = badge(id);
-    t.append(el('b', null, title), el('small', null, sub || ''), el('em', 'ap-badge is-' + (bd === 'трейлер' ? 'trailer' : bd === 'нет видео' ? 'none' : 'full'), bd));
+    var bd = el('span', 'ap-badges');
+    badges(id).forEach(function (x) { bd.appendChild(el('em', 'ap-badge ' + x.cls, x.text)); });
+    t.append(el('b', null, title), el('small', null, sub || ''), bd);
     b.append(img, t);
     b.addEventListener('click', function () { openCatalogTitle(id, true); if (window.matchMedia('(max-width: 1000px)').matches) $('apStage').scrollIntoView({ block: 'start' }); });
     li.appendChild(b);
     return li;
   }
+  function groupHead(box, text, count) {
+    var h = el('li', 'ap-pick-group', text);
+    if (count != null) h.appendChild(el('span', null, String(count)));
+    box.appendChild(h);
+  }
+  function curatedItem(s) {
+    var a = db.byId[s.catalogId] || {};
+    return pickItem(s.catalogId, s.title, [s.titleOriginal, a.year].filter(Boolean).join(' · '), a.poster);
+  }
   function renderPicker(query) {
     var box = $('apPickList');
     if (!box) return;
-    box.replaceChildren();
     var q = norm(query);
     if (!q) {
-      // без запроса — тайтлы с полными сериями
-      (db.config.series || []).forEach(function (s) {
-        if (!s.catalogId) return;
-        var a = db.byId[s.catalogId] || {};
-        box.appendChild(pickItem(s.catalogId, s.title, s.titleOriginal, a.poster));
+      // без запроса — тайтлы с сериями: сначала русская озвучка, потом русские субтитры, потом остальные
+      box.replaceChildren();
+      var all = (db.config.series || []).filter(function (s) { return s.catalogId; });
+      var groups = [['dub', 'Русская озвучка'], ['sub', 'Русские субтитры'], ['', 'Другие языки']];
+      groups.forEach(function (g) {
+        var items = all.filter(function (s) { return ruKind(s) === g[0]; }).sort(function (x, y) { return y.episodes.length - x.episodes.length; });
+        if (!items.length) return;
+        groupHead(box, g[1], items.length);
+        items.forEach(function (s) { box.appendChild(curatedItem(s)); });
       });
-      $('apPickHint').textContent = 'С полными сериями. Начните вводить название — поиск по всему каталогу (' + (db.catalog ? db.catalog.length : '1000+') + ' тайтлов).';
+      $('apPickHint').textContent = 'Тайтлы с сериями на сайте (' + all.length + '). Начните вводить название — поиск по всему каталогу (' + (db.catalog ? db.catalog.length : '1000+') + ' тайтлов).';
       return;
     }
     loadCatalog().then(function (cat) {
       if (norm($('apPickInput').value) !== q) return;    // пользователь уже ввёл другое
       var words = q.split(' ');
       var found = cat.filter(function (c) { return words.every(function (w) { return c.key.indexOf(w) !== -1; }); })
-        .sort(function (x, y) {
-          var rank = function (c) { return (curatedFor(c.a.id) ? 0 : db.trailers[c.a.id] ? 1 : 2) * 1e9 - (c.a.popularity || 0); };
-          return rank(x) - rank(y);
-        }).slice(0, 40);
+        .sort(function (x, y) { return (y.a.popularity || 0) - (x.a.popularity || 0); });
+      var full = found.filter(function (c) { return curatedFor(c.a.id); });
+      var trl = found.filter(function (c) { return !curatedFor(c.a.id) && db.trailers[c.a.id]; });
+      var none = found.filter(function (c) { return !curatedFor(c.a.id) && !db.trailers[c.a.id]; });
+      var item = function (c) { return pickItem(c.a.id, c.a.title, [c.a.titleEnglish || c.a.titleOriginal, c.a.year].filter(Boolean).join(' · '), c.a.poster); };
       box.replaceChildren();
-      found.forEach(function (c) { box.appendChild(pickItem(c.a.id, c.a.title, [c.a.titleEnglish || c.a.titleOriginal, c.a.year].filter(Boolean).join(' · '), c.a.poster)); });
-      $('apPickHint').textContent = found.length ? 'Найдено: ' + found.length + (found.length === 40 ? '+' : '') : 'Ничего не найдено — попробуйте другое написание.';
+      if (full.length) { groupHead(box, 'Серии на сайте', full.length); full.forEach(function (c) { box.appendChild(item(c)); }); }
+      if (trl.length) { groupHead(box, 'Официальные трейлеры', trl.length); trl.slice(0, 30).forEach(function (c) { box.appendChild(item(c)); }); }
+      if (none.length) {
+        groupHead(box, 'Без видео — только легальные площадки', none.length);
+        var more = el('li', 'ap-pick-more');
+        var mb = el('button', 'ap-btn', 'Показать (' + Math.min(none.length, 20) + ')');
+        mb.type = 'button';
+        mb.addEventListener('click', function () { more.replaceWith.apply(more, none.slice(0, 20).map(item)); });
+        more.appendChild(mb);
+        // если других результатов нет — сразу показываем
+        if (!full.length && !trl.length) none.slice(0, 20).forEach(function (c) { box.appendChild(item(c)); });
+        else box.appendChild(more);
+      }
+      $('apPickHint').textContent = found.length ? 'Найдено: ' + found.length + ' · с сериями: ' + full.length + ' · с трейлером: ' + trl.length : 'Ничего не найдено — попробуйте другое написание.';
     });
   }
   function focusPicker() {
@@ -458,7 +643,7 @@
     db.config = config || { series: [] };
     db.trailers = (trailers && trailers.trailers) || {};
     var q = new URLSearchParams(location.search);
-    var p = { series: q.get('series'), anime: q.get('anime'), q: q.get('q'), ep: parseInt(q.get('ep'), 10) || 0, server: q.get('server') };
+    var p = { series: q.get('series'), anime: q.get('anime'), q: q.get('q'), ep: parseInt(q.get('ep'), 10) || 0, voice: q.get('voice'), server: q.get('server') };
     var all = db.config.series || [];
     loadCatalog().then(function () { renderPicker($('apPickInput').value); });
     if (p.anime) return openCatalogTitle(p.anime, false);
@@ -475,15 +660,20 @@
     }
     var s = all.filter(function (x) { return x.id === p.series; })[0] || all[0];
     if (!s) { showMessage('Серий пока нет', 'Добавьте сериал в data/player-episodes.json или выберите аниме из каталога.', [pickAction]); return; }
-    openSeries(s, { ep: p.ep, server: p.server, keepUrl: !p.series });
+    openSeries(s, { ep: p.ep, voice: p.voice, server: p.server, keepUrl: !p.series });
   }
 
   // Публичный интерфейс (для расширений и проверки)
   window.AnimeFanTV = {
-    state: function () { return state.series ? { series: state.series.id, catalogId: state.series.catalogId || null, ep: episode() ? episode().n : null, trailer: !!(episode() || {}).trailer, server: (servers()[state.server] || {}).id || null, time: currentTime() } : null; },
+    state: function () {
+      if (!state.series) return null;
+      var s = servers()[state.server] || {};
+      return { series: state.series.id, catalogId: state.series.catalogId || null, ep: episode() ? episode().n : null, trailer: !!(episode() || {}).trailer, voice: state.voice, voices: episode() ? epVoices(episode()).map(function (v) { return v.id; }) : [], server: s.id || null, type: s.type || null, time: currentTime() };
+    },
     seek: function (t) { try { if (state.yt && state.yt.seekTo) state.yt.seekTo(t, true); else if (state.video) state.video.currentTime = t; } catch (e) {} },
     duration: function () { try { return state.yt && state.yt.getDuration ? state.yt.getDuration() : (state.video ? state.video.duration : 0); } catch (e) { return 0; } },
     episode: function (n) { var i = state.series.episodes.findIndex(function (e) { return e.n === n; }); if (i >= 0) selectEpisode(i, true); },
+    voice: function (id) { selectVoice(id); },
     open: function (catalogId) { return openCatalogTitle(catalogId, true); }
   };
 

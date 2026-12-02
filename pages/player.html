@@ -42,11 +42,19 @@
     <main class="ap-main">
       <div class="ap-screen">
         <div class="ap-stage" id="apStage" aria-label="Видеоплеер"></div>
+        <span class="ap-tag" id="apTag" hidden></span>
         <div class="ap-msg" id="apMessage" role="status" hidden></div>
       </div>
 
       <div class="ap-bar">
-        <div class="ap-servers" id="apServers" role="group" aria-label="Источник видео"></div>
+        <div class="ap-row" id="apVoiceRow" hidden>
+          <span class="ap-row-label" id="apVoiceLabel">Озвучка</span>
+          <div class="ap-voices" id="apVoices" role="group" aria-labelledby="apVoiceLabel"></div>
+        </div>
+        <div class="ap-row" id="apServerRow">
+          <span class="ap-row-label" id="apServerLabel">Сервер</span>
+          <div class="ap-servers" id="apServers" role="group" aria-labelledby="apServerLabel"></div>
+        </div>
         <div class="ap-nav">
           <button type="button" class="ap-btn" id="apPrev">← Пред.</button>
           <button type="button" class="ap-btn" id="apNext">След. →</button>

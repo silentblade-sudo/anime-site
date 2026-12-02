@@ -134,33 +134,80 @@ function checkPlayer(pl, ids) {
   const f = 'player-episodes.json';
   if (!pl) return;
   if (!Array.isArray(pl.series) || !pl.series.length) { err(f, 'нет массива series'); return; }
-  const TYPES = ['youtube', 'youtube-nocookie', 'video'];
+  const TYPES = ['youtube', 'youtube-nocookie', 'video', 'iframe'];
   const YT = /^[\w-]{11}$/;
+  // встраиваемые плееры, разрешённые на сайте (то же правило — IFRAME_OK в js/anime-player.js)
+  const IFRAME_OK = /^https:\/\/(rutube\.ru\/play\/embed\/|(vkvideo\.ru|vk\.com)\/video_ext\.php\?|ok\.ru\/videoembed\/)/;
+  const FILE_OK = /^(https:\/\/|\.\.\/|\/)/;
+  const types = pl.voiceTypes || {};
+  if (typeof types !== 'object' || Array.isArray(types)) err(f, 'voiceTypes — объект { id: { label, short, lang } }');
+  for (const [id, t] of Object.entries(types)) {
+    if (!/^[a-z0-9-]+$/.test(id)) err(f, `voiceTypes: id «${id}» — латиница, цифры и дефис`);
+    if (!isStr(t.label)) err(f, `voiceTypes.${id}: нет label`);
+  }
+  // один сервер: youtube/youtube-nocookie с ID | video с файлом | iframe с разрешённым плеером
+  const checkServer = (at, sv) => {
+    if (!TYPES.includes(sv.type)) { err(f, `${at}: неизвестный тип сервера «${sv.type}»`); return; }
+    if (sv.type === 'video' && !(isStr(sv.src) && FILE_OK.test(sv.src))) err(f, `${at}: video.src — https-ссылка или путь сайта`);
+    if (sv.type === 'iframe' && !(isStr(sv.src) && IFRAME_OK.test(sv.src))) err(f, `${at}: iframe.src — только https://rutube.ru/play/embed/…, vkvideo.ru|vk.com/video_ext.php?…, ok.ru/videoembed/…`);
+    if (sv.type.startsWith('youtube') && !YT.test(sv.id || sv.videoId || '')) err(f, `${at}: у сервера ${sv.label || ''} нет ID ролика (11 символов)`);
+  };
+  // источник серии в озвучке: "ID YouTube" | { type, … } | [серверы]
+  const checkSource = (at, src) => {
+    if (typeof src === 'string') { if (!YT.test(src)) err(f, `${at}: ID ролика YouTube — 11 символов`); return; }
+    if (Array.isArray(src)) { if (!src.length) err(f, `${at}: пустой список серверов`); src.forEach((sv, i) => { if (!isStr(sv.id)) err(f, `${at}, сервер ${i + 1}: нет id`); checkServer(at, sv); }); return; }
+    if (src && typeof src === 'object') { checkServer(at, src.type === 'youtube' && !src.id ? { ...src, id: src.videoId } : src); return; }
+    err(f, `${at}: источник — ID YouTube, { type: "video" | "iframe", src } или список серверов`);
+  };
   const linked = new Set();
+  const seriesIds = new Set();
   for (const s of pl.series) {
     const name = `сериал «${s.id || '?'}»`;
+    if (seriesIds.has(s.id)) err(f, `${name}: id повторяется`);
+    seriesIds.add(s.id);
     if (s.catalogId != null && !ids.has(s.catalogId)) err(f, `${name}: catalogId «${s.catalogId}» нет в data/anime.json`);
     if (s.catalogId) { if (linked.has(s.catalogId)) err(f, `${name}: тайтл ${s.catalogId} уже связан с другим сериалом`); linked.add(s.catalogId); }
     if (!isStr(s.id) || !/^[a-z0-9-]+$/.test(s.id)) err(f, `${name}: id — латиница, цифры и дефис`);
     if (!isStr(s.title)) err(f, `${name}: нет title`);
     if (!Array.isArray(s.episodes) || !s.episodes.length) { err(f, `${name}: нет episodes`); continue; }
     (s.servers || []).forEach((sv) => { if (!['youtube', 'youtube-nocookie'].includes(sv.type)) err(f, `${name}: сервер сериала ${sv.label} — тип youtube или youtube-nocookie`); });
+    // озвучки сериала
+    const voiceIds = [];
+    if (s.voices != null) {
+      if (!Array.isArray(s.voices) || !s.voices.length) err(f, `${name}: voices — непустой массив`);
+      else s.voices.forEach((v) => {
+        const id = typeof v === 'string' ? v : v && v.id;
+        if (!isStr(id) || !/^[a-z0-9-]+$/.test(id)) { err(f, `${name}: у озвучки нет id (латиница, цифры, дефис)`); return; }
+        if (voiceIds.includes(id)) err(f, `${name}: озвучка «${id}» повторяется`);
+        voiceIds.push(id);
+        if (!types[id] && !(v && isStr(v.label))) err(f, `${name}: озвучка «${id}» — нет в voiceTypes, задайте label`);
+        if (v && v.source && !(isStr(v.source.name) && isStr(v.source.url) && v.source.url.startsWith('https://'))) err(f, `${name}: у озвучки «${id}» source — { name, url: https://… }`);
+      });
+    }
+    const used = new Set();
     const seen = new Set();
     s.episodes.forEach((e) => {
       const at = `${name}, серия ${e.n}`;
       if (!isInt(e.n) || e.n < 1) err(f, `${at}: n — номер серии от 1`);
       if (seen.has(e.n)) err(f, `${at}: номер повторяется`);
       seen.add(e.n);
+      if (e.voices != null) {
+        if (typeof e.voices !== 'object' || Array.isArray(e.voices) || !Object.keys(e.voices).length) { err(f, `${at}: voices — объект { озвучка: источник }`); return; }
+        if (!voiceIds.length) err(f, `${at}: у серии есть voices, а у сериала нет списка voices`);
+        for (const [vid, src] of Object.entries(e.voices)) {
+          if (voiceIds.length && !voiceIds.includes(vid)) err(f, `${at}: озвучки «${vid}» нет в voices сериала`);
+          used.add(vid);
+          checkSource(`${at} [${vid}]`, src);
+        }
+        return;
+      }
+      // старый формат: youtube / servers — первая озвучка сериала
+      if (voiceIds[0]) used.add(voiceIds[0]);
       if (e.youtube != null && !YT.test(e.youtube)) err(f, `${at}: youtube — ID ролика из 11 символов`);
-      if (Array.isArray(e.servers)) {
-        e.servers.forEach((sv) => {
-          if (!TYPES.includes(sv.type)) err(f, `${at}: неизвестный тип сервера «${sv.type}»`);
-          if (sv.type === 'video' && !(isStr(sv.src) && /^(https:\/\/|\.\.\/|\/)/.test(sv.src))) err(f, `${at}: video.src — https-ссылка или путь сайта`);
-          if (sv.type !== 'video' && !YT.test(sv.id || sv.videoId || '')) err(f, `${at}: у сервера ${sv.label} нет ID ролика`);
-        });
-      } else if (!e.youtube) err(f, `${at}: нужен youtube или servers`);
-      else if (!(s.servers || []).length) err(f, `${at}: у сериала нет servers для поля youtube`);
+      if (Array.isArray(e.servers)) e.servers.forEach((sv) => checkServer(at, sv));
+      else if (!e.youtube) err(f, `${at}: нужен voices, youtube или servers`);
     });
+    voiceIds.filter((v) => !used.has(v)).forEach((v) => warn(f, `${name}: озвучка «${v}» не используется ни в одной серии`));
   }
 }
 
@@ -193,7 +240,11 @@ async function main() {
   console.log(`• data/: ${files.join(', ')}`);
   if (s && Array.isArray(s.ongoing)) console.log(`• расписание от ${s.generatedAt}: онгоингов ${s.ongoing.length}, премьер ${(s.premieres || []).length}, продолжений ${(s.sequels || []).length}`);
   if (parsed['anime-trailers.json']) console.log(`• трейлеров для плеера: ${Object.keys(parsed['anime-trailers.json'].trailers || {}).length} из ${ids.size} тайтлов`);
-  if (parsed['player-episodes.json']) console.log(`• плеер ANIME FAN.TV: ${(parsed['player-episodes.json'].series || []).map((s) => s.id + ' — ' + (s.episodes || []).length + ' серий').join(', ')}`);
+  if (parsed['player-episodes.json']) {
+    const ser = parsed['player-episodes.json'].series || [];
+    const ru = ser.filter((s) => (s.voices || []).some((v) => ((parsed['player-episodes.json'].voiceTypes || {})[typeof v === 'string' ? v : v.id] || v).lang === 'ru'));
+    console.log(`• плеер ANIME FAN.TV: тайтлов с сериями ${ser.length} (с русской озвучкой/субтитрами ${ru.length}), серий ${ser.reduce((n, s) => n + (s.episodes || []).length, 0)}`);
+  }
   if (parsed['site-events.json']) console.log(`• событий сайта: ${(parsed['site-events.json'].events || []).length}`);
   warnings.forEach((w) => console.log('⚠️ ', w));
   errors.forEach((e) => console.error('❌', e));
