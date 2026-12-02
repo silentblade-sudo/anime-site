@@ -1,0 +1,93 @@
+{
+ "about": "Серии для плеера ANIME FAN.TV (pages/player.html, js/anime-player.js). Только официальные легальные источники, у которых разрешён показ на других сайтах (проверяется тестом встраивания, а не только oEmbed). Новая серия — новый объект в episodes: { n, title, youtube } (ID ролика с официального канала) или { n, servers: [...] } со своими источниками. Серверы сериала задаются в servers: type = youtube | youtube-nocookie (подставляется ID серии из поля youtube) или video (свой файл: src = .mp4/.webm). Проверка: node tools/validate-data.mjs",
+ "updatedAt": "2026-12-02",
+ "series": [
+  {
+   "id": "sonic-x",
+   "title": "Соник Икс",
+   "titleOriginal": "Sonic X",
+   "description": "Аниме-сериал студии TMS Entertainment (2003): Соник и его друзья после «Хаос-контроля» оказываются в мире людей и пытаются вернуться домой, а доктор Эггман не сдаётся. Полные серии с английским дубляжом.",
+   "source": {
+    "name": "Anime! on TMS Official Channel",
+    "url": "https://www.youtube.com/@AnimeonTMSOfficialChannel",
+    "note": "Официально и бесплатно на YouTube-канале правообладателя TMS Entertainment; показ на сайтах разрешён. В отдельных странах YouTube может ограничивать доступ."
+   },
+   "servers": [
+    {
+     "id": "s1",
+     "label": "Server 1",
+     "hint": "YouTube",
+     "type": "youtube"
+    },
+    {
+     "id": "s2",
+     "label": "Server 2",
+     "hint": "YouTube без cookie",
+     "type": "youtube-nocookie"
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Chaos Control Freaks",
+     "youtube": "9CGih4gMRlk"
+    },
+    {
+     "n": 2,
+     "title": "Sonic to the Rescue",
+     "youtube": "aBgPO32-ka0"
+    },
+    {
+     "n": 3,
+     "title": "Missile Wrist Rampage",
+     "youtube": "PzifMBqaEvU"
+    },
+    {
+     "n": 4,
+     "title": "Chaos Emerald Chaos",
+     "youtube": "BNi7ZoeJOOE"
+    },
+    {
+     "n": 5,
+     "title": "Cracking Knuckles",
+     "youtube": "qBsRxGQhDKs"
+    },
+    {
+     "n": 6,
+     "title": "Techno Teacher",
+     "youtube": "ZDygQeO9jzo"
+    },
+    {
+     "n": 7,
+     "title": "Party Hardly",
+     "youtube": "7tB2LgOx8fA"
+    },
+    {
+     "n": 8,
+     "title": "Satellite Swindle",
+     "youtube": "9KYeihPwS7Q"
+    },
+    {
+     "n": 9,
+     "title": "The Last Resort",
+     "youtube": "ZcYxdLTcGvA"
+    },
+    {
+     "n": 10,
+     "title": "Unfair Ball",
+     "youtube": "VwYQ0DnPjWI"
+    },
+    {
+     "n": 11,
+     "title": "Fly Spy",
+     "youtube": "FTMUZlg7WEg"
+    },
+    {
+     "n": 12,
+     "title": "Beating Eggman Part 1",
+     "youtube": "EbmRA75fF6Y"
+    }
+   ]
+  }
+ ]
+}

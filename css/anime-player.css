@@ -1,0 +1,156 @@
+/* ANIME FAN.TV — страница плеера (pages/player.html, js/anime-player.js).
+   Шапка и футер сайта — из css/games.css; здесь только плеер и список серий. */
+
+.ap-wrap {
+  flex: 1;
+  width: min(1600px, calc(100% - 48px));
+  margin: 24px auto 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 22px;
+  align-items: start;
+}
+.ap-brand { margin: 0 0 4px; font: 700 13px 'Orbitron', sans-serif; letter-spacing: 0.2em; color: var(--glow); }
+.ap-brand span { color: #fff; }
+
+/* ───────── экран ───────── */
+.ap-main { min-width: 0; display: grid; gap: 14px; }
+.ap-screen {
+  position: relative;
+  width: 100%;
+  max-width: calc((100vh - 120px) * 16 / 9);   /* целиком помещается по высоте окна */
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(255, 36, 64, 0.35);
+  border-radius: 14px;
+  background: #000;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
+}
+.ap-stage, .ap-stage > *, .ap-stage iframe, .ap-video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ap-video { background: #000; object-fit: contain; }
+.ap-stage.is-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--glow);
+  border-radius: 50%;
+  animation: ap-spin 0.9s linear infinite;
+  pointer-events: none;
+}
+@keyframes ap-spin { to { transform: rotate(360deg); } }
+.ap-msg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  background: rgba(8, 3, 5, 0.9);
+  text-align: center;
+  color: var(--text);
+}
+.ap-msg[hidden] { display: none; }
+.ap-msg b { font-size: 19px; color: #fff; }
+.ap-msg p { max-width: 520px; margin: 0; color: var(--muted); }
+.ap-msg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+
+/* ───────── панель управления под экраном ───────── */
+.ap-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.ap-servers, .ap-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ap-server, .ap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 36, 64, 0.4);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font: 600 14px 'Roboto', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.ap-server small { font-weight: 400; font-size: 11.5px; color: var(--muted); }
+.ap-server:hover, .ap-btn:hover { background: rgba(255, 36, 64, 0.16); }
+.ap-server[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+.ap-server[aria-pressed="true"] small { color: #ffd6dc; }
+.ap-btn.is-primary { background: var(--red); border-color: var(--red); }
+.ap-btn:disabled { opacity: 0.4; cursor: default; }
+.ap-auto { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.ap-auto input { width: 18px; height: 18px; accent-color: var(--glow); }
+
+/* ───────── о серии ───────── */
+.ap-info { padding: 16px 18px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--panel); }
+.ap-info h1 { margin: 0; font: 700 clamp(20px, 2.4vw, 26px)/1.25 'Orbitron', 'Roboto', sans-serif; color: #fff; }
+.ap-info h2 { margin: 6px 0 0; font-size: 16px; font-weight: 600; color: var(--g-accent-2, #ff8a99); }
+.ap-info .ap-orig { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+.ap-info p { margin: 10px 0 0; color: #e3d4d6; }
+.ap-source { font-size: 13.5px; color: var(--muted) !important; }
+.ap-source a, .ap-info a { color: var(--glow); }
+
+/* ───────── список серий ───────── */
+.ap-side { border: 1px solid var(--line-soft); border-radius: 12px; background: var(--panel); overflow: hidden; position: sticky; top: 12px; }
+.ap-side-head { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); font: 700 13px 'Orbitron', sans-serif; letter-spacing: 0.12em; color: #fff; }
+.ap-side-head span { font: 500 12.5px 'Roboto', sans-serif; letter-spacing: 0; color: var(--muted); }
+.ap-list { list-style: none; margin: 0; padding: 6px; max-height: calc(100vh - 140px); overflow-y: auto; overscroll-behavior: contain; }
+.ap-ep-btn {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ap-ep-btn:hover { background: rgba(255, 36, 64, 0.1); }
+.ap-ep.is-active .ap-ep-btn { border-color: var(--red); background: rgba(200, 16, 46, 0.18); }
+.ap-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 7px; background: #120709; }
+.ap-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ap-thumb-n { position: absolute; right: 4px; bottom: 4px; padding: 0 6px; border-radius: 4px; background: rgba(0, 0, 0, 0.75); font: 700 11px/1.6 'Orbitron', sans-serif; color: #fff; }
+.ap-ep-text b { display: block; font-size: 14px; color: #fff; }
+.ap-ep-text small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--muted); }
+.ap-ep.is-active .ap-ep-text b { color: var(--glow); }
+
+/* ───────── адаптивность ───────── */
+@media (max-width: 1000px) {
+  .ap-wrap { grid-template-columns: 1fr; }
+  .ap-side { position: static; }
+  .ap-list { max-height: 420px; }
+}
+@media (max-width: 640px) {
+  .ap-wrap { width: calc(100% - 24px); margin: 14px auto 30px; gap: 14px; }
+  .ap-screen { max-width: none; border-radius: 10px; }
+  .ap-bar { padding: 10px; }
+  .ap-servers, .ap-nav { width: 100%; }
+  .ap-server { flex: 1 1 0; }
+  .ap-nav .ap-btn { flex: 1 1 auto; }
+  .ap-ep-btn { grid-template-columns: 96px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .ap-stage.is-loading::after { animation: none; } }

@@ -129,6 +129,38 @@ async function checkSiteEvents(se) {
   }
 }
 
+// ───────── серии плеера ANIME FAN.TV ─────────
+function checkPlayer(pl) {
+  const f = 'player-episodes.json';
+  if (!pl) return;
+  if (!Array.isArray(pl.series) || !pl.series.length) { err(f, 'нет массива series'); return; }
+  const TYPES = ['youtube', 'youtube-nocookie', 'video'];
+  const YT = /^[\w-]{11}$/;
+  for (const s of pl.series) {
+    const name = `сериал «${s.id || '?'}»`;
+    if (!isStr(s.id) || !/^[a-z0-9-]+$/.test(s.id)) err(f, `${name}: id — латиница, цифры и дефис`);
+    if (!isStr(s.title)) err(f, `${name}: нет title`);
+    if (!Array.isArray(s.episodes) || !s.episodes.length) { err(f, `${name}: нет episodes`); continue; }
+    (s.servers || []).forEach((sv) => { if (!['youtube', 'youtube-nocookie'].includes(sv.type)) err(f, `${name}: сервер сериала ${sv.label} — тип youtube или youtube-nocookie`); });
+    const seen = new Set();
+    s.episodes.forEach((e) => {
+      const at = `${name}, серия ${e.n}`;
+      if (!isInt(e.n) || e.n < 1) err(f, `${at}: n — номер серии от 1`);
+      if (seen.has(e.n)) err(f, `${at}: номер повторяется`);
+      seen.add(e.n);
+      if (e.youtube != null && !YT.test(e.youtube)) err(f, `${at}: youtube — ID ролика из 11 символов`);
+      if (Array.isArray(e.servers)) {
+        e.servers.forEach((sv) => {
+          if (!TYPES.includes(sv.type)) err(f, `${at}: неизвестный тип сервера «${sv.type}»`);
+          if (sv.type === 'video' && !(isStr(sv.src) && /^(https:\/\/|\.\.\/|\/)/.test(sv.src))) err(f, `${at}: video.src — https-ссылка или путь сайта`);
+          if (sv.type !== 'video' && !YT.test(sv.id || sv.videoId || '')) err(f, `${at}: у сервера ${sv.label} нет ID ролика`);
+        });
+      } else if (!e.youtube) err(f, `${at}: нужен youtube или servers`);
+      else if (!(s.servers || []).length) err(f, `${at}: у сериала нет servers для поля youtube`);
+    });
+  }
+}
+
 async function main() {
   const files = (await readdir(DATA)).filter((n) => n.endsWith('.json'));
   const parsed = {};
@@ -137,11 +169,13 @@ async function main() {
   checkSynonyms(parsed['anime-synonyms.json'], ids);
   checkSchedule(parsed['schedule.json'], ids);
   await checkSiteEvents(parsed['site-events.json']);
+  checkPlayer(parsed['player-episodes.json']);
   if (!parsed['schedule.json']) err('schedule.json', 'нужен для «Графика выхода» и ленты уведомлений');
 
   const s = parsed['schedule.json'];
   console.log(`• data/: ${files.join(', ')}`);
   if (s && Array.isArray(s.ongoing)) console.log(`• расписание от ${s.generatedAt}: онгоингов ${s.ongoing.length}, премьер ${(s.premieres || []).length}, продолжений ${(s.sequels || []).length}`);
+  if (parsed['player-episodes.json']) console.log(`• плеер ANIME FAN.TV: ${(parsed['player-episodes.json'].series || []).map((s) => s.id + ' — ' + (s.episodes || []).length + ' серий').join(', ')}`);
   if (parsed['site-events.json']) console.log(`• событий сайта: ${(parsed['site-events.json'].events || []).length}`);
   warnings.forEach((w) => console.log('⚠️ ', w));
   errors.forEach((e) => console.error('❌', e));

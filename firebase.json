@@ -26,7 +26,7 @@
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
       },
       {
-        "source": "data/@(schedule|site-events).json",
+        "source": "data/@(schedule|site-events|player-episodes).json",
         "headers": [
           { "key": "Cache-Control", "value": "no-cache" },
           { "key": "Content-Type", "value": "application/json; charset=utf-8" }
