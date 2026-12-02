@@ -134,30 +134,44 @@ function checkPlayer(pl, ids) {
   const f = 'player-episodes.json';
   if (!pl) return;
   if (!Array.isArray(pl.series) || !pl.series.length) { err(f, 'нет массива series'); return; }
-  const TYPES = ['youtube', 'youtube-nocookie', 'video', 'iframe'];
+  // Проверяется только структура: внешние сайты, плееры и хосты НЕ ограничиваются
+  const TYPES = ['youtube', 'youtube-nocookie', 'video', 'hls', 'iframe'];
+  const KINDS = ['dub', 'sub', 'orig'];
   const YT = /^[\w-]{11}$/;
-  // встраиваемые плееры, разрешённые на сайте (то же правило — IFRAME_OK в js/anime-player.js)
-  const IFRAME_OK = /^https:\/\/(rutube\.ru\/play\/embed\/|(vkvideo\.ru|vk\.com)\/video_ext\.php\?|ok\.ru\/videoembed\/)/;
-  const FILE_OK = /^(https:\/\/|\.\.\/|\/)/;
+  const urlOf = (u) => { try { return new URL(u, 'https://site.local/pages/'); } catch { return null; } };
+  const isLink = (u) => isStr(u) && !/\s/.test(u) && !!urlOf(u) && /^(https?:\/\/|\/|\.\.?\/)/.test(u);
+  const httpWarn = (at, u) => { if (/^http:\/\//.test(u)) warn(f, `${at}: ссылка http:// — на https-сайте браузер её заблокирует, нужна https://`); };
   const types = pl.voiceTypes || {};
-  if (typeof types !== 'object' || Array.isArray(types)) err(f, 'voiceTypes — объект { id: { label, short, lang } }');
+  if (typeof types !== 'object' || Array.isArray(types)) err(f, 'voiceTypes — объект { id: { label, short, lang, kind } }');
   for (const [id, t] of Object.entries(types)) {
     if (!/^[a-z0-9-]+$/.test(id)) err(f, `voiceTypes: id «${id}» — латиница, цифры и дефис`);
     if (!isStr(t.label)) err(f, `voiceTypes.${id}: нет label`);
+    if (t.kind != null && !KINDS.includes(t.kind)) err(f, `voiceTypes.${id}: kind — ${KINDS.join(' | ')}`);
   }
-  // один сервер: youtube/youtube-nocookie с ID | video с файлом | iframe с разрешённым плеером
+  // один сервер: youtube с ID | video/hls со ссылкой на файл или поток | iframe со ссылкой на плеер любого сайта
   const checkServer = (at, sv) => {
-    if (!TYPES.includes(sv.type)) { err(f, `${at}: неизвестный тип сервера «${sv.type}»`); return; }
-    if (sv.type === 'video' && !(isStr(sv.src) && FILE_OK.test(sv.src))) err(f, `${at}: video.src — https-ссылка или путь сайта`);
-    if (sv.type === 'iframe' && !(isStr(sv.src) && IFRAME_OK.test(sv.src))) err(f, `${at}: iframe.src — только https://rutube.ru/play/embed/…, vkvideo.ru|vk.com/video_ext.php?…, ok.ru/videoembed/…`);
-    if (sv.type.startsWith('youtube') && !YT.test(sv.id || sv.videoId || '')) err(f, `${at}: у сервера ${sv.label || ''} нет ID ролика (11 символов)`);
+    if (!sv || typeof sv !== 'object') { err(f, `${at}: сервер — объект { type, … }`); return; }
+    if (!TYPES.includes(sv.type)) { err(f, `${at}: неизвестный тип «${sv.type}» (можно: ${TYPES.join(', ')})`); return; }
+    if (sv.type.startsWith('youtube')) { if (!YT.test(sv.id || sv.videoId || '')) err(f, `${at}: у сервера ${sv.label || ''} нет ID ролика YouTube (11 символов)`); return; }
+    if (!isLink(sv.src)) { err(f, `${at}: ${sv.type}.src — ссылка (https://…) или путь сайта (../video/…)`); return; }
+    httpWarn(at, sv.src);
+    if (sv.type === 'iframe' && !/^https?:\/\//.test(sv.src)) err(f, `${at}: iframe.src — полная ссылка на плеер (https://…)`);
+    if (sv.subtitles != null) {
+      if (!Array.isArray(sv.subtitles)) err(f, `${at}: subtitles — массив [{ src, lang, label }]`);
+      else sv.subtitles.forEach((t, i) => { if (!t || !isLink(t.src)) err(f, `${at}: subtitles[${i}].src — ссылка на .vtt`); });
+    }
   };
   // источник серии в озвучке: "ID YouTube" | { type, … } | [серверы]
   const checkSource = (at, src) => {
-    if (typeof src === 'string') { if (!YT.test(src)) err(f, `${at}: ID ролика YouTube — 11 символов`); return; }
-    if (Array.isArray(src)) { if (!src.length) err(f, `${at}: пустой список серверов`); src.forEach((sv, i) => { if (!isStr(sv.id)) err(f, `${at}, сервер ${i + 1}: нет id`); checkServer(at, sv); }); return; }
+    if (typeof src === 'string') { if (!YT.test(src)) err(f, `${at}: строка — это ID ролика YouTube (11 символов); для других ссылок — { "type": "video" | "iframe", "src": … }`); return; }
+    if (Array.isArray(src)) {
+      if (!src.length) err(f, `${at}: пустой список серверов`);
+      const sid = new Set();
+      src.forEach((sv, i) => { if (!isStr(sv && sv.id)) err(f, `${at}, сервер ${i + 1}: нет id`); else if (sid.has(sv.id)) err(f, `${at}: id сервера «${sv.id}» повторяется`); else sid.add(sv.id); checkServer(`${at}, сервер ${(sv && sv.id) || i + 1}`, sv); });
+      return;
+    }
     if (src && typeof src === 'object') { checkServer(at, src.type === 'youtube' && !src.id ? { ...src, id: src.videoId } : src); return; }
-    err(f, `${at}: источник — ID YouTube, { type: "video" | "iframe", src } или список серверов`);
+    err(f, `${at}: источник — ID YouTube, { type: "video" | "hls" | "iframe", src } или список серверов`);
   };
   const linked = new Set();
   const seriesIds = new Set();
@@ -170,7 +184,8 @@ function checkPlayer(pl, ids) {
     if (!isStr(s.id) || !/^[a-z0-9-]+$/.test(s.id)) err(f, `${name}: id — латиница, цифры и дефис`);
     if (!isStr(s.title)) err(f, `${name}: нет title`);
     if (!Array.isArray(s.episodes) || !s.episodes.length) { err(f, `${name}: нет episodes`); continue; }
-    (s.servers || []).forEach((sv) => { if (!['youtube', 'youtube-nocookie'].includes(sv.type)) err(f, `${name}: сервер сериала ${sv.label} — тип youtube или youtube-nocookie`); });
+    // servers сериала — шаблоны для строковых ID YouTube (Server 1 / Server 2)
+    (s.servers || []).forEach((sv) => { if (!['youtube', 'youtube-nocookie'].includes(sv.type)) err(f, `${name}: servers сериала — шаблоны YouTube (youtube | youtube-nocookie); другие источники задаются в voices серии`); });
     // озвучки сериала
     const voiceIds = [];
     if (s.voices != null) {
@@ -181,7 +196,7 @@ function checkPlayer(pl, ids) {
         if (voiceIds.includes(id)) err(f, `${name}: озвучка «${id}» повторяется`);
         voiceIds.push(id);
         if (!types[id] && !(v && isStr(v.label))) err(f, `${name}: озвучка «${id}» — нет в voiceTypes, задайте label`);
-        if (v && v.source && !(isStr(v.source.name) && isStr(v.source.url) && v.source.url.startsWith('https://'))) err(f, `${name}: у озвучки «${id}» source — { name, url: https://… }`);
+        if (v && v.source && !(isStr(v.source.name) && isLink(v.source.url))) err(f, `${name}: у озвучки «${id}» source — { name, url }`);
       });
     }
     const used = new Set();

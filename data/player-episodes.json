@@ -1,31 +1,84 @@
 {
- "about": "Серии для плеера ANIME FAN.TV (pages/player.html, js/anime-player.js). Только официальные легальные источники с разрешённым показом на других сайтах (проверяйте тестом встраивания, а не только oEmbed: ошибка 150 = показ запрещён). voiceTypes — готовые озвучки/дорожки: id → { label, short, lang }. Сериал: { id, catalogId (id из data/anime.json), title, titleOriginal, description, voices: [{ id, source }], episodes }. Порядок voices = порядок кнопок «Озвучка»; первая — по умолчанию. Серия: { n, title, voices: { <voiceId>: <источник> } }. Источник: \"ID ролика YouTube\" (11 символов; серверы Server 1/2 подставятся сами) | { \"type\": \"video\", \"src\": \"https://….mp4\" или \"../video/….mp4\" } (свой файл) | { \"type\": \"iframe\", \"src\": \"https://rutube.ru/play/embed/…\" } (только rutube.ru/play/embed, vkvideo.ru|vk.com/video_ext.php, ok.ru/videoembed) | [ { id, label, type, … }, … ] (свои серверы). Старый формат { n, title, youtube } тоже работает — это первая озвучка сериала. Проверка: node tools/validate-data.mjs",
- "updatedAt": "2026-12-02",
+ "about": "Серии для плеера ANIME FAN.TV (pages/player.html, js/anime-player.js). voiceTypes — озвучки и дорожки: id → { label, short (метка на кнопке), lang (ru|en|ja…), kind (dub|sub|orig) }; новые озвучки добавляются сюда же (или прямо в voices сериала с label). Сериал: { id, catalogId (id из data/anime.json), title, titleOriginal, description, voices: [{ id, label?, source?: { name, url } }], servers?, episodes }. Порядок voices = порядок кнопок «Озвучка». Серия: { n, title, voices: { <id озвучки>: <источник> } }. Источник: \"ID ролика YouTube\" (11 символов) | { \"type\": \"video\", \"src\": \"https://….mp4|.webm|.m3u8\" или \"../video/….mp4\", \"subtitles\"?: [{ \"src\": \"….vtt\", \"lang\": \"ru\", \"label\": \"Русские\" }] } | { \"type\": \"hls\", \"src\": \"…\" } (поток без .m3u8 в ссылке) | { \"type\": \"iframe\", \"src\": \"https://…\" } (встраиваемый плеер любого сайта) | [ { \"id\": \"s1\", \"label\": \"Сервер 1\", \"type\": …, \"src\"|\"id\": … }, … ] (несколько серверов одной озвучки). Старый формат { n, title, youtube } тоже работает — это первая озвучка сериала. Проверка структуры: node tools/validate-data.mjs (внешние хосты не ограничиваются).",
+ "updatedAt": "2026-12-03",
  "voiceTypes": {
+  "anilibria": {
+   "label": "AniLibria",
+   "short": "AniLibria",
+   "lang": "ru",
+   "kind": "dub"
+  },
+  "dreamcast": {
+   "label": "Dream Cast",
+   "short": "Dream Cast",
+   "lang": "ru",
+   "kind": "dub"
+  },
+  "anidub": {
+   "label": "AniDub",
+   "short": "AniDub",
+   "lang": "ru",
+   "kind": "dub"
+  },
+  "studioband": {
+   "label": "StudioBand",
+   "short": "StudioBand",
+   "lang": "ru",
+   "kind": "dub"
+  },
+  "animevost": {
+   "label": "AnimeVost",
+   "short": "AnimeVost",
+   "lang": "ru",
+   "kind": "dub"
+  },
+  "sovetromantica": {
+   "label": "SovetRomantica",
+   "short": "SR",
+   "lang": "ru",
+   "kind": "dub"
+  },
+  "jam": {
+   "label": "JAM",
+   "short": "JAM",
+   "lang": "ru",
+   "kind": "dub"
+  },
   "ru": {
    "label": "Русская озвучка",
    "short": "RU",
-   "lang": "ru"
+   "lang": "ru",
+   "kind": "dub"
   },
   "ru-sub": {
    "label": "Японская + рус. субтитры",
    "short": "RU SUB",
-   "lang": "ru"
+   "lang": "ru",
+   "kind": "sub"
   },
   "en": {
    "label": "Английский дубляж",
    "short": "EN",
-   "lang": "en"
+   "lang": "en",
+   "kind": "dub"
   },
   "ja-en": {
    "label": "Японская + англ. субтитры",
    "short": "EN SUB",
-   "lang": "ja"
+   "lang": "ja",
+   "kind": "sub"
   },
   "ja-zh": {
    "label": "Японская + кит. субтитры",
    "short": "JP",
-   "lang": "ja"
+   "lang": "ja",
+   "kind": "sub"
+  },
+  "ja": {
+   "label": "Японская (оригинал)",
+   "short": "JP",
+   "lang": "ja",
+   "kind": "orig"
   }
  },
  "series": [

@@ -1,8 +1,8 @@
 /* ANIME FAN.TV — плеер аниме (pages/player.html). Открывает ЛЮБОЙ тайтл каталога сайта.
  *
- * Откуда берётся видео (только официальные легальные источники):
- *   1) data/player-episodes.json — серии с каналов правообладателей, у серии может быть несколько озвучек
- *      (русская озвучка, русские/английские субтитры, английский дубляж…); сериал связан с каталогом полем catalogId;
+ * Откуда берётся видео:
+ *   1) data/player-episodes.json — серии с любыми озвучками и источниками: официальные каналы (Crunchyroll Россия, TMS,
+ *      Ani-One), озвучки AniLibria, Dream Cast, AniDub, StudioBand и др., субтитры; сериал связан с каталогом полем catalogId;
  *   2) data/anime-trailers.json  — официальный трейлер тайтла (AniList → YouTube), если серий в открытом доступе нет;
  *   3) иначе — понятная карточка и ссылки на легальные площадки (список из js/watch-platforms.js).
  *
@@ -11,9 +11,13 @@
  *   player.html?q=<название>                    — найти тайтл по названию (пункт «ANIME FAN.TV» в окне «Где посмотреть»);
  *   player.html?series=<id>&ep=<n>&voice=<ru|en…>&server=<s1|s2> — сериал из data/player-episodes.json.
  *
- * Источник серии в озвучке: "ID ролика YouTube" (серверы Server 1/2) | { type: 'video', src } (свой файл .mp4/.webm)
- *   | { type: 'iframe', src } (встраиваемый плеер: только rutube / VK Видео / OK) | [ серверы… ].
- * Выбор озвучки запоминается: для каждого тайтла (серия, озвучка, сервер) и общий — «любимая озвучка» для новых тайтлов.
+ * Источник серии в озвучке: "ID ролика YouTube" (серверы Server 1/2)
+ *   | { type: 'video', src }  — прямая ссылка на файл или поток: .mp4 / .webm / .m3u8 (HLS — через hls.js);
+ *   | { type: 'hls', src }    — HLS-поток, если у ссылки нет расширения .m3u8;
+ *   | { type: 'iframe', src } — встраиваемый плеер любого видеохостинга (https);
+ *   | { type: 'youtube', id } | [ серверы… ] — несколько серверов одной озвучки.
+ * У файла/потока можно задать subtitles: [{ src: '….vtt', lang, label, default }].
+ * Запоминается: для каждого тайтла серия, озвучка, сервер и позиция просмотра; общий выбор — «любимая озвучка» для новых тайтлов.
  */
 (function () {
   'use strict';
@@ -24,11 +28,13 @@
     { id: 's1', label: 'Server 1', hint: 'YouTube', type: 'youtube' },
     { id: 's2', label: 'Server 2', hint: 'YouTube без cookie', type: 'youtube-nocookie' }
   ];
-  // встраиваемые плееры, которым разрешено открываться внутри сайта (то же правило — в tools/validate-data.mjs)
-  var IFRAME_OK = /^https:\/\/(rutube\.ru\/play\/embed\/|(vkvideo\.ru|vk\.com)\/video_ext\.php\?|ok\.ru\/videoembed\/)/;
+  // HLS (.m3u8) в Chrome/Firefox играется через hls.js — грузится только когда нужен
+  var HLS_JS = 'https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.20/hls.min.js';
+  var HLS_SRI = 'sha384-V5ruNBgmYcC3SJRUQeNykAAAgde5gOFq/Hu0CZj7bygDP0yRIhkvX8+w0u/7mRvr';
+  var isHls = function (s) { return s.type === 'hls' || /\.m3u8(\?|#|$)/i.test(s.src || ''); };
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('apStage'), msg = $('apMessage'), list = $('apEpisodes');
-  var state = { series: null, ep: 0, voice: null, server: 0, yt: null, video: null, countdown: null, loadTimer: null };
+  var state = { series: null, ep: 0, voice: null, server: 0, yt: null, video: null, hls: null, countdown: null, loadTimer: null, saveTimer: null };
   var db = { config: null, trailers: {}, catalog: null, byId: {} };
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -98,6 +104,7 @@
         label: v.label || t.label || v.id,
         short: v.short || t.short || '',
         lang: v.lang || t.lang || '',
+        kind: v.kind || t.kind || (/sub/.test(v.id) ? 'sub' : 'dub'),
         source: v.source || t.source || sr.source || null
       };
     });
@@ -126,14 +133,14 @@
   }
   function episode() { return state.series && state.series.episodes[state.ep]; }
   function voice() { var ep = episode(); return ep ? epVoices(ep).filter(function (v) { return v.id === state.voice; })[0] || null : null; }
-  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'плеер'; } }
+  function host(u) { try { var h = new URL(u, location.href); return h.origin === location.origin ? 'на сайте' : h.hostname.replace(/^www\./, ''); } catch (e) { return 'плеер'; } }
   // Серверы текущей серии в текущей озвучке
   function serversFor(src) {
     if (src == null) return [];
     if (Array.isArray(src)) return src;
     if (typeof src === 'string') src = { type: 'youtube', id: src };
-    if (src.type === 'video') return [{ id: 'file', label: src.label || 'Файл', hint: src.hint || 'видео на сайте', type: 'video', src: src.src, poster: src.poster }];
-    if (src.type === 'iframe') return [{ id: 'embed', label: src.label || 'Плеер', hint: src.hint || host(src.src), type: 'iframe', src: src.src }];
+    if (src.type === 'video' || src.type === 'hls') return [Object.assign({ id: 'file', label: src.label || (isHls(src) ? 'Поток' : 'Файл'), hint: src.hint || (isHls(src) ? 'HLS · ' : '') + host(src.src) }, src)];
+    if (src.type === 'iframe') return [Object.assign({ id: 'embed', label: src.label || 'Плеер', hint: src.hint || host(src.src) }, src)];
     var id = src.id || src.videoId;
     return (state.series.servers || DEFAULT_SERVERS).map(function (s) { return Object.assign({}, s, { videoId: id }); });
   }
@@ -150,7 +157,7 @@
   }
   function watchUrl() {
     var s = servers()[state.server] || {};
-    if (s.type === 'video' || s.type === 'iframe') return s.src;
+    if (s.type === 'video' || s.type === 'hls' || s.type === 'iframe') return s.src;
     return 'https://www.youtube.com/watch?v=' + encodeURIComponent(s.videoId || s.id || '');
   }
 
@@ -191,7 +198,7 @@
     if (state.ep + 1 < state.series.episodes.length) acts.push({ label: 'Следующая серия', onClick: function () { selectEpisode(state.ep + 1, true); } });
     acts.push(pickAction);
     var s = servers()[state.server] || {};
-    acts.push({ label: (s.type === 'video' ? 'Открыть файл' : s.type === 'iframe' ? 'Открыть на ' + host(s.src) : 'Открыть на YouTube') + ' ↗', href: watchUrl() });
+    acts.push({ label: (s.type === 'video' || s.type === 'hls' ? 'Открыть ссылку' : s.type === 'iframe' ? 'Открыть на ' + host(s.src) : 'Открыть на YouTube') + ' ↗', href: watchUrl() });
     return acts;
   }
   var YT_ERRORS = {
@@ -208,6 +215,8 @@
     cancelCountdown();
     if (state.yt && state.yt.destroy) { try { state.yt.destroy(); } catch (e) {} }
     state.yt = null;
+    clearInterval(state.saveTimer);
+    if (state.hls) { try { state.hls.destroy(); } catch (e) {} state.hls = null; }
     if (state.video) { state.video.pause(); state.video.removeAttribute('src'); state.video.load(); }
     state.video = null;
     stage.replaceChildren();
@@ -228,8 +237,8 @@
     }
     var s = servers()[state.server];
     if (!s) { showMessage('Нет источника', 'Для этой серии не задан ни один сервер.', errorActions()); return; }
-    if (s.type === 'video') return playFile(s, startAt, autoplay);
-    if (s.type === 'iframe') return playEmbed(s);
+    if (s.type === 'video' || s.type === 'hls') return playFile(s, startAt, autoplay);
+    if (s.type === 'iframe') return playEmbed(s, startAt);
     var ytHost = s.type === 'youtube-nocookie' ? 'https://www.youtube-nocookie.com' : 'https://www.youtube.com';
     var holder = el('div', 'ap-frame');
     stage.appendChild(holder);
@@ -253,8 +262,8 @@
             if (autoplay) { try { e.target.playVideo(); } catch (err) {} }
           },
           onStateChange: function (e) {
-            if (e.data === YT.PlayerState.PLAYING) { clearTimeout(state.loadTimer); stage.classList.remove('is-loading'); hideMessage(); $('apTag').hidden = true; remember(); }
-            if (e.data === YT.PlayerState.ENDED) onEnded();
+            if (e.data === YT.PlayerState.PLAYING) { clearTimeout(state.loadTimer); stage.classList.remove('is-loading'); hideMessage(); $('apTag').hidden = true; remember(); startSaving(); }
+            if (e.data === YT.PlayerState.ENDED) { saveTime(0); onEnded(); }
           },
           onError: function (e) {
             clearTimeout(state.loadTimer);
@@ -280,34 +289,126 @@
     stage.appendChild(img);
   }
 
+  // Прямая ссылка: файл .mp4/.webm или поток .m3u8 (Safari играет HLS сам, остальные браузеры — через hls.js)
   function playFile(s, startAt, autoplay) {
     var v = el('video', 'ap-video');
     v.controls = true;
     v.playsInline = true;
     v.preload = 'metadata';
-    v.src = s.src;
     if (s.poster) v.poster = s.poster;
-    v.addEventListener('loadedmetadata', function () { if (startAt) v.currentTime = startAt; if (autoplay) v.play().catch(function () {}); });
-    v.addEventListener('playing', function () { $('apTag').hidden = true; remember(); });
-    v.addEventListener('ended', onEnded);
-    v.addEventListener('error', function () { showMessage('Файл не загрузился', 'Видеофайл недоступен или его формат не поддерживается браузером.', errorActions()); });
+    (s.subtitles || []).forEach(function (t) {
+      var tr = el('track');
+      tr.kind = 'subtitles';
+      tr.src = t.src;
+      tr.srclang = t.lang || 'ru';
+      tr.label = t.label || t.lang || 'Субтитры';
+      if (t.default) tr.default = true;
+      v.appendChild(tr);
+    });
+    if (s.subtitles && s.subtitles.length) v.crossOrigin = 'anonymous';
+    var started = false;
+    function begin() {
+      if (started) return;
+      started = true;
+      if (startAt) { try { v.currentTime = startAt; } catch (e) {} }
+      if (autoplay) v.play().catch(function () {});
+    }
+    v.addEventListener('loadedmetadata', begin);
+    v.addEventListener('playing', function () { stage.classList.remove('is-loading'); $('apTag').hidden = true; remember(); startSaving(); });
+    v.addEventListener('ended', function () { saveTime(0); onEnded(); });
+    var fail = function () {
+      stage.classList.remove('is-loading');
+      showMessage(isHls(s) ? 'Поток не загрузился' : 'Файл не загрузился', 'Источник недоступен, закрыт для других сайтов или его формат не поддерживается браузером. Попробуйте другой сервер или озвучку.', errorActions());
+    };
+    v.addEventListener('error', function () { if (!state.hls) fail(); });
     stage.appendChild(v);
     state.video = v;
+    if (!isHls(s) || v.canPlayType('application/vnd.apple.mpegurl')) { v.src = s.src; return; }
+    stage.classList.add('is-loading');
+    loadHlsJs().then(function (Hls) {
+      if (state.video !== v) return;                     // за это время включили другую серию
+      if (!Hls.isSupported()) { fail(); return; }
+      var h = new Hls({ startPosition: startAt || -1 });
+      state.hls = h;
+      h.on(Hls.Events.MANIFEST_PARSED, function () { stage.classList.remove('is-loading'); startAt = 0; begin(); });
+      h.on(Hls.Events.ERROR, function (ev, d) {
+        if (!d || !d.fatal) return;
+        try { h.destroy(); } catch (e) {}
+        if (state.hls === h) state.hls = null;
+        fail();
+      });
+      h.loadSource(s.src);
+      h.attachMedia(v);
+    }).catch(fail);
+  }
+  var hlsReady = null;
+  function loadHlsJs() {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    if (hlsReady) return hlsReady;
+    hlsReady = new Promise(function (resolve, reject) {
+      var sc = document.createElement('script');
+      sc.src = HLS_JS;
+      sc.integrity = HLS_SRI;
+      sc.crossOrigin = 'anonymous';
+      sc.referrerPolicy = 'no-referrer';
+      sc.onload = function () { if (window.Hls) resolve(window.Hls); else reject(new Error('hls.js')); };
+      sc.onerror = function () { hlsReady = null; reject(new Error('hls.js')); };
+      document.head.appendChild(sc);
+    });
+    return hlsReady;
   }
 
-  // Встраиваемый плеер площадки (rutube / VK Видео / OK): позицию и конец серии он сайту не сообщает
-  function playEmbed(s) {
-    if (!IFRAME_OK.test(s.src || '')) { showMessage('Источник не разрешён', 'Встраивать можно только плееры rutube, VK Видео и OK.', errorActions()); return; }
+  // Встраиваемый плеер любого видеохостинга: позицию и конец серии он сайту не сообщает,
+  // поэтому показываем, куда перемотать, и сохраняем место просмотра
+  function playEmbed(s, startAt) {
+    if (!/^https:\/\//.test(s.src || '')) { showMessage('Плеер не открылся', 'Ссылка встраиваемого плеера должна начинаться с https:// — иначе браузер её заблокирует.', errorActions()); return; }
     var f = el('iframe', 'ap-embed');
     f.src = s.src;
-    f.title = state.series.title + ' — ' + (voice() || {}).label;
+    f.title = state.series.title + ' — ' + ((voice() || {}).label || 'плеер');
     f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     f.allowFullscreen = true;
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.referrerPolicy = s.referrerPolicy || 'strict-origin-when-cross-origin';
     stage.appendChild(f);
+    var t = Math.floor(startAt || 0);
+    if (t > 5) {
+      var note = el('div', 'ap-note', 'Этот плеер начинает сначала — перемотайте на ' + clock(t) + ' ');
+      var x = el('button', null, '✕');
+      x.type = 'button';
+      x.setAttribute('aria-label', 'Скрыть подсказку');
+      x.addEventListener('click', function () { note.remove(); });
+      note.appendChild(x);
+      stage.appendChild(note);
+      setTimeout(function () { note.remove(); }, 15000);
+      saveTime(t);
+    }
     remember();
   }
+  function clock(t) { t = Math.floor(t); var h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60; return (h ? h + ':' + pad(m) : String(m)) + ':' + pad(sec); }
 
+  // ───────── позиция просмотра: сохраняется каждые 5 с и при смене серии, восстанавливается при открытии ─────────
+  function startSaving() {
+    clearInterval(state.saveTimer);
+    state.saveTimer = setInterval(function () { var t = currentTime(); if (t > 0) saveTime(t); }, 5000);
+  }
+  function saveTime(t) {
+    if (!state.series || !episode() || episode().trailer) return;
+    var key = 'animefantv_' + state.series.id, saved = {};
+    try { saved = JSON.parse(store(key) || '{}') || {}; } catch (e) {}
+    var d = 0;
+    try { d = state.yt && state.yt.getDuration ? state.yt.getDuration() : (state.video ? state.video.duration : 0); } catch (e) {}
+    saved.ep = state.ep;
+    saved.voice = state.voice;
+    saved.server = state.server;
+    saved.t = d && t > d - 30 ? 0 : Math.floor(t);       // досмотрено — в следующий раз с начала
+    store(key, JSON.stringify(saved));
+  }
+
+  // позиция для переключения: из плеера, а у встроенных плееров (они её не сообщают) — последняя сохранённая
+  function lastTime() {
+    var t = currentTime();
+    if (t > 0) return t;
+    try { var sv = JSON.parse(store('animefantv_' + state.series.id) || '{}') || {}; return sv.ep === state.ep ? sv.t || 0 : 0; } catch (e) { return 0; }
+  }
   function currentTime() {
     try {
       if (state.yt && state.yt.getCurrentTime) return state.yt.getCurrentTime() || 0;
@@ -347,7 +448,8 @@
     state.server = sIdx >= 0 ? sIdx : (keep && saved.server >= 0 && saved.server < servers().length ? saved.server : 0);
     buildList();
     renderPicker($('apPickInput').value);
-    play(0, !!opts.autoplay);
+    var resume = idx < 0 && saved.ep === state.ep && saved.t > 10 ? saved.t : 0;   // продолжить с того места, где остановились
+    play(resume, !!opts.autoplay);
     if (!opts.keepUrl) remember(true);
     var active = list.children[state.ep];
     if (active && active.scrollIntoView && state.ep > 2) active.scrollIntoView({ block: 'nearest' });
@@ -364,6 +466,8 @@
   }
   function selectEpisode(i, autoplay) {
     if (i < 0 || i >= state.series.episodes.length) return;
+    var cur = currentTime();
+    if (cur > 0) saveTime(cur);
     state.ep = i;
     var was = state.voice;
     state.voice = pickVoice(episode(), was);
@@ -374,14 +478,14 @@
   }
   function selectServer(i, keepTime) {
     if (i === state.server && !keepTime) return;
-    var t = keepTime ? currentTime() : 0;
+    var t = keepTime ? lastTime() : 0;
     state.server = i;
     play(t, true);
   }
   // Сменить озвучку той же серии: продолжаем с того же места, выбор запоминаем как «любимый»
   function selectVoice(id) {
     if (id === state.voice || !epVoices(episode()).some(function (v) { return v.id === id; })) return;
-    var t = currentTime();
+    var t = lastTime();
     state.voice = id;
     state.server = 0;
     store('animefantv_voice', id);
@@ -390,7 +494,11 @@
 
   function remember(urlOnly) {
     if (!state.series) return;
-    if (!urlOnly && episode()) store('animefantv_' + state.series.id, JSON.stringify({ ep: state.ep, voice: state.voice, server: state.server }));
+    if (!urlOnly && episode()) {
+      var prev = {};
+      try { prev = JSON.parse(store('animefantv_' + state.series.id) || '{}') || {}; } catch (e) {}
+      store('animefantv_' + state.series.id, JSON.stringify({ ep: state.ep, voice: state.voice, server: state.server, t: prev.ep === state.ep ? prev.t || 0 : 0 }));
+    }
     var u = new URL(location.href);
     ['series', 'anime', 'q', 'ep', 'voice', 'server'].forEach(function (k) { u.searchParams.delete(k); });
     if (String(state.series.id).indexOf('cat-') === 0) u.searchParams.set('anime', state.series.catalogId);
@@ -422,7 +530,7 @@
     $('apNext').disabled = !ep || state.ep + 1 >= sr.episodes.length;
     var s = servers()[state.server] || {};
     $('apYoutube').hidden = !ep;
-    if (ep) { $('apYoutube').href = watchUrl(); $('apYoutube').textContent = (s.type === 'video' ? 'Файл' : s.type === 'iframe' ? host(s.src) : 'YouTube') + ' ↗'; }
+    if (ep) { $('apYoutube').href = watchUrl(); $('apYoutube').textContent = (s.type === 'video' || s.type === 'hls' ? 'Ссылка' : s.type === 'iframe' ? host(s.src) : 'YouTube') + ' ↗'; }
 
     // озвучка
     var vb = $('apVoices'), vrow = $('apVoiceRow');
@@ -431,7 +539,8 @@
     vrow.hidden = !av.length;
     av.forEach(function (x) {
       var b = chipButton('ap-voice' + (x.lang === 'ru' ? ' is-ru' : ''), x.label, x.source ? x.source.name : '', x.id === state.voice, function () { selectVoice(x.id); });
-      if (x.short) b.insertBefore(el('i', 'ap-voice-tag', x.short), b.firstChild);
+      var tg = x.short && x.short !== x.label ? x.short : (x.lang || '').toUpperCase();   // у студий метка — язык, у дорожек — RU SUB / EN…
+      if (tg) b.insertBefore(el('i', 'ap-voice-tag', tg), b.firstChild);
       vb.appendChild(b);
     });
     // сервер
@@ -549,7 +658,7 @@
   // ───────── выбор аниме: поиск по всему каталогу, группы по наличию видео ─────────
   function ruKind(s) {
     var vs = voicesOf(s);
-    if (vs.some(function (v) { return v.lang === 'ru' && !/sub/.test(v.id); })) return 'dub';
+    if (vs.some(function (v) { return v.lang === 'ru' && v.kind !== 'sub'; })) return 'dub';
     if (vs.some(function (v) { return v.lang === 'ru'; })) return 'sub';
     return '';
   }
@@ -559,7 +668,7 @@
       var n = cur.episodes.length, out = [{ cls: 'is-full', text: n + ' ' + plural(n, 'серия', 'серии', 'серий') }];
       var rk = ruKind(cur);
       if (rk) out.push({ cls: 'is-ru', text: rk === 'dub' ? 'RU озвучка' : 'RU субтитры' });
-      var others = voicesOf(cur).filter(function (v) { return v.lang !== 'ru'; }).map(function (v) { return v.short; }).filter(Boolean);
+      var others = voicesOf(cur).filter(function (v) { return v.lang !== 'ru' || /[a-zа-я]{4,}/i.test(v.short); }).map(function (v) { return v.short; }).filter(Boolean);
       if (others.length) out.push({ cls: 'is-voice', text: others.join(' · ') });
       return out;
     }

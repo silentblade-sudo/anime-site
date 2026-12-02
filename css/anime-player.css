@@ -262,3 +262,8 @@
   .ap-ep-btn { grid-template-columns: 96px minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .ap-stage.is-loading::after { animation: none; } }
+
+/* подсказка поверх встроенного стороннего плеера: куда перемотать */
+.ap-note { position: absolute; left: 50%; bottom: 56px; z-index: 2; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px); padding: 8px 8px 8px 14px; border-radius: 10px; background: rgba(8, 3, 5, 0.9); border: 1px solid var(--glow); color: #fff; font-size: 13.5px; transform: translateX(-50%); box-sizing: border-box; }
+.ap-note button { flex: none; width: 28px; height: 28px; border: 0; border-radius: 6px; background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; }
+@media (max-width: 640px) { .ap-note { bottom: 8px; font-size: 12px; } }
