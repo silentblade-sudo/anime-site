@@ -147,14 +147,15 @@
     });
   }
 
-  function rewardNames(ids) { return (ids || []).map(function (id) { var r = P.REWARDS[id]; return r ? (r.type === 'avatar' ? '🖼️ аватар «' + r.name + '»' : r.icon + ' ' + r.name) : id; }).join(', '); }
+  // скрытые (ждущие замены на арт) награды в перечнях не показываем
+  function rewardNames(ids) { return (ids || []).filter(function (id) { return P.isVisible(id); }).map(function (id) { var r = P.REWARDS[id]; return r ? (r.type === 'avatar' ? '🖼️ аватар «' + r.name + '»' : r.icon + ' ' + r.name) : id; }).join(', '); }
 
   function questItem(st) {
     var q = st.quest;
     var li = el('li', 'quest' + (st.claimed ? ' is-claimed' : st.done ? ' is-ready' : ''));
     var info = el('div');
     info.append(el('div', 'quest-title', q.title), el('div', 'quest-desc', q.desc));
-    var reward = '+' + (q.daily ? dailyExp() : q.exp) + ' EXP' + (q.rewards ? ' · ' + rewardNames(q.rewards) : '');
+    var reward = '+' + (q.daily ? dailyExp() : q.exp) + ' EXP' + (q.rewards && rewardNames(q.rewards) ? ' · ' + rewardNames(q.rewards) : '');
     info.appendChild(el('div', 'quest-reward', 'Награда: ' + reward));
     li.appendChild(info);
     if (st.claimed) {
@@ -294,7 +295,7 @@
   };
   function rewardEvent(id, at) {
     var r = P.REWARDS[id];
-    if (!r) return null;
+    if (!r || !P.isVisible(id)) return null;
     var n = REWARD_NOTE[r.type];
     return { id: 'reward:' + id, cat: 'reward', icon: n[0], title: n[1] + ': «' + r.name + '»', text: r.desc, href: 'profile.html#invTitle', at: at };
   }
@@ -331,6 +332,7 @@
     list.replaceChildren(el('li', null, '⚡ +' + exp + ' EXP за «' + q.title + '»'));
     fresh.forEach(function (id) {
       var r = P.REWARDS[id];
+      if (!r || !P.isVisible(id)) return;
       var li = el('li');
       if (r.type === 'avatar') li.appendChild(avatarNode(id, 'frame_crimson'));
       else if (r.type === 'frame') li.appendChild(avatarNode(selectedAvatar(), id, true));
@@ -486,6 +488,11 @@
     var b = e.target.closest('.av-opt');
     if (!b || b.disabled || !unlockedSet()[b.dataset.avatar]) return;
     choose('selectedAvatar', b.dataset.avatar, 'Аватар установлен: ' + P.REWARDS[b.dataset.avatar].name);
+  });
+  // вкладка категории без единой видимой аватарки (например, «Охотники», пока для них нет артов) — скрыта
+  Array.prototype.forEach.call(document.querySelectorAll('.av-tab'), function (t) {
+    if (t.dataset.cat === 'all') return;
+    t.style.display = P.visibleRewardIds().some(function (id) { var r = P.REWARDS[id]; return r.type === 'avatar' && r.cat === t.dataset.cat; }) ? '' : 'none';
   });
   Array.prototype.forEach.call(document.querySelectorAll('.av-tab'), function (t) {
     t.addEventListener('click', function () {

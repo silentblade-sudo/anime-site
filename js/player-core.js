@@ -52,35 +52,35 @@
     frame_flame: { type: 'frame', name: 'Пламя Монарха', rarity: 'legendary', icon: '🔥', desc: 'Живой огненно-алый контур с потоками энергии и искрами.' },
     // аватарки (img/avatars/, рисует tools/build-avatars.mjs); cat: heroine | hunter | special
     avatar_initial: { type: 'avatar', cat: 'special', name: 'Инициал', rarity: 'common', icon: '🔤', desc: 'Первая буква ника — запасной вариант.' },
-    avatar_awakened_hunter: { type: 'avatar', cat: 'hunter', file: 'awakened-hunter.svg', name: 'Пробуждённый охотник', rarity: 'common', desc: 'Только что прошёл через алые врата.' },
-    avatar_night_blade: { type: 'avatar', cat: 'hunter', file: 'night-blade.svg', name: 'Ночной клинок', rarity: 'common', desc: 'Тень в капюшоне с клинком за спиной.' },
-    avatar_scarlet_valkyrie: { type: 'avatar', cat: 'heroine', file: 'scarlet-valkyrie.svg', name: 'Алая валькирия', rarity: 'rare', desc: 'Крылатая воительница в серебряных доспехах.' },
-    avatar_night_kitsune: { type: 'avatar', cat: 'heroine', file: 'night-kitsune.svg', name: 'Ночная кицунэ', rarity: 'rare', desc: 'Лисица-оборотень у врат Бездны.' },
-    avatar_system_neophyte: { type: 'avatar', cat: 'hunter', file: 'system-neophyte.svg', name: 'Неофит Системы', rarity: 'rare', desc: 'Руны Системы признали нового игрока.' },
-    avatar_crimson_swordswoman: { type: 'avatar', cat: 'heroine', file: 'crimson-swordswoman.svg', name: 'Алая мечница', rarity: 'rare', desc: 'Клинок, закалённый в багровом свете.' },
-    avatar_world_wanderer: { type: 'avatar', cat: 'heroine', file: 'world-wanderer.svg', name: 'Странница миров', rarity: 'rare', desc: 'Прошла через первые изумрудные врата.' },
-    avatar_chronicle_keeper: { type: 'avatar', cat: 'heroine', file: 'chronicle-keeper.svg', name: 'Хранительница хроник', rarity: 'epic', desc: 'Записывает истории всех пройденных миров.' },
-    avatar_gate_guardian: { type: 'avatar', cat: 'hunter', file: 'gate-guardian.svg', name: 'Страж врат', rarity: 'rare', desc: 'Закованный в сталь страж фиолетового разлома.' },
-    avatar_crimson_rose: { type: 'avatar', cat: 'heroine', file: 'crimson-rose.svg', name: 'Багровая роза', rarity: 'epic', desc: 'Серебровласая героиня в алых розах у багровых врат.' },
-    avatar_abyss_lady: { type: 'avatar', cat: 'heroine', file: 'abyss-lady.svg', name: 'Леди Бездны', rarity: 'epic', desc: 'Рогатая владычица тёмного разлома.' },
-    avatar_monarch_shade: { type: 'avatar', cat: 'hunter', file: 'monarch-shade.svg', name: 'Тень Монарха', rarity: 'legendary', desc: 'Воин из армии теней.' },
-    avatar_shadow_empress: { type: 'avatar', cat: 'heroine', file: 'shadow-empress.svg', name: 'Императрица теней', rarity: 'legendary', desc: 'Корона из тьмы и фиолетового пламени.' },
-    avatar_guild_herald: { type: 'avatar', cat: 'heroine', file: 'guild-herald.svg', name: 'Вестница гильдии', rarity: 'rare', desc: 'Её голос слышит вся гильдия.' },
-    avatar_scarlet_oracle: { type: 'avatar', cat: 'heroine', file: 'scarlet-oracle.svg', name: 'Алый оракул', rarity: 'epic', desc: 'Провидица в алых розах.' },
-    avatar_dawn_valkyrie: { type: 'avatar', cat: 'heroine', file: 'dawn-valkyrie.svg', name: 'Валькирия рассвета', rarity: 'epic', desc: 'Сияет после недели тренировок.' },
-    avatar_dragon_heart: { type: 'avatar', cat: 'hunter', file: 'dragon-heart.svg', name: 'Сердце дракона', rarity: 'epic', desc: 'Охотник, в чьей груди горит драконье пламя.' },
-    avatar_flame_priestess: { type: 'avatar', cat: 'heroine', file: 'flame-priestess.svg', name: 'Огненная жрица', rarity: 'legendary', desc: 'Служительница огненных врат.' },
-    avatar_s_rank_goddess: { type: 'avatar', cat: 'heroine', file: 's-rank-goddess.svg', name: 'Богиня S-ранга', rarity: 'legendary', desc: 'Сияние, доступное лишь сильнейшим.' },
-    avatar_shadow_monarch: { type: 'avatar', cat: 'hunter', file: 'shadow-monarch.svg', name: 'Монарх Теней', rarity: 'legendary', desc: 'Повелитель армии теней.' },
+    avatar_awakened_hunter: { type: 'avatar', cat: 'heroine', file: 'awakened-hunter.webp', name: 'Пробуждённая', rarity: 'common', desc: 'Тёмные волосы и искренняя улыбка — первый шаг в Системе.' },
+    avatar_night_blade: { type: 'avatar', hidden: true, cat: 'hunter', file: 'night-blade.svg', name: 'Ночной клинок', rarity: 'common', desc: 'Тень в капюшоне с клинком за спиной.' },
+    avatar_scarlet_valkyrie: { type: 'avatar', cat: 'heroine', file: 'scarlet-valkyrie.webp', name: 'Алая валькирия', rarity: 'rare', desc: 'Рыжие хвостики, алые глаза и боевой задор.' },
+    avatar_night_kitsune: { type: 'avatar', cat: 'heroine', file: 'night-kitsune.webp', name: 'Ночная странница', rarity: 'rare', desc: 'Тёмные волосы с лиловым отливом и янтарный взгляд.' },
+    avatar_system_neophyte: { type: 'avatar', hidden: true, cat: 'hunter', file: 'system-neophyte.svg', name: 'Неофит Системы', rarity: 'rare', desc: 'Руны Системы признали нового игрока.' },
+    avatar_crimson_swordswoman: { type: 'avatar', cat: 'heroine', file: 'crimson-swordswoman.webp', name: 'Алая мечница', rarity: 'rare', desc: 'Розовые волосы, алый взгляд и холодная решимость.' },
+    avatar_world_wanderer: { type: 'avatar', cat: 'heroine', file: 'world-wanderer.webp', name: 'Странница миров', rarity: 'rare', desc: 'Мятные волосы и бирюзовые глаза путешественницы.' },
+    avatar_chronicle_keeper: { type: 'avatar', cat: 'heroine', file: 'chronicle-keeper.webp', name: 'Хранительница хроник', rarity: 'epic', desc: 'Синие волосы и спокойная улыбка летописца.' },
+    avatar_gate_guardian: { type: 'avatar', hidden: true, cat: 'hunter', file: 'gate-guardian.svg', name: 'Страж врат', rarity: 'rare', desc: 'Закованный в сталь страж фиолетового разлома.' },
+    avatar_crimson_rose: { type: 'avatar', hidden: true, cat: 'heroine', file: 'crimson-rose.svg', name: 'Багровая роза', rarity: 'epic', desc: 'Серебровласая героиня в алых розах у багровых врат.' },
+    avatar_abyss_lady: { type: 'avatar', hidden: true, cat: 'heroine', file: 'abyss-lady.svg', name: 'Леди Бездны', rarity: 'epic', desc: 'Рогатая владычица тёмного разлома.' },
+    avatar_monarch_shade: { type: 'avatar', hidden: true, cat: 'hunter', file: 'monarch-shade.svg', name: 'Тень Монарха', rarity: 'legendary', desc: 'Воин из армии теней.' },
+    avatar_shadow_empress: { type: 'avatar', hidden: true, cat: 'heroine', file: 'shadow-empress.svg', name: 'Императрица теней', rarity: 'legendary', desc: 'Корона из тьмы и фиолетового пламени.' },
+    avatar_guild_herald: { type: 'avatar', hidden: true, cat: 'heroine', file: 'guild-herald.svg', name: 'Вестница гильдии', rarity: 'rare', desc: 'Её голос слышит вся гильдия.' },
+    avatar_scarlet_oracle: { type: 'avatar', hidden: true, cat: 'heroine', file: 'scarlet-oracle.svg', name: 'Алый оракул', rarity: 'epic', desc: 'Провидица в алых розах.' },
+    avatar_dawn_valkyrie: { type: 'avatar', cat: 'heroine', file: 'dawn-valkyrie.webp', name: 'Валькирия рассвета', rarity: 'epic', desc: 'Персиковые волосы и тёплая улыбка после недели тренировок.' },
+    avatar_dragon_heart: { type: 'avatar', hidden: true, cat: 'hunter', file: 'dragon-heart.svg', name: 'Сердце дракона', rarity: 'epic', desc: 'Охотник, в чьей груди горит драконье пламя.' },
+    avatar_flame_priestess: { type: 'avatar', hidden: true, cat: 'heroine', file: 'flame-priestess.svg', name: 'Огненная жрица', rarity: 'legendary', desc: 'Служительница огненных врат.' },
+    avatar_s_rank_goddess: { type: 'avatar', cat: 'heroine', file: 's-rank-goddess.webp', name: 'Богиня S-ранга', rarity: 'legendary', desc: 'Золотые хвостики и сияние сильнейших.' },
+    avatar_shadow_monarch: { type: 'avatar', hidden: true, cat: 'hunter', file: 'shadow-monarch.svg', name: 'Монарх Теней', rarity: 'legendary', desc: 'Повелитель армии теней.' },
     // готические/монохромные героини — слоты pin-* (свои картинки: tools/avatar-sources/, см. README там)
-    avatar_pin_white_reaper: { type: 'avatar', cat: 'heroine', file: 'pin-white-reaper.svg', name: 'Белая жница', rarity: 'rare', desc: 'Седые пряди, кружево и алые слёзы.' },
-    avatar_pin_noir_gothic: { type: 'avatar', cat: 'heroine', file: 'pin-noir-gothic.svg', name: 'Готика нуар', rarity: 'rare', desc: 'Чёрное каре, кружево и розы в монохроме.' },
-    avatar_pin_crimson_smile: { type: 'avatar', cat: 'heroine', file: 'pin-crimson-smile.svg', name: 'Алая усмешка', rarity: 'rare', desc: 'Дерзкая улыбка с клычком на фоне кровавой луны.' },
-    avatar_pin_moon_witch: { type: 'avatar', cat: 'heroine', file: 'pin-moon-witch.svg', name: 'Лунная ведьма', rarity: 'epic', desc: 'Руны и вуаль у лиловых врат.' },
-    avatar_pin_silver_vampire: { type: 'avatar', cat: 'heroine', file: 'pin-silver-vampire.svg', name: 'Серебряная вампирша', rarity: 'epic', desc: 'Серебро волос и алый взгляд.' },
-    avatar_pin_bloody_lace: { type: 'avatar', cat: 'heroine', file: 'pin-bloody-lace.svg', name: 'Кровавое кружево', rarity: 'epic', desc: 'Белый хвост, алые розы и кружевной ворот.' },
-    avatar_pin_raven_queen: { type: 'avatar', cat: 'heroine', file: 'pin-raven-queen.svg', name: 'Королева воронов', rarity: 'legendary', desc: 'Корона из тьмы и аура цвета запёкшейся крови.' },
-    avatar_pin_mono_angel: { type: 'avatar', cat: 'heroine', file: 'pin-mono-angel.svg', name: 'Монохромный ангел', rarity: 'legendary', desc: 'Белые крылья, нимб и чёрно-белый мир.' },
+    avatar_pin_white_reaper: { type: 'avatar', hidden: true, cat: 'heroine', file: 'pin-white-reaper.svg', name: 'Белая жница', rarity: 'rare', desc: 'Седые пряди, кружево и алые слёзы.' },
+    avatar_pin_noir_gothic: { type: 'avatar', hidden: true, cat: 'heroine', file: 'pin-noir-gothic.svg', name: 'Готика нуар', rarity: 'rare', desc: 'Чёрное каре, кружево и розы в монохроме.' },
+    avatar_pin_crimson_smile: { type: 'avatar', hidden: true, cat: 'heroine', file: 'pin-crimson-smile.svg', name: 'Алая усмешка', rarity: 'rare', desc: 'Дерзкая улыбка с клычком на фоне кровавой луны.' },
+    avatar_pin_moon_witch: { type: 'avatar', hidden: true, cat: 'heroine', file: 'pin-moon-witch.svg', name: 'Лунная ведьма', rarity: 'epic', desc: 'Руны и вуаль у лиловых врат.' },
+    avatar_pin_silver_vampire: { type: 'avatar', hidden: true, cat: 'heroine', file: 'pin-silver-vampire.svg', name: 'Серебряная вампирша', rarity: 'epic', desc: 'Серебро волос и алый взгляд.' },
+    avatar_pin_bloody_lace: { type: 'avatar', hidden: true, cat: 'heroine', file: 'pin-bloody-lace.svg', name: 'Кровавое кружево', rarity: 'epic', desc: 'Белый хвост, алые розы и кружевной ворот.' },
+    avatar_pin_raven_queen: { type: 'avatar', hidden: true, cat: 'heroine', file: 'pin-raven-queen.svg', name: 'Королева воронов', rarity: 'legendary', desc: 'Корона из тьмы и аура цвета запёкшейся крови.' },
+    avatar_pin_mono_angel: { type: 'avatar', hidden: true, cat: 'heroine', file: 'pin-mono-angel.svg', name: 'Монохромный ангел', rarity: 'legendary', desc: 'Белые крылья, нимб и чёрно-белый мир.' },
     // личная аватарка владельца сайта: видна и доступна только аккаунту с этим UID (exclusive),
     // арт показывается целиком (fit: contain), без обрезки цепей и роз
     avatar_exclusive_crimson_moon: { type: 'avatar', cat: 'heroine', file: 'exclusive-crimson-moon.webp', fit: 'contain', exclusive: 'rZMCKbIfA3NZX7Nj1YiXCB4aib22', name: 'Алая луна', rarity: 'legendary', desc: 'Личная аватарка владельца Anime Fan Club.' },
@@ -226,6 +226,7 @@
   function isVisible(id, uid) {
     var r = REWARDS[id];
     if (!r) return false;
+    if (r.hidden) return false;          // мультяшная SVG-заглушка, ждёт замены на арт — скрыта везде
     if (!r.exclusive) return true;
     return (uid !== undefined ? uid : viewerUid) === r.exclusive;
   }
@@ -239,7 +240,7 @@
     var claimed = p.claimedQuests || {};
     QUESTS.forEach(function (q) { if (claimed[q.id] && q.rewards) q.rewards.forEach(function (id) { set[id] = 1; }); });
     Object.keys(REWARDS).forEach(function (id) { if (REWARDS[id].exclusive && isVisible(id)) set[id] = 1; });
-    return Object.keys(set);
+    return Object.keys(set).filter(function (id) { return REWARDS[id] && !REWARDS[id].hidden; });
   }
 
   // Где взять награду (для заблокированных в инвентаре)
@@ -256,7 +257,7 @@
 
   function avatarUrl(id) {
     var r = REWARDS[id];
-    if (!r || r.type !== 'avatar' || !r.file) return null;
+    if (!r || r.type !== 'avatar' || !r.file || r.hidden) return null;
     var root = window.AnimeChat && window.AnimeChat.ROOT ? window.AnimeChat.ROOT : new URL('../', document.currentScript ? document.currentScript.src : location.href).href;
     return root + 'img/avatars/' + r.file;
   }

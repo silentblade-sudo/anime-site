@@ -454,10 +454,19 @@ function photoSvg(a, w, ph) {
 `;
 }
 
+// Мультяшные SVG-заглушки отключены: сайт показывает только настоящие аниме-арты.
+// Аватар без своей картинки в tools/avatar-sources/ НЕ рисуется — он скрыт в js/player-core.js (hidden: true),
+// пока для него не появится арт. Старое поведение (нарисовать заглушку) — только явно: --allow-drawn.
+const ALLOW_DRAWN = process.argv.includes('--allow-drawn');
+// Эти аватары уже получили арт (webp, см. tools/avatar-sources/CREDITS.md) — генератор их не трогает.
+const HAS_ART = new Set(['awakened-hunter', 'scarlet-valkyrie', 'night-kitsune', 'world-wanderer',
+  'crimson-swordswoman', 'dawn-valkyrie', 's-rank-goddess', 'chronicle-keeper']);
+
 let made = 0, photos = [], waiting = [];
 for (const [i, a] of AVATARS.entries()) {
   seed = 7919 * (i + 3);
   const w = WORLDS[a.world];
+  if (HAS_ART.has(a.file)) continue;
   const ph = slotPhoto(a);
   if (ph) {
     writeFileSync(path.join(OUT, a.file + '.svg'), photoSvg(a, w, ph));
@@ -465,7 +474,8 @@ for (const [i, a] of AVATARS.entries()) {
     made++;
     continue;
   }
-  if (a.slot) waiting.push(a.file);
+  waiting.push(a.file);
+  if (!ALLOW_DRAWN) continue;   // заглушку не рисуем
   LINE = shade(a.hair[1], 0.45);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">${defs(a, w)}
 <g clip-path="url(#circle)">
@@ -488,4 +498,5 @@ for (const [i, a] of AVATARS.entries()) {
 }
 console.log(`готово: ${made} аватарок → img/avatars/`);
 if (photos.length) console.log('встроены свои картинки:\n  ' + photos.join('\n  '));
-if (waiting.length) console.log('слоты без своей картинки (нарисованы генератором) — можно положить в tools/avatar-sources/:\n  ' + waiting.map(n => n + '.webp | .png | .jpg').join('\n  '));
+if (waiting.length) console.log((ALLOW_DRAWN ? 'нарисованы заглушки (--allow-drawn)' : 'без арта — пропущены, на сайте скрыты (hidden: true в js/player-core.js)')
+  + '. Положите арт со свободной лицензией в tools/avatar-sources/<имя>.webp | .png | .jpg, затем снимите hidden:\n  ' + waiting.join('\n  '));
