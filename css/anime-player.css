@@ -210,6 +210,10 @@
 .ap-side { border: 1px solid var(--line-soft); border-radius: 12px; background: var(--panel); overflow: hidden; }
 .ap-side-head { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); font: 700 13px 'Orbitron', sans-serif; letter-spacing: 0.12em; color: #fff; }
 .ap-side-head span { font: 500 12.5px 'Roboto', sans-serif; letter-spacing: 0; color: var(--muted); }
+.ap-side-tools { display: inline-flex; align-items: center; gap: 8px; }
+.ap-jump { width: 64px; height: 28px; padding: 2px 8px; border: 1px solid rgba(255, 36, 64, 0.4); border-radius: 7px; background: rgba(10, 5, 6, 0.9); color: #fff; font: 13px 'Roboto', sans-serif; box-sizing: border-box; }
+.ap-jump[hidden] { display: none; }
+.ap-jump:focus { outline: none; border-color: var(--glow); }
 .ap-list { list-style: none; margin: 0; padding: 6px; max-height: min(420px, calc(100vh - 480px)); min-height: 120px; overflow-y: auto; overscroll-behavior: contain; }
 .ap-ep-btn {
   display: grid;

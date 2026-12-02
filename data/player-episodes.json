@@ -79,6 +79,12 @@
    "short": "JP",
    "lang": "ja",
    "kind": "orig"
+  },
+  "ja-sub": {
+   "label": "Японская + субтитры",
+   "short": "JP SUB",
+   "lang": "ja",
+   "kind": "sub"
   }
  },
  "series": [
@@ -192,11 +198,466 @@
      }
     },
     {
+     "n": 13,
+     "title": "Beating Eggman Part 2",
+     "voices": {
+      "en": "WurTQwB-j-U"
+     }
+    },
+    {
+     "n": 14,
+     "title": "That's What Friends Are for",
+     "voices": {
+      "en": "uNqSxwLTjG4"
+     }
+    },
+    {
+     "n": 15,
+     "title": "Skirmish in the Sky",
+     "voices": {
+      "en": "w0uuhC6LlFM"
+     }
+    },
+    {
+     "n": 16,
+     "title": "Depth of Danger",
+     "voices": {
+      "en": "B_uTFBTNI7o"
+     }
+    },
+    {
+     "n": 17,
+     "title": "The Adventures of Knuckles and Hawk",
+     "voices": {
+      "en": "Vc1z6_nBWKA"
+     }
+    },
+    {
+     "n": 18,
+     "title": "The Dam Scam",
+     "voices": {
+      "en": "hnUYv2VhcY8"
+     }
+    },
+    {
+     "n": 19,
+     "title": "Sonic's Scream Test",
+     "voices": {
+      "en": "cE7WXrzkKrI"
+     }
+    },
+    {
+     "n": 20,
+     "title": "Cruise Blues",
+     "voices": {
+      "en": "c8W-VVZtiyk"
+     }
+    },
+    {
+     "n": 21,
+     "title": "Fast Friends",
+     "voices": {
+      "en": "z8QGrmRQsqw"
+     }
+    },
+    {
+     "n": 22,
+     "title": "Little Chao Lost",
+     "voices": {
+      "en": "nMJG40ht_sw"
+     }
+    },
+    {
+     "n": 23,
+     "title": "Emerald Anniversary",
+     "voices": {
+      "en": "1TAE09a_nwE"
+     }
+    },
+    {
+     "n": 24,
+     "title": "How to Catch a Hedgehog",
+     "voices": {
+      "en": "039J77RlR5M"
+     }
+    },
+    {
+     "n": 25,
+     "title": "A Dastardly Deed",
+     "voices": {
+      "en": "gyUnw0KCDT0"
+     }
+    },
+    {
+     "n": 26,
+     "title": "Countdown to Chaos",
+     "voices": {
+      "en": "Lj6TQAJaj4s"
+     }
+    },
+    {
+     "n": 27,
+     "title": "Pure Chaos",
+     "voices": {
+      "en": "WkRmNHUgIVk"
+     }
+    },
+    {
+     "n": 28,
+     "title": "A Chaotic Day",
+     "voices": {
+      "en": "PnDHLNS58FY"
+     }
+    },
+    {
+     "n": 29,
+     "title": "A Robot Rebels",
+     "voices": {
+      "en": "gbn7h1VqKIU"
+     }
+    },
+    {
+     "n": 30,
+     "title": "Head's up, Tail",
+     "voices": {
+      "en": "V26oyi5GDVw"
+     }
+    },
+    {
+     "n": 31,
+     "title": "Revenge of the Robot",
+     "voices": {
+      "en": "kEOn7Y6wE5c"
+     }
+    },
+    {
+     "n": 32,
+     "title": "Flood Fight",
+     "voices": {
+      "en": "OwYJkhG6xNc"
+     }
+    },
+    {
+     "n": 33,
+     "title": "Project Shadow",
+     "voices": {
+      "en": "eqyhH0FaBgc"
+     }
+    },
+    {
+     "n": 34,
+     "title": "Shadow Knows",
+     "voices": {
+      "en": "NqrXRFdb684"
+     }
+    },
+    {
+     "n": 35,
+     "title": "Sonic's Big Break",
+     "voices": {
+      "en": "NEypfVRripI"
+     }
+    },
+    {
+     "n": 36,
+     "title": "Shadow World",
+     "voices": {
+      "en": "CoDKAOsd7Uc"
+     }
+    },
+    {
+     "n": 37,
+     "title": "Robotnik's Revenge",
+     "voices": {
+      "en": "pR7I8loqsC8"
+     }
+    },
+    {
+     "n": 38,
+     "title": "Showdown in Space",
+     "voices": {
+      "en": "5d0m3UcNnWs"
+     }
+    },
+    {
+     "n": 39,
+     "title": "Defective Detectives",
+     "voices": {
+      "en": "s32IbFff9i0"
+     }
+    },
+    {
+     "n": 40,
+     "title": "Sunblock Solution",
+     "voices": {
+      "en": "XliSh3Ar0AQ"
+     }
+    },
+    {
+     "n": 41,
+     "title": "Eggman for President",
+     "voices": {
+      "en": "vIz7_2tjcOU"
+     }
+    },
+    {
+     "n": 42,
+     "title": "A Robot Rebels",
+     "voices": {
+      "en": "2M9mpXbnK30"
+     }
+    },
+    {
+     "n": 43,
+     "title": "Mean Machines",
+     "voices": {
+      "en": "GxZnyfL9xFw"
+     }
+    },
+    {
+     "n": 44,
+     "title": "Sewer Search",
+     "voices": {
+      "en": "Gb7GBxRTRr0"
+     }
+    },
+    {
+     "n": 45,
+     "title": "Prize Fights",
+     "voices": {
+      "en": "fQXfRxizraE"
+     }
+    },
+    {
+     "n": 46,
+     "title": "A Wild Win",
+     "voices": {
+      "en": "b-qHbNGKnYE"
+     }
+    },
+    {
+     "n": 47,
+     "title": "Map of Mayhem",
+     "voices": {
+      "en": "AcYkCcRdCLo"
+     }
+    },
+    {
+     "n": 48,
+     "title": "The Volcanic Venture",
+     "voices": {
+      "en": "bmjLqrc8ugQ"
+     }
+    },
+    {
+     "n": 49,
+     "title": "The Beginning of the End",
+     "voices": {
+      "en": "rpb3jpNSyDI"
+     }
+    },
+    {
+     "n": 50,
+     "title": "Running out of Time",
+     "voices": {
+      "en": "-INdp_kaWAc"
+     }
+    },
+    {
      "n": 51,
      "title": "Friends 'Til the End",
      "voices": {
       "en": "bAo4Tiifwjk",
       "ja-en": "SjGwAZYedE4"
+     }
+    },
+    {
+     "n": 52,
+     "title": "A New Start",
+     "voices": {
+      "en": "qAtidd45kzI"
+     }
+    },
+    {
+     "n": 53,
+     "title": "A Cosmic Call",
+     "voices": {
+      "en": "7blfEcxZ_U8"
+     }
+    },
+    {
+     "n": 54,
+     "title": "Cosmic Crisis",
+     "voices": {
+      "en": "30b-BHrYDms"
+     }
+    },
+    {
+     "n": 55,
+     "title": "H2 Whoa",
+     "voices": {
+      "en": "a8QEVZIFypY"
+     }
+    },
+    {
+     "n": 56,
+     "title": "An Enemy in Need",
+     "voices": {
+      "en": "S6TgUS3H7M8"
+     }
+    },
+    {
+     "n": 57,
+     "title": "Chilling Discovery",
+     "voices": {
+      "en": "0T_If4pEFRc"
+     }
+    },
+    {
+     "n": 58,
+     "title": "Desperately Seeking Sonic",
+     "voices": {
+      "en": "yCAwN9HPSlY"
+     }
+    },
+    {
+     "n": 59,
+     "title": "Galactic Gumshoes",
+     "voices": {
+      "en": "lBH6JASM4dk"
+     }
+    },
+    {
+     "n": 60,
+     "title": "Trick Sand",
+     "voices": {
+      "en": "-b2KKXXHJPs"
+     }
+    },
+    {
+     "n": 61,
+     "title": "Ship of Doom",
+     "voices": {
+      "en": "SKHF26ZySME"
+     }
+    },
+    {
+     "n": 62,
+     "title": "An Underground Odyssey",
+     "voices": {
+      "en": "_KiEP2atRwU"
+     }
+    },
+    {
+     "n": 63,
+     "title": "Station Break-In",
+     "voices": {
+      "en": "N9nr9uqgN9I"
+     }
+    },
+    {
+     "n": 64,
+     "title": "A Materex Melee",
+     "voices": {
+      "en": "hq9LlgTLmP0"
+     }
+    },
+    {
+     "n": 65,
+     "title": "Mission: Match Up",
+     "voices": {
+      "en": "uv3Jdfkymc8"
+     }
+    },
+    {
+     "n": 66,
+     "title": "Clash in the Cloister",
+     "voices": {
+      "en": "We3UBNdfbnM"
+     }
+    },
+    {
+     "n": 67,
+     "title": "Testing Time",
+     "voices": {
+      "en": "8ykblfGXgcI"
+     }
+    },
+    {
+     "n": 68,
+     "title": "A Revolutionary Tale",
+     "voices": {
+      "en": "CL9tRwaOIzU"
+     }
+    },
+    {
+     "n": 69,
+     "title": "The Planet of Misfortune",
+     "voices": {
+      "en": "QbzRj1lHeP8"
+     }
+    },
+    {
+     "n": 70,
+     "title": "Terror On the Typhoon",
+     "voices": {
+      "en": "1pZpQ9lfrJA"
+     }
+    },
+    {
+     "n": 71,
+     "title": "Hedgehog Hunt",
+     "voices": {
+      "en": "SOHgRGpqd8Y"
+     }
+    },
+    {
+     "n": 72,
+     "title": "Zelkova Strikes Back",
+     "voices": {
+      "en": "0LGDfZngevs"
+     }
+    },
+    {
+     "n": 73,
+     "title": "The Cosmo Conspiracy",
+     "voices": {
+      "en": "CkI-2j6V7sQ"
+     }
+    },
+    {
+     "n": 74,
+     "title": "Eye Spy",
+     "voices": {
+      "en": "Y_GBzuo-T6g"
+     }
+    },
+    {
+     "n": 75,
+     "title": "Agent of Mischief",
+     "voices": {
+      "en": "MRPAoi0PjU8"
+     }
+    },
+    {
+     "n": 76,
+     "title": "The Light in the Darkness",
+     "voices": {
+      "en": "7lTR0Ys6k7o"
+     }
+    },
+    {
+     "n": 77,
+     "title": "A Fearless Friend",
+     "voices": {
+      "en": "rU_nFxK4iek"
+     }
+    },
+    {
+     "n": 78,
+     "title": "So Long Sonic",
+     "voices": {
+      "en": "WszPVaOgfR8"
      }
     }
    ]
@@ -284,11 +745,11 @@
      }
     },
     {
-     "id": "ja-zh",
+     "id": "ja-sub",
      "source": {
       "name": "Ani-One Asia",
       "url": "https://www.youtube.com/@AniOneAsia",
-      "note": "Официальный канал Ani-One; доступность зависит от страны."
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
      }
     }
    ],
@@ -298,7 +759,140 @@
      "title": "Серия 1",
      "voices": {
       "ru-sub": "bCVWl3QwKLk",
-      "ja-zh": "PsbybOUNaXk"
+      "ja-sub": "PsbybOUNaXk"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "9awo9KTfwvM"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "BnP1sKi6ed4"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "3soFO0KDt10"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "Ew4YzphGymo"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "xrjVYlY6pEw"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "gipganQI6OY"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "2K19R1vpcLc"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "v1srv3N-XJQ"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "D5jfDtHczbU"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "mveYGsA4c80"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "TTWviWOaP24"
+     }
+    },
+    {
+     "n": 13,
+     "title": "",
+     "voices": {
+      "ja-sub": "maYz1rbQfmg"
+     }
+    },
+    {
+     "n": 14,
+     "title": "",
+     "voices": {
+      "ja-sub": "3pUQM4up7r0"
+     }
+    },
+    {
+     "n": 15,
+     "title": "",
+     "voices": {
+      "ja-sub": "6wIcKv6DzkE"
+     }
+    },
+    {
+     "n": 16,
+     "title": "",
+     "voices": {
+      "ja-sub": "lPomUAlsUe4"
+     }
+    },
+    {
+     "n": 17,
+     "title": "",
+     "voices": {
+      "ja-sub": "fVkFSDj_qQs"
+     }
+    },
+    {
+     "n": 18,
+     "title": "",
+     "voices": {
+      "ja-sub": "yo3EhoEVTZY"
+     }
+    },
+    {
+     "n": 19,
+     "title": "",
+     "voices": {
+      "ja-sub": "XjAw2qhbDBY"
+     }
+    },
+    {
+     "n": 20,
+     "title": "",
+     "voices": {
+      "ja-sub": "NhVYvv73kZA"
      }
     }
    ]
@@ -341,6 +935,14 @@
       "url": "https://www.youtube.com/@crunchyroll2930",
       "note": "Официальный русскоязычный канал Crunchyroll: первая серия бесплатно, остальные — на легальных площадках."
      }
+    },
+    {
+     "id": "ru-sub",
+     "source": {
+      "name": "Crunchyroll Россия",
+      "url": "https://www.youtube.com/@crunchyroll2930",
+      "note": "Официальный русскоязычный канал Crunchyroll: первая серия бесплатно, остальные — на легальных площадках."
+     }
     }
    ],
    "episodes": [
@@ -348,7 +950,8 @@
      "n": 1,
      "title": "Серия 1",
      "voices": {
-      "ru": "QpffWnleWLw"
+      "ru": "QpffWnleWLw",
+      "ru-sub": "KRS6FhSw5aU"
      }
     }
    ]
@@ -366,6 +969,14 @@
       "url": "https://www.youtube.com/@crunchyroll2930",
       "note": "Официальный русскоязычный канал Crunchyroll: первая серия бесплатно, остальные — на легальных площадках."
      }
+    },
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
     }
    ],
    "episodes": [
@@ -373,7 +984,71 @@
      "n": 1,
      "title": "Серия 1",
      "voices": {
-      "ru": "OxHtMUentQ0"
+      "ru": "OxHtMUentQ0",
+      "ja-sub": "SeI5GETL4o0"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "dtKKt8Yc4jc"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "CKBZiWI7tN0"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "WH1CqGiwUt0"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "6YV1gvgahqQ"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "kh04frkEW8E"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "lHS7dLWpyX0"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "m-8Gks2djpc"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "KukudnBq8G0"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "4E242nbWYEE"
      }
     }
    ]
@@ -616,6 +1291,14 @@
       "url": "https://www.youtube.com/@crunchyroll2930",
       "note": "Официальный русскоязычный канал Crunchyroll: первая серия бесплатно, остальные — на легальных площадках."
      }
+    },
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
     }
    ],
    "episodes": [
@@ -623,7 +1306,85 @@
      "n": 1,
      "title": "Гора Фудзи и лапша быстрого приготовления",
      "voices": {
-      "ru-sub": "j3ll2swH_cE"
+      "ru-sub": "j3ll2swH_cE",
+      "ja-sub": "2C7Kp0yBpvo"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "n6yhyJWK6Gc"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "sRTnApq4wAs"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "XU1fcqc8U5I"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "8uTGxYiTWdE"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "PoIMYBRnhIE"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "FNl-PTZaJr8"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "hZlL4X1bVG8"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "xGWsySGScJU"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "9H3U1ezpJBw"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "akXOXSd4UPc"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "sk2YFkia37U"
      }
     }
    ]
@@ -685,11 +1446,11 @@
    "titleOriginal": "Saga of Tanya the Evil",
    "voices": [
     {
-     "id": "ja-zh",
+     "id": "ja-sub",
      "source": {
       "name": "Ani-One Asia",
       "url": "https://www.youtube.com/@AniOneAsia",
-      "note": "Официальный канал Ani-One; доступность зависит от страны."
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
      }
     }
    ],
@@ -698,7 +1459,84 @@
      "n": 1,
      "title": "Серия 1",
      "voices": {
-      "ja-zh": "Zo0gJUDll1o"
+      "ja-sub": "Zo0gJUDll1o"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "CWsFf71PV7o"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "mWSMnkspZbI"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "wpoXrnOu2EQ"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "9gZs4QoKjRc"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "DbLw679Wj3U"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "CDkDjKqslqU"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "41vu5ugMNp4"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "isAndNnBLvA"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "AOJjkfAWm0U"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "OQT7GvYzlKA"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "CKSenHLfGHQ"
      }
     }
    ]
@@ -725,6 +1563,4083 @@
      "title": "Серия 1",
      "voices": {
       "en": "QxRCVPqN7lw"
+     }
+    }
+   ]
+  },
+  {
+   "id": "akashic-records-of-bastard-magic-instructor",
+   "catalogId": "akashic-records-of-bastard-magic-instructor-21700",
+   "title": "Akashic Records of Bastard Magic Instructor",
+   "titleOriginal": "Akashic Records of Bastard Magic Instructor",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "5gFk7l66UIs"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "eJqHJ-GuFdM"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "XhMO3G6dBD0"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "dJxxqDV_ESM"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "zKe_-3rUFj4"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "2Y7I9lSgIlc"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "HYX0VT7IDw4"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "Wu4Q4VPQ7wQ"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "9nVWgO8C8fs"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "m4LCsajU0h0"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "iP6wS_RTSa4"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "ROLAaszgTx0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-place-further-than-the-universe",
+   "catalogId": "a-place-further-than-the-universe-99426",
+   "title": "Место дальше, чем Вселенная",
+   "titleOriginal": "A Place Further Than the Universe",
+   "voices": [
+    {
+     "id": "ru-sub",
+     "source": {
+      "name": "Crunchyroll Россия",
+      "url": "https://www.youtube.com/@crunchyroll2930",
+      "note": "Официальный русскоязычный канал Crunchyroll: первая серия бесплатно, остальные — на легальных площадках."
+     }
+    },
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Серия 1",
+     "voices": {
+      "ja-sub": "x--p4PSmv5M",
+      "ru-sub": "8RlHm9IpB3M"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "yfiVCxHZLB0"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "vihIPdMl1X0"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "uw9SXkiniC0"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "2VD3TVXlrxM"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "eLmNal_tw7I"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "0sWTXv8hHAo"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "0hjW7DysNiI"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "R7mHtXYAwDc"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "J66xj3T87NQ"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "3cxAHJIXROI"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "Wsq_cI5UwpE"
+     }
+    },
+    {
+     "n": 13,
+     "title": "",
+     "voices": {
+      "ja-sub": "fNOhVrarkCQ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "alya-sometimes-hides-her-feelings-in-russian",
+   "catalogId": "alya-sometimes-hides-her-feelings-in-russian-162804",
+   "title": "Иногда Аля внезапно кокетничает по-русски",
+   "titleOriginal": "Alya Sometimes Hides Her Feelings in Russian",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "C1PVPpUxzCM"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "VGtcQ_S0MuY"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "yfGNzZ_5Sig"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "tvNzmhlh4To"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "zMfeteQXy54"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "0aMiOcQQxVY"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "Zf5eyZ80ZAE"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "fmrQutA-hgc"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "EyGz2d9kI_s"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "0wJVofYxdd8"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "KD2SPe-kXQU"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "MTIjPcwBQGY"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bleach-thousand-year-blood-war",
+   "catalogId": "bleach-thousand-year-blood-war-116674",
+   "title": "BLEACH: Thousand-Year Blood War",
+   "titleOriginal": "BLEACH: Thousand-Year Blood War",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "uiw5xswZQsQ"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "R0DyETh9YLk"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "-CX-hyDz3pg"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "ij2A88BkiZA"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "c4drScAyU3s"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "EdsMxYeCdWM"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "FjMaBIIsWd8"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "h4fFa5z-A8g"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "A4CY2DOtkys"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "X8Vo-1RuUD4"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "_ORh_ZXtDcU"
+     }
+    },
+    {
+     "n": 13,
+     "title": "",
+     "voices": {
+      "ja-sub": "TUk-wAL9-I8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-masterful-cat-is-depressed-again-today",
+   "catalogId": "the-masterful-cat-is-depressed-again-today-149883",
+   "title": "Кот-домохозяин сегодня снова грустит",
+   "titleOriginal": "The Masterful Cat is Depressed Again Today",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "Fwg7PmPu0Xo"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "pXtPEBKKgUo"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "1pV48p396fw"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "H_7X9gbB4TE"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "RCLyPKAHkFs"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "xA9PmpJWOOY"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "5CIEWpYjHxs"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "fChzc0KWLd0"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "Yii2N6fNhL0"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "9MNSaURmkqQ"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "OYcjSKH1NlM"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "paDxfWuOqu0"
+     }
+    },
+    {
+     "n": 13,
+     "title": "",
+     "voices": {
+      "ja-sub": "X0ATMWOHoHI"
+     }
+    }
+   ]
+  },
+  {
+   "id": "my-teen-romantic-comedy-snafu-climax",
+   "catalogId": "my-teen-romantic-comedy-snafu-climax-108489",
+   "title": "My Teen Romantic Comedy SNAFU Climax!",
+   "titleOriginal": "My Teen Romantic Comedy SNAFU Climax!",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "bz2Z3Ik8JlQ"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "L6YTPGsvQOY"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "wmaCq7fFcFs"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "3GLtaGtCPcc"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "kY9r38oTM_g"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "aymslOCOvUk"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "IJg1gRpDTc0"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "r7TxFgVLRaA"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "KIq7eDHJkrI"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "_1BDwBtRLJQ"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "fQtygxSrLE4"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "pHerJQpswVE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "victoria-of-many-faces",
+   "catalogId": "victoria-of-many-faces-198709",
+   "title": "Victoria of Many Faces",
+   "titleOriginal": "Victoria of Many Faces",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "ekVtlo3vNpk"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "j7vZLp_QnSw"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "z_PB-w-wAqk"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "HEmjJUT9tk0"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "5QSaeFRBStg"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "Aa8hhLbYBgQ"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "a3tWdh2bC7g"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "o_7GZtOG_9E"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "mjwuvLG7vak"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-hundred-scenes-of-awajima",
+   "catalogId": "a-hundred-scenes-of-awajima-177501",
+   "title": "Сто видов Авадзимы",
+   "titleOriginal": "A Hundred Scenes of AWAJIMA",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "2H9BzzO3Qw0"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "KMuT5FLttXM"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "HIwtx_b-8AM"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "-RKOYlfJZkk"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "iWaH-a0ZO_Y"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "xhI4OVLojL8"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "bkjZnPDxP2U"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "7J9b7BB0l20"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "lHk84COGKWU"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "kE6iuu1yPA4"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "WWjsed8TuPQ"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "sUcsSINKtr8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-asterisk-war",
+   "catalogId": "the-asterisk-war-21131",
+   "title": "The Asterisk War",
+   "titleOriginal": "The Asterisk War",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "bpn-N7wThhU"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "nZQ_N-4cKks"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "JHw1ASblAqo"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "1EjqkR_bOdo"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "qBdbKvwXeCk"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "LeeEUyrYxi0"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "TnHr36Bn7BA"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "q-BouLfiMiY"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "QH05poyGpQQ"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "Qa3qCjqqMTY"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "xQChjsVkT-0"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "w4VyrmVZliM"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rooster-fighter",
+   "catalogId": "rooster-fighter-179813",
+   "title": "Rooster Fighter",
+   "titleOriginal": "Rooster Fighter",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "LthcDIraW2s"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "bgYxp_AWRUU"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "3brmTEz6SBA"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "MVQfA5IJMAA"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "cd8TvNqpjW4"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "l8JKf6rh5dQ"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "tHUkl3isodc"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "X-MJDx0_LDM"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "5Bvf_vMID_s"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "DobpIQR3jXc"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "McY3GrKSEbY"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "BXaDu8q4oG8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sentenced-to-be-a-hero",
+   "catalogId": "sentenced-to-be-a-hero-167152",
+   "title": "Приговорённый стать героем",
+   "titleOriginal": "Sentenced to Be a Hero",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "32kB4ciO40s"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "USaF7bbvi04"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "VqFG0fpWod8"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "UUfDNcejR28"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "a8HUOA7gtJ4"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "K8D_2PIJOOk"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "FDux73YJO3Y"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "V02QT7hzxCc"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "XbVaDZEnXxc"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "fXh8feEmdyA"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "uP1kFa4QyzY"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "bTKtlpiUqrQ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bleach",
+   "catalogId": "bleach-269",
+   "title": "Блич",
+   "titleOriginal": "Bleach",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "OgyORlzV0uw"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "7AR4YYJIiVY"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "mFTQ4NYTxbs"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "KalZH5_adEg"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "dwcJ0fUgzSE"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "TFVPrfLv6hM"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "bTygP4Wd9So"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "MOjm-s3s9-A"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "5y2xwJ_C7uA"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "EcNNZSo5ZZU"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "XKkyMJNnOnQ"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "_ws-4M2VRKk"
+     }
+    },
+    {
+     "n": 13,
+     "title": "",
+     "voices": {
+      "ja-sub": "ZsHui0Q_BMk"
+     }
+    },
+    {
+     "n": 14,
+     "title": "",
+     "voices": {
+      "ja-sub": "Y19sVz9OAa0"
+     }
+    },
+    {
+     "n": 15,
+     "title": "",
+     "voices": {
+      "ja-sub": "AKMyRxGSwaQ"
+     }
+    },
+    {
+     "n": 16,
+     "title": "",
+     "voices": {
+      "ja-sub": "m0uaxiKKeYs"
+     }
+    },
+    {
+     "n": 17,
+     "title": "",
+     "voices": {
+      "ja-sub": "ZE8cLfpI6G4"
+     }
+    },
+    {
+     "n": 18,
+     "title": "",
+     "voices": {
+      "ja-sub": "EVa6k5KQ-q4"
+     }
+    },
+    {
+     "n": 19,
+     "title": "",
+     "voices": {
+      "ja-sub": "BbzF1YcGQGs"
+     }
+    },
+    {
+     "n": 20,
+     "title": "",
+     "voices": {
+      "ja-sub": "1TiZoyI3MSs"
+     }
+    },
+    {
+     "n": 21,
+     "title": "",
+     "voices": {
+      "ja-sub": "ZJeywbY-RdE"
+     }
+    },
+    {
+     "n": 22,
+     "title": "",
+     "voices": {
+      "ja-sub": "CJfxux9hYfI"
+     }
+    },
+    {
+     "n": 23,
+     "title": "",
+     "voices": {
+      "ja-sub": "UMCAI67-WlM"
+     }
+    },
+    {
+     "n": 24,
+     "title": "",
+     "voices": {
+      "ja-sub": "3w5hhxwqS2w"
+     }
+    },
+    {
+     "n": 25,
+     "title": "",
+     "voices": {
+      "ja-sub": "L_i2E4BA_sk"
+     }
+    },
+    {
+     "n": 26,
+     "title": "",
+     "voices": {
+      "ja-sub": "SJGHAnWjxug"
+     }
+    },
+    {
+     "n": 27,
+     "title": "",
+     "voices": {
+      "ja-sub": "h_3YGYqENIE"
+     }
+    },
+    {
+     "n": 28,
+     "title": "",
+     "voices": {
+      "ja-sub": "dLb1cZNkYa4"
+     }
+    },
+    {
+     "n": 29,
+     "title": "",
+     "voices": {
+      "ja-sub": "RzCg0jjJe2w"
+     }
+    },
+    {
+     "n": 30,
+     "title": "",
+     "voices": {
+      "ja-sub": "PLsxsc1jtOE"
+     }
+    },
+    {
+     "n": 31,
+     "title": "",
+     "voices": {
+      "ja-sub": "mEcOjY7-9EA"
+     }
+    },
+    {
+     "n": 32,
+     "title": "",
+     "voices": {
+      "ja-sub": "4KDZV_Epy3s"
+     }
+    },
+    {
+     "n": 33,
+     "title": "",
+     "voices": {
+      "ja-sub": "z517s6oc5uA"
+     }
+    },
+    {
+     "n": 34,
+     "title": "",
+     "voices": {
+      "ja-sub": "Vqb3KGUJOEU"
+     }
+    },
+    {
+     "n": 35,
+     "title": "",
+     "voices": {
+      "ja-sub": "jILn8RRHPzo"
+     }
+    },
+    {
+     "n": 36,
+     "title": "",
+     "voices": {
+      "ja-sub": "OFqVNTqnxDk"
+     }
+    },
+    {
+     "n": 37,
+     "title": "",
+     "voices": {
+      "ja-sub": "cQCKsgqx408"
+     }
+    },
+    {
+     "n": 38,
+     "title": "",
+     "voices": {
+      "ja-sub": "swqoLprMxtM"
+     }
+    },
+    {
+     "n": 39,
+     "title": "",
+     "voices": {
+      "ja-sub": "r6Bz5PaMLFY"
+     }
+    },
+    {
+     "n": 40,
+     "title": "",
+     "voices": {
+      "ja-sub": "y0PjSqCZY9g"
+     }
+    },
+    {
+     "n": 41,
+     "title": "",
+     "voices": {
+      "ja-sub": "pW9m_9bHt1g"
+     }
+    },
+    {
+     "n": 42,
+     "title": "",
+     "voices": {
+      "ja-sub": "xBWU3cmIZo8"
+     }
+    },
+    {
+     "n": 43,
+     "title": "",
+     "voices": {
+      "ja-sub": "G1-vj19oMGA"
+     }
+    },
+    {
+     "n": 44,
+     "title": "",
+     "voices": {
+      "ja-sub": "ymRgavctEY4"
+     }
+    },
+    {
+     "n": 45,
+     "title": "",
+     "voices": {
+      "ja-sub": "U5N2cJDMfdo"
+     }
+    },
+    {
+     "n": 46,
+     "title": "",
+     "voices": {
+      "ja-sub": "K6BxHCuL188"
+     }
+    },
+    {
+     "n": 47,
+     "title": "",
+     "voices": {
+      "ja-sub": "6Rvg1aoCovs"
+     }
+    },
+    {
+     "n": 48,
+     "title": "",
+     "voices": {
+      "ja-sub": "Z14iZeKFO5c"
+     }
+    },
+    {
+     "n": 49,
+     "title": "",
+     "voices": {
+      "ja-sub": "LweR5-qrs7o"
+     }
+    },
+    {
+     "n": 50,
+     "title": "",
+     "voices": {
+      "ja-sub": "8KMoCjx7B-o"
+     }
+    },
+    {
+     "n": 51,
+     "title": "",
+     "voices": {
+      "ja-sub": "cdZ4t459tBw"
+     }
+    },
+    {
+     "n": 52,
+     "title": "",
+     "voices": {
+      "ja-sub": "C5zelp31GXM"
+     }
+    },
+    {
+     "n": 53,
+     "title": "",
+     "voices": {
+      "ja-sub": "XN6gKppA3FE"
+     }
+    },
+    {
+     "n": 54,
+     "title": "",
+     "voices": {
+      "ja-sub": "qOP6s_6ZMew"
+     }
+    },
+    {
+     "n": 55,
+     "title": "",
+     "voices": {
+      "ja-sub": "o2Db3PVXdCY"
+     }
+    },
+    {
+     "n": 56,
+     "title": "",
+     "voices": {
+      "ja-sub": "wxZwSzh0vcw"
+     }
+    },
+    {
+     "n": 57,
+     "title": "",
+     "voices": {
+      "ja-sub": "wRPU9fKyegY"
+     }
+    },
+    {
+     "n": 58,
+     "title": "",
+     "voices": {
+      "ja-sub": "nnDBXRcM5W0"
+     }
+    },
+    {
+     "n": 59,
+     "title": "",
+     "voices": {
+      "ja-sub": "mCuvxjwm-9g"
+     }
+    },
+    {
+     "n": 61,
+     "title": "",
+     "voices": {
+      "ja-sub": "XRjJ6BARGeI"
+     }
+    },
+    {
+     "n": 62,
+     "title": "",
+     "voices": {
+      "ja-sub": "rRFlvaHR4qs"
+     }
+    },
+    {
+     "n": 63,
+     "title": "",
+     "voices": {
+      "ja-sub": "DW3qf3ixIqc"
+     }
+    },
+    {
+     "n": 64,
+     "title": "",
+     "voices": {
+      "ja-sub": "v5nVMycA78U"
+     }
+    },
+    {
+     "n": 65,
+     "title": "",
+     "voices": {
+      "ja-sub": "0Af0vD8Ew5I"
+     }
+    },
+    {
+     "n": 66,
+     "title": "",
+     "voices": {
+      "ja-sub": "JAqbd4CQCNI"
+     }
+    },
+    {
+     "n": 67,
+     "title": "",
+     "voices": {
+      "ja-sub": "Ktj5XYh8oYA"
+     }
+    },
+    {
+     "n": 68,
+     "title": "",
+     "voices": {
+      "ja-sub": "OAETyl7ghBs"
+     }
+    },
+    {
+     "n": 69,
+     "title": "",
+     "voices": {
+      "ja-sub": "nrwf2o4JPq4"
+     }
+    },
+    {
+     "n": 70,
+     "title": "",
+     "voices": {
+      "ja-sub": "W0qqYngpLzw"
+     }
+    },
+    {
+     "n": 71,
+     "title": "",
+     "voices": {
+      "ja-sub": "aGsM-36V0HE"
+     }
+    },
+    {
+     "n": 72,
+     "title": "",
+     "voices": {
+      "ja-sub": "dx8snn91DxQ"
+     }
+    },
+    {
+     "n": 73,
+     "title": "",
+     "voices": {
+      "ja-sub": "utPWzn_qYgw"
+     }
+    },
+    {
+     "n": 74,
+     "title": "",
+     "voices": {
+      "ja-sub": "l5C_Fv1pm24"
+     }
+    },
+    {
+     "n": 75,
+     "title": "",
+     "voices": {
+      "ja-sub": "_wx5b4FVQXU"
+     }
+    },
+    {
+     "n": 76,
+     "title": "",
+     "voices": {
+      "ja-sub": "5ZQJjmdSCoU"
+     }
+    },
+    {
+     "n": 77,
+     "title": "",
+     "voices": {
+      "ja-sub": "sNG_ghUfAPA"
+     }
+    },
+    {
+     "n": 78,
+     "title": "",
+     "voices": {
+      "ja-sub": "0Fz7644i6tY"
+     }
+    },
+    {
+     "n": 79,
+     "title": "",
+     "voices": {
+      "ja-sub": "FmyeEjMKfOA"
+     }
+    },
+    {
+     "n": 80,
+     "title": "",
+     "voices": {
+      "ja-sub": "8iyI3ob4-oY"
+     }
+    },
+    {
+     "n": 81,
+     "title": "",
+     "voices": {
+      "ja-sub": "STHFBJh9sng"
+     }
+    },
+    {
+     "n": 82,
+     "title": "",
+     "voices": {
+      "ja-sub": "hWFyHkSpJMM"
+     }
+    },
+    {
+     "n": 83,
+     "title": "",
+     "voices": {
+      "ja-sub": "01_RK_k0I5c"
+     }
+    },
+    {
+     "n": 84,
+     "title": "",
+     "voices": {
+      "ja-sub": "4sKt9IkZ0bM"
+     }
+    },
+    {
+     "n": 85,
+     "title": "",
+     "voices": {
+      "ja-sub": "4gDbpUo9Afk"
+     }
+    },
+    {
+     "n": 86,
+     "title": "",
+     "voices": {
+      "ja-sub": "hEyi_HZOhyU"
+     }
+    },
+    {
+     "n": 87,
+     "title": "",
+     "voices": {
+      "ja-sub": "4IYwuDuznRQ"
+     }
+    },
+    {
+     "n": 88,
+     "title": "",
+     "voices": {
+      "ja-sub": "3gbplDhUbEA"
+     }
+    },
+    {
+     "n": 89,
+     "title": "",
+     "voices": {
+      "ja-sub": "THL85HFDSUc"
+     }
+    },
+    {
+     "n": 90,
+     "title": "",
+     "voices": {
+      "ja-sub": "mWqO40veMto"
+     }
+    },
+    {
+     "n": 91,
+     "title": "",
+     "voices": {
+      "ja-sub": "ctc2Kr0qiSs"
+     }
+    },
+    {
+     "n": 92,
+     "title": "",
+     "voices": {
+      "ja-sub": "1kEOnU5yj_M"
+     }
+    },
+    {
+     "n": 93,
+     "title": "",
+     "voices": {
+      "ja-sub": "cQEOTHbWdxo"
+     }
+    },
+    {
+     "n": 94,
+     "title": "",
+     "voices": {
+      "ja-sub": "HBz11zOT290"
+     }
+    },
+    {
+     "n": 95,
+     "title": "",
+     "voices": {
+      "ja-sub": "a_tq5DbuU5M"
+     }
+    },
+    {
+     "n": 96,
+     "title": "",
+     "voices": {
+      "ja-sub": "_IRFVA3mYtk"
+     }
+    },
+    {
+     "n": 97,
+     "title": "",
+     "voices": {
+      "ja-sub": "xFKBtFkNfgg"
+     }
+    },
+    {
+     "n": 98,
+     "title": "",
+     "voices": {
+      "ja-sub": "J7ye3TPcER0"
+     }
+    },
+    {
+     "n": 99,
+     "title": "",
+     "voices": {
+      "ja-sub": "n1HBnXzz-SM"
+     }
+    },
+    {
+     "n": 100,
+     "title": "",
+     "voices": {
+      "ja-sub": "Xt-emJ68imI"
+     }
+    },
+    {
+     "n": 110,
+     "title": "",
+     "voices": {
+      "ja-sub": "y7w3NMAmVP0"
+     }
+    },
+    {
+     "n": 111,
+     "title": "",
+     "voices": {
+      "ja-sub": "d4uDqVPeRUI"
+     }
+    },
+    {
+     "n": 168,
+     "title": "",
+     "voices": {
+      "ja-sub": "8_0vE6856Ac"
+     }
+    },
+    {
+     "n": 169,
+     "title": "",
+     "voices": {
+      "ja-sub": "1Yr2mLy431I"
+     }
+    },
+    {
+     "n": 230,
+     "title": "",
+     "voices": {
+      "ja-sub": "dFdBvLBCOdA"
+     }
+    },
+    {
+     "n": 231,
+     "title": "",
+     "voices": {
+      "ja-sub": "Xaf5vT2EQBs"
+     }
+    },
+    {
+     "n": 266,
+     "title": "",
+     "voices": {
+      "ja-sub": "kWoREEXuB68"
+     }
+    },
+    {
+     "n": 267,
+     "title": "",
+     "voices": {
+      "ja-sub": "U9ZWD9PI0mc"
+     }
+    },
+    {
+     "n": 312,
+     "title": "",
+     "voices": {
+      "ja-sub": "pVVzc-vUOk8"
+     }
+    },
+    {
+     "n": 313,
+     "title": "",
+     "voices": {
+      "ja-sub": "k8Vyq7jyfVs"
+     }
+    }
+   ]
+  },
+  {
+   "id": "with-you-and-the-rain",
+   "catalogId": "with-you-and-the-rain-180425",
+   "title": "With You and the Rain",
+   "titleOriginal": "With You and the Rain",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "s356-krFgUc"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "7blNfsq5UNE"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "_B9nDhhVKBQ"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "vZteFAEFkO0"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "ysvkunYyRLc"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "JY1KJapX9UI"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "fwar0mLtunA"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "WhYGlSrL2mk"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "rLukHqcXemc"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "nFB-U_iLP5U"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "TqV2smd8SGU"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "ak1o9T_HmDY"
+     }
+    }
+   ]
+  },
+  {
+   "id": "detectives-these-days-are-crazy",
+   "catalogId": "detectives-these-days-are-crazy-180460",
+   "title": "Detectives These Days Are Crazy!",
+   "titleOriginal": "Detectives These Days Are Crazy!",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "Rw9PdcGytb0"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "lykJAaGo5dI"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "WWyUyEzSeWE"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "bcB7hnq50Wo"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "Ui56R8eUqYc"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "35NXF95Uekk"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "gksB5pgzipc"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "jQ7Bj0wbIJ4"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "lvAIeaIp8jw"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "RKlHjobuza8"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "nmqgcYtRNos"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "KiYJgFkGwrE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "devils-line",
+   "catalogId": "devils-line-99531",
+   "title": "Devils' Line",
+   "titleOriginal": "Devils' Line",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "WkvPeI1aFXM"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "-jJ_Rqo6Uf0"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "KhZSARFGF9A"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "dVz28r-1784"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "89osg-kWI4A"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "BJuUsz7CWr4"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "dDJTJ8XDJBo"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "JqepHuRP0h8"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "gaph7KYTOXU"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "1BHMV0e647A"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "ZNmZOMkWzrM"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "F41qVjvWluk"
+     }
+    }
+   ]
+  },
+  {
+   "id": "shoshimin-how-to-become-ordinary-season-2",
+   "catalogId": "shoshimin-how-to-become-ordinary-season-2-181182",
+   "title": "SHOSHIMIN: How to become Ordinary Season 2",
+   "titleOriginal": "SHOSHIMIN: How to become Ordinary Season 2",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "SGQx-9pSUCc"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "_qf9Q08LIEY"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "DEGj3WV5qLM"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "1fTgHQJnkXE"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "b0EHEIjtHDA"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "o9s19YmghH0"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "JBBeCg0iAAQ"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "y9x2Xd5sVag"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "BRqIZZ3Hvlc"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "77H9ITiOJJk"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "VORWVour9VE"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "lVn0BHEj5XQ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "masamune-kun-s-revenge",
+   "catalogId": "masamune-kun-s-revenge-21857",
+   "title": "Месть Масамунэ",
+   "titleOriginal": "Masamune-kun's Revenge",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "P2xrTMFANMM"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "_uURTMXFXio"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "05sgruQ3f8s"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "dNClEaBedIY"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "MLcS9TX30gQ"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "IeMWSSF_RsI"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "GjQZtxXkoVY"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "DnP3sg8JBQI"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "3jf4m97LuTs"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "hFCinXYDZPI"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "sBbSgNQPb_Q"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "xXL2rzn4NA4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "shoshimin-how-to-become-ordinary",
+   "catalogId": "shoshimin-how-to-become-ordinary-173295",
+   "title": "SHOSHIMIN: How to Become Ordinary",
+   "titleOriginal": "SHOSHIMIN: How to Become Ordinary",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "f0d-8_Jy8lw"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "GHBUIwYC4lg"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "KdfgQeZSyMs"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "kpsLv7jyQkE"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "XXLKh230g3U"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "f7NsriVoPDk"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "-kMnQS71Jto"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "JhhhQ7LbADI"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "DRn8ydaPhbo"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "o5EBGgS54tc"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dog-signal",
+   "catalogId": "dog-signal-160514",
+   "title": "DOG SIGNAL",
+   "titleOriginal": "DOG SIGNAL",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "pJiFPe8ijTA"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "fPpFTZEjkq0"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "Q5SnKwvbS1U"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "tO_dtGarDKc"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "R_LqKVTS6kU"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "QlvsyK3jlq4"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "X0K3imNMBTM"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "amFX5fpXp14"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "0F7l2hz1iI4"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "vTEc7k3pscA"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "A7kf6LQ7sFM"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "tG3tR9VcNQ0"
+     }
+    },
+    {
+     "n": 13,
+     "title": "",
+     "voices": {
+      "ja-sub": "EovGSUEv46A"
+     }
+    },
+    {
+     "n": 14,
+     "title": "",
+     "voices": {
+      "ja-sub": "AAITVHvWPX4"
+     }
+    },
+    {
+     "n": 15,
+     "title": "",
+     "voices": {
+      "ja-sub": "eZgjl7Ck3po"
+     }
+    },
+    {
+     "n": 16,
+     "title": "",
+     "voices": {
+      "ja-sub": "s2MUCBTFRT8"
+     }
+    },
+    {
+     "n": 17,
+     "title": "",
+     "voices": {
+      "ja-sub": "UbUhRn4-kzs"
+     }
+    },
+    {
+     "n": 18,
+     "title": "",
+     "voices": {
+      "ja-sub": "EgNmmm_TkLk"
+     }
+    },
+    {
+     "n": 19,
+     "title": "",
+     "voices": {
+      "ja-sub": "NXSZJhvXuDc"
+     }
+    },
+    {
+     "n": 20,
+     "title": "",
+     "voices": {
+      "ja-sub": "5ZdhDFxvk6E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-ice-guy-and-his-cool-female-colleague",
+   "catalogId": "the-ice-guy-and-his-cool-female-colleague-151252",
+   "title": "The Ice Guy and His Cool Female Colleague",
+   "titleOriginal": "The Ice Guy and His Cool Female Colleague",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "I-XxrUz3Qns"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "JVZH68GfPMc"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "hiO4o-mIgLk"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "Bq-wgAfozwM"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "Khxm1sOMsBs"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "8phwr3FSxWs"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "eb_gWTNMPqc"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "_vSSIV5uQs8"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "8pcvkIRMFA0"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "lUSNplu1sQk"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "Vfs-GclY2bw"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "lEkpCvQSxmM"
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-human-crazy-university",
+   "catalogId": "the-human-crazy-university-154545",
+   "title": "The Human Crazy University",
+   "titleOriginal": "The Human Crazy University",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "REWE4fI3bs0"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "8xevGbCXkg4"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "--hj5LHxiOM"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "Anxc-mN73A8"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "Bjo0YLXM_3A"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "uaG0SqVJQyg"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "Gf3pEtOjliU"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "RZlmtj84gfA"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "64uJAfCBzEA"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "GoP_FypPt0E"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "wSIMQUt826g"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "viNCq1qpBUo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "more-than-a-married-couple-but-not-lovers",
+   "catalogId": "more-than-a-married-couple-but-not-lovers-141949",
+   "title": "Больше чем пара, меньше чем любовники",
+   "titleOriginal": "More than a Married Couple, but Not Lovers.",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "VTTBAbJzZOk"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "HaBK3yM23DA"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "mom7cqMRqDc"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "pVSedrXE6vo"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "QVQg4IpJNxk"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "va6RlZrbs1E"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "ATqgrPrSmKQ"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "EKD19q-SGMs"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "TEZN-83ChaU"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "lO9VrGFFtmc"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "h33943W4Rwc"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "7E628eZ_T5w"
+     }
+    }
+   ]
+  },
+  {
+   "id": "reincarnated-as-a-sword",
+   "catalogId": "reincarnated-as-a-sword-139587",
+   "title": "Перерождение в меч",
+   "titleOriginal": "Reincarnated as a Sword",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "pb_4_SwIp4g"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "gRMJV_ZfF-w"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "UOUkqi00ljs"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "PgmFYr-TsS8"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "iePNxNswFW0"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "4PLWde5XFRs"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "439I7AMzSNE"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "LHLBYmAYIlM"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "1DAGCFqQydQ"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "qq6blA-6Ic0"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "_xK7PSJN7_U"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "oZNkV0DHRbw"
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-yakuza-s-guide-to-babysitting",
+   "catalogId": "the-yakuza-s-guide-to-babysitting-138882",
+   "title": "The Yakuza's Guide to Babysitting",
+   "titleOriginal": "The Yakuza's Guide to Babysitting",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "ObAnxkfBCPU"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "2mha5qkMMuA"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "iEs3qtVscts"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "0Mnxk-mbnYI"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "Btf4-QYB3mY"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "J29mGIJpHds"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "_aAZt15oH3g"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "jFG1ihDnm7E"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "cnCCmpgXZAU"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "rlhyCDntrRw"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "hGOvA3XWaEc"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "sx8yHHlL56c"
+     }
+    }
+   ]
+  },
+  {
+   "id": "higurashi-when-they-cry-sotsu",
+   "catalogId": "higurashi-when-they-cry-sotsu-131149",
+   "title": "HIGURASHI: Когда плачут цикады — SOTSU",
+   "titleOriginal": "Higurashi: When They Cry - SOTSU",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "MP_5XFigDbE"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "zGdvq8xmPxk"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "HJONE6HX_30"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "rvs5I0Kw2JM"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "7Wv-WNIhopY"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "chzD7fubMYg"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "KR2bSwJ_EJs"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "y9Gkv6gC0c0"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "jOBB1-1LTdQ"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "vB-U7vQ9Noo"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "BA9Waf4wWj4"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "q41kgCqv7nY"
+     }
+    },
+    {
+     "n": 13,
+     "title": "",
+     "voices": {
+      "ja-sub": "WEBwAZKX478"
+     }
+    },
+    {
+     "n": 14,
+     "title": "",
+     "voices": {
+      "ja-sub": "9_ifJE_t6GY"
+     }
+    },
+    {
+     "n": 15,
+     "title": "",
+     "voices": {
+      "ja-sub": "ZbGPKu6RmmQ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "megalobox",
+   "catalogId": "megalobox-100298",
+   "title": "Megalobox",
+   "titleOriginal": "Megalobox",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "wGoY6JeUiaM"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "UFYE7L_jnnk"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "gNzC0V9QxRQ"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "Qm2Svrssblk"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "5bPjZrwSARM"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "4i27cIkyf6g"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "XCQJynSKYdg"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "LdXSGd5SsbA"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "4ZOsD48Ql10"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "WcfFZQ-qg-E"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "4Da_U65brbA"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "ope3wZE1MC0"
+     }
+    },
+    {
+     "n": 13,
+     "title": "",
+     "voices": {
+      "ja-sub": "hvhyionWywQ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "laid-back-camp-season2",
+   "catalogId": "laid-back-camp-season2-104459",
+   "title": "LAID-BACK CAMP SEASON2",
+   "titleOriginal": "LAID-BACK CAMP SEASON2",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "jycSbANT_qw"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "dSfXILVW7yk"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "hgOsGfjF0Ys"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "zdyTu-LS4tY"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "E4ZNjUcvlEM"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "vYH9nYc81_U"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "QHrfjTR88Ok"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "B7Hv8unabNw"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "-8dJqdzT_XU"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "MAPbaAK7XRs"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "I0U7RhL4CiE"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "93S5Hsa8-gc"
+     }
+    },
+    {
+     "n": 13,
+     "title": "",
+     "voices": {
+      "ja-sub": "H2Pp8oAfXJY"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gibiate",
+   "catalogId": "gibiate-110446",
+   "title": "GIBIATE",
+   "titleOriginal": "GIBIATE",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "X3OL6McaTAs"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "vHfPEUhuWNM"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "jkp_-Hvzuzo"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "gDxPYCViOZQ"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "_fq7Gy0xAM4"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "rUVE-TgGx_U"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "Wal8ZtbBEkk"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "Wfq05k1hzko"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "YvQttxMGB0w"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "d6D_WrvJ2os"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "eeQRRrQCv-w"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "mTtbO85Mvk8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorcerous-stabber-orphen",
+   "catalogId": "sorcerous-stabber-orphen-101367",
+   "title": "Sorcerous Stabber Orphen",
+   "titleOriginal": "Sorcerous Stabber Orphen",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "fkQT7V6-rsw"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "ZOVWmvYYEk4"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "YU8aESjS0ts"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "eCIireEtQaU"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "TLH-_XPibBI"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "WnGtk6MAneo"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "lflNXS75dRI"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "MduU8VoFNxE"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "n4aJYlnZM_g"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "OUoTmlOKcKU"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "033JczLnC9o"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "exS3X9Zmon0"
+     }
+    },
+    {
+     "n": 13,
+     "title": "",
+     "voices": {
+      "ja-sub": "0NYGQ94ZY6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "no-game-no-life",
+   "catalogId": "no-game-no-life-19815",
+   "title": "No Game, No Life",
+   "titleOriginal": "No Game, No Life",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "gqjTKopCisQ"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "x0raY7qBqkY"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "WqdFdkqmSOs"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "ELHLljzuhvs"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "klbItKYCOFA"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "wWxjvXgN5YM"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "wMb5w0pXFjM"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "OQeZ7bj2DJo"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "5bPmzOF-kE0"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "Te08PqgZk-Y"
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-aquatope-on-white-sand",
+   "catalogId": "the-aquatope-on-white-sand-128545",
+   "title": "Акватоп на белом песке",
+   "titleOriginal": "The aquatope on white sand",
+   "voices": [
+    {
+     "id": "ru-sub",
+     "source": {
+      "name": "Crunchyroll Россия",
+      "url": "https://www.youtube.com/@crunchyroll2930",
+      "note": "Официальный русскоязычный канал Crunchyroll: первая серия бесплатно, остальные — на легальных площадках."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Серия 1",
+     "voices": {
+      "ru-sub": "8EZoi3AqVqg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "miss-kobayashi-s-dragon-maid",
+   "catalogId": "miss-kobayashi-s-dragon-maid-21776",
+   "title": "Дракониха-горничная госпожи Кобаяси",
+   "titleOriginal": "Miss Kobayashi's Dragon Maid",
+   "voices": [
+    {
+     "id": "ru-sub",
+     "source": {
+      "name": "Crunchyroll Россия",
+      "url": "https://www.youtube.com/@crunchyroll2930",
+      "note": "Официальный русскоязычный канал Crunchyroll: первая серия бесплатно, остальные — на легальных площадках."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Серия 1",
+     "voices": {
+      "ru-sub": "IgjJTIyeh6w"
+     }
+    }
+   ]
+  },
+  {
+   "id": "how-to-keep-a-mummy",
+   "catalogId": "how-to-keep-a-mummy-99390",
+   "title": "How to Keep a Mummy",
+   "titleOriginal": "How to Keep a Mummy",
+   "voices": [
+    {
+     "id": "ru-sub",
+     "source": {
+      "name": "Crunchyroll Россия",
+      "url": "https://www.youtube.com/@crunchyroll2930",
+      "note": "Официальный русскоязычный канал Crunchyroll: первая серия бесплатно, остальные — на легальных площадках."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Серия 1",
+     "voices": {
+      "ru-sub": "tS09AmLPyoE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "takt-op-destiny",
+   "catalogId": "takt-op-destiny-131565",
+   "title": "Такт. Опус Дестини",
+   "titleOriginal": "takt op.Destiny",
+   "voices": [
+    {
+     "id": "ru-sub",
+     "source": {
+      "name": "Crunchyroll Россия",
+      "url": "https://www.youtube.com/@crunchyroll2930",
+      "note": "Официальный русскоязычный канал Crunchyroll: первая серия бесплатно, остальные — на легальных площадках."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Серия 1",
+     "voices": {
+      "ru-sub": "o6cTQsCFrJ8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seirei-gensouki-spirit-chronicles",
+   "catalogId": "seirei-gensouki-spirit-chronicles-126546",
+   "title": "Хроники духов",
+   "titleOriginal": "Seirei Gensouki: Spirit Chronicles",
+   "voices": [
+    {
+     "id": "ru-sub",
+     "source": {
+      "name": "Crunchyroll Россия",
+      "url": "https://www.youtube.com/@crunchyroll2930",
+      "note": "Официальный русскоязычный канал Crunchyroll: первая серия бесплатно, остальные — на легальных площадках."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Серия 1",
+     "voices": {
+      "ru-sub": "f8qKVRGEtcs"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mobile-fighter-g-gundam",
+   "catalogId": "mobile-fighter-g-gundam-96",
+   "title": "Mobile Fighter G Gundam",
+   "titleOriginal": "Mobile Fighter G Gundam",
+   "voices": [
+    {
+     "id": "ja-en",
+     "source": {
+      "name": "GUNDAM.INFO",
+      "url": "https://www.youtube.com/@GUNDAMINFO",
+      "note": "Официальный канал Sunrise / Bandai Namco (английские субтитры)."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Gundams Fallen onto the Earth",
+     "voices": {
+      "ja-en": "eKFM63BIxzY"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bleach-thousand-year-blood-war-the-conflict",
+   "catalogId": "bleach-thousand-year-blood-war-the-conflict-169755",
+   "title": "Блич: Тысячелетняя кровавая война — Конфликт",
+   "titleOriginal": "BLEACH: Thousand-Year Blood War - The Conflict",
+   "voices": [
+    {
+     "id": "ja-sub",
+     "source": {
+      "name": "Ani-One Asia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "note": "Официальный канал Ani-One: японская речь, субтитры (английские или китайские — зависит от страны); часть роликов доступна не во всех странах."
+     }
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "voices": {
+      "ja-sub": "LMwDwSXr36I"
+     }
+    },
+    {
+     "n": 2,
+     "title": "",
+     "voices": {
+      "ja-sub": "_8qisi_KeP4"
+     }
+    },
+    {
+     "n": 3,
+     "title": "",
+     "voices": {
+      "ja-sub": "1PTWz-sDxwI"
+     }
+    },
+    {
+     "n": 4,
+     "title": "",
+     "voices": {
+      "ja-sub": "4kHiLqHo2BM"
+     }
+    },
+    {
+     "n": 5,
+     "title": "",
+     "voices": {
+      "ja-sub": "RQ9ZflCreOs"
+     }
+    },
+    {
+     "n": 6,
+     "title": "",
+     "voices": {
+      "ja-sub": "UXMQSk-D22w"
+     }
+    },
+    {
+     "n": 7,
+     "title": "",
+     "voices": {
+      "ja-sub": "3GDIzjytUNg"
+     }
+    },
+    {
+     "n": 8,
+     "title": "",
+     "voices": {
+      "ja-sub": "sBLLkjv3pK4"
+     }
+    },
+    {
+     "n": 9,
+     "title": "",
+     "voices": {
+      "ja-sub": "LF-pAcBrC14"
+     }
+    },
+    {
+     "n": 10,
+     "title": "",
+     "voices": {
+      "ja-sub": "RTGYtVL9z28"
+     }
+    },
+    {
+     "n": 11,
+     "title": "",
+     "voices": {
+      "ja-sub": "luF1f3ZS6Xg"
+     }
+    },
+    {
+     "n": 12,
+     "title": "",
+     "voices": {
+      "ja-sub": "q_OvFv0czFw"
+     }
+    },
+    {
+     "n": 13,
+     "title": "",
+     "voices": {
+      "ja-sub": "DLnlJfuj23s"
+     }
+    },
+    {
+     "n": 14,
+     "title": "",
+     "voices": {
+      "ja-sub": "FaTddpUPxl8"
      }
     }
    ]

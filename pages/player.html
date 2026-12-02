@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="../css/player.css">
   <link rel="stylesheet" href="../css/chat.css">
   <link rel="stylesheet" href="../css/games.css">
-  <link rel="stylesheet" href="../css/anime-player.css?v=sources1">
+  <link rel="stylesheet" href="../css/anime-player.css?v=fill1">
 </head>
 <body>
   <header class="site-header">
@@ -77,7 +77,7 @@
 
     <aside class="ap-sidebar">
       <section class="ap-side" aria-label="Серии">
-        <div class="ap-side-head">ЭПИЗОДЫ <span id="apCount"></span></div>
+        <div class="ap-side-head">ЭПИЗОДЫ <span class="ap-side-tools"><input type="number" class="ap-jump" id="apJump" min="1" inputmode="numeric" placeholder="№" aria-label="Перейти к серии по номеру" hidden><span id="apCount"></span></span></div>
         <ol class="ap-list" id="apEpisodes"></ol>
       </section>
       <section class="ap-side ap-pick" aria-labelledby="apPickTitle">
@@ -97,7 +97,7 @@
   </footer>
 
   <script src="../js/watch-platforms.js"></script><!-- легальные площадки для тайтлов без открытых серий -->
-  <script src="../js/anime-player.js?v=sources1" defer></script>
+  <script src="../js/anime-player.js?v=fill1" defer></script>
   <script src="../js/movies-data.js"></script>
   <script src="../js/anime-search.js"></script>
   <script src="../js/site-search.js"></script>

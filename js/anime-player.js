@@ -651,6 +651,8 @@
     if (!sr.episodes.length) list.appendChild(el('li', 'ap-empty', 'Видео для этого тайтла пока нет.'));
     var full = sr.episodes.some(function (e) { return !e.trailer; });
     $('apCount').textContent = full ? sr.episodes.length + ' ' + plural(sr.episodes.length, 'серия', 'серии', 'серий') : (sr.episodes.length ? 'трейлер' : '—');
+    $('apJump').hidden = sr.episodes.length < 20;          // в длинных сериалах — переход к серии по номеру
+    $('apJump').value = '';
     fillMeta();
   }
   function plural(n, one, few, many) { var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; }
@@ -793,6 +795,13 @@
   var t;
   $('apPickInput').addEventListener('input', function () { clearTimeout(t); var v = this.value; t = setTimeout(function () { renderPicker(v); }, 180); });
   $('apPickBtn').addEventListener('click', focusPicker);
+  $('apJump').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var n = parseInt(this.value, 10), eps = state.series ? state.series.episodes : [];
+    var i = eps.findIndex(function (x) { return x.n === n; });
+    if (i < 0) i = eps.findIndex(function (x) { return x.n > n; });   // такой серии нет — ближайшая следующая
+    if (i >= 0) selectEpisode(i, true);
+  });
 
   Promise.all([
     getJson('data/player-episodes.json'),
