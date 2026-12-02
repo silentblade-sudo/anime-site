@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ANIME FAN.TV — смотреть аниме — Anime Fan Club</title>
-  <meta name="description" content="ANIME FAN.TV: официальные бесплатные серии аниме прямо на сайте — выбор серии, два сервера и автопереход.">
+  <meta name="description" content="ANIME FAN.TV: любое аниме из каталога сайта — официальные бесплатные серии, трейлеры и ссылки на легальные площадки.">
   <link rel="icon" href="../img/logo-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="../img/logo-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="../img/logo-180.png">
@@ -52,6 +52,7 @@
           <button type="button" class="ap-btn" id="apNext">След. →</button>
           <label class="ap-auto"><input type="checkbox" id="apAutoNext" checked> Автопереход</label>
           <a class="ap-btn" id="apYoutube" href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+          <button type="button" class="ap-btn" id="apPickBtn">☰ Выбрать аниме</button>
         </div>
       </div>
 
@@ -61,14 +62,24 @@
         <p class="ap-orig" id="apOriginal"></p>
         <h2 id="apEpTitle"></h2>
         <p id="apDesc"></p>
+        <div class="ap-status" id="apStatus" role="status"></div>
         <p class="ap-source" id="apSource"></p>
-        <p><a id="apInfo" href="#" target="_blank" rel="noopener noreferrer" hidden>О тайтле на AniList ↗</a></p>
       </section>
     </main>
 
-    <aside class="ap-side" aria-label="Серии">
-      <div class="ap-side-head">ЭПИЗОДЫ <span id="apCount"></span></div>
-      <ol class="ap-list" id="apEpisodes"></ol>
+    <aside class="ap-sidebar">
+      <section class="ap-side" aria-label="Серии">
+        <div class="ap-side-head">ЭПИЗОДЫ <span id="apCount"></span></div>
+        <ol class="ap-list" id="apEpisodes"></ol>
+      </section>
+      <section class="ap-side ap-pick" aria-labelledby="apPickTitle">
+        <div class="ap-side-head" id="apPickTitle">ВЫБРАТЬ АНИМЕ</div>
+        <div class="ap-pick-search">
+          <input type="search" id="apPickInput" placeholder="Название: Наруто, Jujutsu, Sonic…" aria-label="Поиск аниме по каталогу сайта" autocomplete="off">
+          <p class="ap-pick-hint" id="apPickHint">Загрузка каталога…</p>
+        </div>
+        <ul class="ap-pick-list" id="apPickList"></ul>
+      </section>
     </aside>
   </div>
 
@@ -77,6 +88,7 @@
     <p>Видео встраиваются с официальных каналов правообладателей; права на аниме принадлежат их владельцам.</p>
   </footer>
 
+  <script src="../js/watch-platforms.js"></script><!-- легальные площадки для тайтлов без открытых серий -->
   <script src="../js/anime-player.js" defer></script>
   <script src="../js/movies-data.js"></script>
   <script src="../js/anime-search.js"></script>

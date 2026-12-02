@@ -390,6 +390,8 @@
                 <dl class="info-box" id="infoBox"></dl>
             </div>
             <div class="sidebar-links">
+                <!-- плеер сайта ANIME FAN.TV: полные серии, если они есть в открытом доступе, иначе официальный трейлер -->
+                <a class="back-link watch-btn play-btn" id="playBtn" href="player.html" hidden>▶ Смотреть в ANIME FAN.TV</a>
                 <button type="button" class="back-link watch-btn" id="watchBtn" aria-haspopup="dialog" hidden>▶ Где посмотреть</button>
                 <button type="button" class="back-link fav-btn" id="favBtn" aria-pressed="false" hidden>☆ В избранное</button>
                 <a class="back-link" id="backLink" href="movies.html">← Назад в каталог</a>
@@ -615,6 +617,10 @@
             const format = FORMAT_LABELS[a.format] || a.format;
             const episodes = a.episodes && a.format !== "MOVIE" ? `${a.episodes} ${plural(a.episodes, "эпизод", "эпизода", "эпизодов")}` : "";
             setHeader("anime", a.title, [format, a.year, episodes]);
+            const playBtn = document.getElementById("playBtn");
+            playBtn.href = "player.html?anime=" + encodeURIComponent(a.id);
+            playBtn.title = `Смотреть «${a.title}» в плеере сайта`;
+            playBtn.hidden = false;
 
             // Жанры — ссылки на страницы жанров (data/anime.json → genres[id].page)
             let genreLinks = null;

@@ -16,6 +16,9 @@
  * HIDIVE, Wink (из части регионов открывается страница блокировки).
  */
 window.WATCH_PLATFORMS = [
+  // Плеер этого сайта: находит тайтл в каталоге по названию (полные серии, если они в открытом доступе, иначе трейлер)
+  { group: 'На сайте', name: 'ANIME FAN.TV', url: '/pages/player.html?q={q}', query: 'ru', note: 'серии или трейлер' },
+
   // Российские онлайн-кинотеатры
   { group: 'Онлайн-кинотеатры', name: 'Кинопоиск', url: 'https://www.kinopoisk.ru/index.php?kp_query={q}', query: 'ru' },
   { group: 'Онлайн-кинотеатры', name: 'Okko',      url: 'https://okko.tv/search/{q}',                     query: 'ru' },

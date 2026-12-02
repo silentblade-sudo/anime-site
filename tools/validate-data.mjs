@@ -130,14 +130,17 @@ async function checkSiteEvents(se) {
 }
 
 // ───────── серии плеера ANIME FAN.TV ─────────
-function checkPlayer(pl) {
+function checkPlayer(pl, ids) {
   const f = 'player-episodes.json';
   if (!pl) return;
   if (!Array.isArray(pl.series) || !pl.series.length) { err(f, 'нет массива series'); return; }
   const TYPES = ['youtube', 'youtube-nocookie', 'video'];
   const YT = /^[\w-]{11}$/;
+  const linked = new Set();
   for (const s of pl.series) {
     const name = `сериал «${s.id || '?'}»`;
+    if (s.catalogId != null && !ids.has(s.catalogId)) err(f, `${name}: catalogId «${s.catalogId}» нет в data/anime.json`);
+    if (s.catalogId) { if (linked.has(s.catalogId)) err(f, `${name}: тайтл ${s.catalogId} уже связан с другим сериалом`); linked.add(s.catalogId); }
     if (!isStr(s.id) || !/^[a-z0-9-]+$/.test(s.id)) err(f, `${name}: id — латиница, цифры и дефис`);
     if (!isStr(s.title)) err(f, `${name}: нет title`);
     if (!Array.isArray(s.episodes) || !s.episodes.length) { err(f, `${name}: нет episodes`); continue; }
@@ -161,6 +164,19 @@ function checkPlayer(pl) {
   }
 }
 
+// ───────── трейлеры тайтлов каталога (tools/build-trailers.mjs) ─────────
+function checkTrailers(t, ids) {
+  const f = 'anime-trailers.json';
+  if (!t) return;
+  if (!t.trailers || typeof t.trailers !== 'object') { err(f, 'нет объекта trailers'); return; }
+  const YT = /^[\w-]{11}$/;
+  for (const [cid, yt] of Object.entries(t.trailers)) {
+    if (!ids.has(cid)) err(f, `трейлер для «${cid}» — такого тайтла нет в data/anime.json`);
+    if (!YT.test(yt)) err(f, `«${cid}»: ID ролика YouTube — 11 символов`);
+  }
+  if (validIso(t.generatedAt) && (Date.now() - Date.parse(t.generatedAt)) / 86400000 > 60) warn(f, 'трейлерам больше 60 дней — обновите: node tools/build-trailers.mjs');
+}
+
 async function main() {
   const files = (await readdir(DATA)).filter((n) => n.endsWith('.json'));
   const parsed = {};
@@ -169,12 +185,14 @@ async function main() {
   checkSynonyms(parsed['anime-synonyms.json'], ids);
   checkSchedule(parsed['schedule.json'], ids);
   await checkSiteEvents(parsed['site-events.json']);
-  checkPlayer(parsed['player-episodes.json']);
+  checkPlayer(parsed['player-episodes.json'], ids);
+  checkTrailers(parsed['anime-trailers.json'], ids);
   if (!parsed['schedule.json']) err('schedule.json', 'нужен для «Графика выхода» и ленты уведомлений');
 
   const s = parsed['schedule.json'];
   console.log(`• data/: ${files.join(', ')}`);
   if (s && Array.isArray(s.ongoing)) console.log(`• расписание от ${s.generatedAt}: онгоингов ${s.ongoing.length}, премьер ${(s.premieres || []).length}, продолжений ${(s.sequels || []).length}`);
+  if (parsed['anime-trailers.json']) console.log(`• трейлеров для плеера: ${Object.keys(parsed['anime-trailers.json'].trailers || {}).length} из ${ids.size} тайтлов`);
   if (parsed['player-episodes.json']) console.log(`• плеер ANIME FAN.TV: ${(parsed['player-episodes.json'].series || []).map((s) => s.id + ' — ' + (s.episodes || []).length + ' серий').join(', ')}`);
   if (parsed['site-events.json']) console.log(`• событий сайта: ${(parsed['site-events.json'].events || []).length}`);
   warnings.forEach((w) => console.log('⚠️ ', w));

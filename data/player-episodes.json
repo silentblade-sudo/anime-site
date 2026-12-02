@@ -1,5 +1,5 @@
 {
- "about": "Серии для плеера ANIME FAN.TV (pages/player.html, js/anime-player.js). Только официальные легальные источники, у которых разрешён показ на других сайтах (проверяется тестом встраивания, а не только oEmbed). Новая серия — новый объект в episodes: { n, title, youtube } (ID ролика с официального канала) или { n, servers: [...] } со своими источниками. Серверы сериала задаются в servers: type = youtube | youtube-nocookie (подставляется ID серии из поля youtube) или video (свой файл: src = .mp4/.webm). Проверка: node tools/validate-data.mjs",
+ "about": "Серии для плеера ANIME FAN.TV (pages/player.html, js/anime-player.js). Только официальные легальные источники, у которых разрешён показ на других сайтах (проверяется тестом встраивания, а не только oEmbed). Сериал связывается с каталогом полем catalogId (id из data/anime.json): тогда кнопка «Смотреть» на странице тайтла открывает полные серии. Для остальных тайтлов плеер показывает официальный трейлер из data/anime-trailers.json. Новая серия — новый объект в episodes: { n, title, youtube } (ID ролика с официального канала) или { n, servers: [...] } со своими источниками. Серверы сериала задаются в servers: type = youtube | youtube-nocookie (подставляется ID серии из поля youtube) или video (свой файл: src = .mp4/.webm). Проверка: node tools/validate-data.mjs",
  "updatedAt": "2026-12-02",
  "series": [
   {
@@ -86,6 +86,172 @@
      "n": 12,
      "title": "Beating Eggman Part 1",
      "youtube": "EbmRA75fF6Y"
+    }
+   ],
+   "catalogId": "sonic-x-1816"
+  },
+  {
+   "id": "jujutsu-kaisen",
+   "catalogId": "jujutsu-kaisen-113415",
+   "title": "Магическая битва",
+   "titleOriginal": "JUJUTSU KAISEN",
+   "description": "Официальная первая серия, которую правообладатель выложил бесплатно. Остальные серии — на легальных площадках (кнопка «Где посмотреть» на странице тайтла).",
+   "source": {
+    "name": "Crunchyroll",
+    "url": "https://www.youtube.com/@crunchyroll",
+    "note": "Официально и бесплатно на YouTube-канале правообладателя; доступность зависит от страны."
+   },
+   "servers": [
+    {
+     "id": "s1",
+     "label": "Server 1",
+     "hint": "YouTube",
+     "type": "youtube"
+    },
+    {
+     "id": "s2",
+     "label": "Server 2",
+     "hint": "YouTube без cookie",
+     "type": "youtube-nocookie"
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Серия 1",
+     "youtube": "LTjH5JdxtOA"
+    }
+   ]
+  },
+  {
+   "id": "tokyo-revengers",
+   "catalogId": "tokyo-revengers-120120",
+   "title": "Токийские мстители",
+   "titleOriginal": "Tokyo Revengers",
+   "description": "Официальная первая серия, которую правообладатель выложил бесплатно. Остальные серии — на легальных площадках (кнопка «Где посмотреть» на странице тайтла).",
+   "source": {
+    "name": "Crunchyroll",
+    "url": "https://www.youtube.com/@crunchyroll",
+    "note": "Официально и бесплатно на YouTube-канале правообладателя; доступность зависит от страны."
+   },
+   "servers": [
+    {
+     "id": "s1",
+     "label": "Server 1",
+     "hint": "YouTube",
+     "type": "youtube"
+    },
+    {
+     "id": "s2",
+     "label": "Server 2",
+     "hint": "YouTube без cookie",
+     "type": "youtube-nocookie"
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Серия 1",
+     "youtube": "8FiC6DLIzqQ"
+    }
+   ]
+  },
+  {
+   "id": "to-your-eternity",
+   "catalogId": "to-your-eternity-114535",
+   "title": "To Your Eternity",
+   "titleOriginal": "To Your Eternity",
+   "description": "Официальная первая серия, которую правообладатель выложил бесплатно. Остальные серии — на легальных площадках (кнопка «Где посмотреть» на странице тайтла).",
+   "source": {
+    "name": "Ani-One Asia",
+    "url": "https://www.youtube.com/@AniOneAsia",
+    "note": "Официально и бесплатно на YouTube-канале правообладателя; доступность зависит от страны."
+   },
+   "servers": [
+    {
+     "id": "s1",
+     "label": "Server 1",
+     "hint": "YouTube",
+     "type": "youtube"
+    },
+    {
+     "id": "s2",
+     "label": "Server 2",
+     "hint": "YouTube без cookie",
+     "type": "youtube-nocookie"
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Серия 1",
+     "youtube": "PsbybOUNaXk"
+    }
+   ]
+  },
+  {
+   "id": "saga-of-tanya",
+   "catalogId": "saga-of-tanya-the-evil-21613",
+   "title": "Колдунья в погонах",
+   "titleOriginal": "Saga of Tanya the Evil",
+   "description": "Официальная первая серия, которую правообладатель выложил бесплатно. Остальные серии — на легальных площадках (кнопка «Где посмотреть» на странице тайтла).",
+   "source": {
+    "name": "Ani-One Asia",
+    "url": "https://www.youtube.com/@AniOneAsia",
+    "note": "Официально и бесплатно на YouTube-канале правообладателя; доступность зависит от страны."
+   },
+   "servers": [
+    {
+     "id": "s1",
+     "label": "Server 1",
+     "hint": "YouTube",
+     "type": "youtube"
+    },
+    {
+     "id": "s2",
+     "label": "Server 2",
+     "hint": "YouTube без cookie",
+     "type": "youtube-nocookie"
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Серия 1",
+     "youtube": "Zo0gJUDll1o"
+    }
+   ]
+  },
+  {
+   "id": "witch-hat-atelier",
+   "catalogId": "witch-hat-atelier-147105",
+   "title": "Ателье колдовских колпаков",
+   "titleOriginal": "Witch Hat Atelier",
+   "description": "Официальная первая серия, которую правообладатель выложил бесплатно. Остальные серии — на легальных площадках (кнопка «Где посмотреть» на странице тайтла).",
+   "source": {
+    "name": "Crunchyroll",
+    "url": "https://www.youtube.com/@crunchyroll",
+    "note": "Официально и бесплатно на YouTube-канале правообладателя; доступность зависит от страны."
+   },
+   "servers": [
+    {
+     "id": "s1",
+     "label": "Server 1",
+     "hint": "YouTube",
+     "type": "youtube"
+    },
+    {
+     "id": "s2",
+     "label": "Server 2",
+     "hint": "YouTube без cookie",
+     "type": "youtube-nocookie"
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "Серия 1",
+     "youtube": "QxRCVPqN7lw"
     }
    ]
   }
