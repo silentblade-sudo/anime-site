@@ -282,8 +282,8 @@
       box.appendChild(pring);
       r.img = img; r.box = box; r.ring = pring;
       side.appendChild(el('p', 'qz-question', 'Что это за аниме?'));
-      r.clue = el('div');
-      side.appendChild(r.clue);
+      // описание-подсказка — под вариантами ответа (см. ниже), чтобы до ответов не нужно было прокручивать
+      r.clue = el('div', 'qz-clues');
       var h2 = el('div', 'qz-hints');
       r.hintText = btn('📖 Описание без названия', null, function () { useHint(r, 'text'); });
       r.hintText.appendChild(el('small', null, '−25%'));
@@ -306,6 +306,7 @@
       return b;
     });
     stage.appendChild(opts);
+    if (game.mode === 'posters') stage.appendChild(r.clue);
     r.after = el('div', 'qz-after');
     stage.appendChild(r.after);
   }

@@ -126,10 +126,18 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
   align-items: start;
 }
 /* постеры: постер и колонка с вопросом/описанием — единым блоком по центру, варианты под ними той же ширины */
-.qz-stage.is-posters { grid-template-columns: auto minmax(0, 560px); justify-content: center; gap: 18px 28px; }
+/* порядок: вопрос и кнопка подсказки → варианты 2×2 (справа от постера) → описание-подсказка и итог раунда — под ними */
+.qz-stage.is-posters {
+  grid-template-columns: min(300px, calc(46vh * 2 / 3)) minmax(0, 640px);
+  grid-template-areas: "media side" "media opts" "clue clue" "after after";
+  justify-content: center;
+  gap: 16px 28px;
+}
 .qz-stage.is-posters .qz-poster { width: min(300px, calc(46vh * 2 / 3)); }
-.qz-stage.is-posters .qz-side { align-self: center; }
-.qz-stage.is-posters .qz-options, .qz-stage.is-posters .qz-after { width: min(100%, 1100px); justify-self: center; }
+.qz-stage.is-posters .qz-side { align-self: end; }
+.qz-stage.is-posters .qz-options { align-self: start; }
+.qz-clues { grid-area: clue; min-width: 0; }
+.qz-clues:empty { display: none; }
 .qz-media { grid-area: media; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .qz-after { grid-area: after; min-width: 0; }
 .qz-after:empty { display: none; }
@@ -254,7 +262,8 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
 
 /* ───────── адаптивность ───────── */
 @media (max-width: 900px) {
-  .qz-stage, .qz-stage.is-posters { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "side" "opts" "after"; }
+  .qz-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "side" "opts" "after"; }
+  .qz-stage.is-posters { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "side" "opts" "clue" "after"; }
   .qz-poster, .qz-stage.is-posters .qz-poster { width: min(100%, 240px); }
   .qz-stage.is-posters .qz-side { align-items: center; text-align: center; }
   .qz-stage.is-posters .qz-synopsis { text-align: left; }
@@ -268,7 +277,7 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
   .qz-opt { flex-direction: column; align-items: flex-start; gap: 6px; min-height: 92px; padding: 9px 10px; font-size: 13.5px; line-height: 1.25; hyphens: auto; }
   .qz-key { width: 24px; height: 24px; border-radius: 6px; font-size: 11px; }
   .qz-opt small { font-size: 11px; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  .qz-poster, .qz-stage.is-posters .qz-poster { width: min(100%, 200px); }
+  .qz-poster, .qz-stage.is-posters .qz-poster { width: min(100%, 170px); }
   .qz-poster .qz-ring { width: 72px; }
   .qz-poster .qz-ring b { font-size: 24px; }
   .qz-cover-hint { font-size: 12.5px; padding: 5px 10px; }
