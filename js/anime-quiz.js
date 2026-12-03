@@ -23,6 +23,7 @@
   var XP_PER_RIGHT = 3, XP_PERFECT = 10, XP_GAME_MAX = 40, DAILY_XP = 100;
   var EASY_TOP = 300;            // «популярные» — столько самых популярных тайтлов каталога
   var LOCAL_KEY = 'animequiz_stats';
+  var HINT_TITLE = 'подсказка снижает очки за раунд на 25%';
   var TOUCH = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 
   var app = document.getElementById('qzApp');
@@ -236,8 +237,8 @@
       var ring = el('div', 'qz-ring');
       r.coverNum = el('b', null, String(OPENING_TIME));
       ring.append(r.coverNum, el('small', null, 'сек'));
-      r.coverHint = el('span', 'qz-cover-hint', TOUCH ? '▶ Коснитесь, чтобы слушать' : '▶ Нажмите, чтобы слушать');
-      cover.append(ring, r.coverHint);
+      cover.title = TOUCH ? 'Коснитесь, чтобы слушать' : 'Нажмите, чтобы слушать';
+      cover.appendChild(ring);
       // на сенсорных экранах касание проходит к кнопке ▶ самого плеера под обложкой (звук без неё браузер не включит)
       if (!TOUCH) cover.addEventListener('click', function () { playFragment(r); });
       player.appendChild(cover);
@@ -254,13 +255,12 @@
       r.vinyl = vinyl; r.eq = eq; r.play = play;
       side.appendChild(el('p', 'qz-question', 'Из какого аниме этот ' + (r.track.kind === 'ED' ? 'эндинг' : 'опенинг') + '?'));
       side.appendChild(deck);
-      r.clue = el('div');
-      side.appendChild(r.clue);
+      // открытые подсказки — отдельным блоком под вариантами (см. ниже), чтобы карточки A–D не сдвигались
+      r.clue = el('div', 'qz-clues');
       var hints = el('div', 'qz-hints');
       r.hintYear = btn('📅 Год и жанры', null, function () { useHint(r, 'year'); });
-      r.hintPoster = btn('🖼️ Размытый постер', null, function () { useHint(r, 'poster'); });
-      r.hintYear.appendChild(el('small', null, '−25%'));
-      r.hintPoster.appendChild(el('small', null, '−25%'));
+      r.hintPoster = btn('🖼️ Размытый', null, function () { useHint(r, 'poster'); });
+      r.hintYear.title = r.hintPoster.title = HINT_TITLE;
       hints.append(r.hintYear, r.hintPoster);
       side.appendChild(hints);
       loadClip(r, false);
@@ -285,8 +285,8 @@
       // описание-подсказка — под вариантами ответа (см. ниже), чтобы до ответов не нужно было прокручивать
       r.clue = el('div', 'qz-clues');
       var h2 = el('div', 'qz-hints');
-      r.hintText = btn('📖 Описание без названия', null, function () { useHint(r, 'text'); });
-      r.hintText.appendChild(el('small', null, '−25%'));
+      r.hintText = btn('📖 Описание', null, function () { useHint(r, 'text'); });
+      r.hintText.title = 'Описание без названия: ' + HINT_TITLE;
       h2.appendChild(r.hintText);
       side.appendChild(h2);
     }
@@ -306,7 +306,7 @@
       return b;
     });
     stage.appendChild(opts);
-    if (game.mode === 'posters') stage.appendChild(r.clue);
+    stage.appendChild(r.clue);
     r.after = el('div', 'qz-after');
     stage.appendChild(r.after);
   }
@@ -385,7 +385,6 @@
     r.vinyl.classList.toggle('is-spinning', playing);
     r.eq.classList.toggle('is-playing', playing);
     if (playing && !r.started) { r.started = true; startClock(r); }
-    if (r.coverHint && !r.done) r.coverHint.textContent = playing ? '♪ Слушайте и выбирайте ответ' : s === 0 ? '↺ Ещё раз — кнопка под клипом' : r.coverHint.textContent;
     if (s === 0 && !r.done) r.play.textContent = '↺ Ещё раз';
   }
   function playFragment(r) {

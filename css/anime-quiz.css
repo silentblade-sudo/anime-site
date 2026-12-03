@@ -121,7 +121,7 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
   display: grid;
   /* клип не выше ~half экрана, чтобы варианты ответа были видны без прокрутки */
   grid-template-columns: minmax(0, calc(46vh * 16 / 9)) minmax(280px, 1fr);
-  grid-template-areas: "media side" "opts opts" "after after";
+  grid-template-areas: "media side" "opts opts" "clue clue" "after after";
   gap: 16px 20px;
   align-items: start;
 }
@@ -136,7 +136,10 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
 .qz-stage.is-posters .qz-poster { width: min(300px, calc(46vh * 2 / 3)); }
 .qz-stage.is-posters .qz-side { align-self: end; }
 .qz-stage.is-posters .qz-options { align-self: start; }
-.qz-clues { grid-area: clue; min-width: 0; }
+.qz-clues { grid-area: clue; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.qz-clues > .qz-synopsis { flex: 1 1 100%; }
+.qz-clues > .qz-clue { flex: 0 1 auto; }
+.qz-clues > .qz-mini-poster { order: -1; flex-shrink: 0; }
 .qz-clues:empty { display: none; }
 .qz-media { grid-area: media; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .qz-after { grid-area: after; min-width: 0; }
@@ -181,7 +184,6 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
 .qz-ring b, .qz-ring small { position: relative; color: #fff; }
 .qz-ring b { font: 700 clamp(28px, 3.4vw, 46px)/1 'Orbitron', sans-serif; }
 .qz-ring small { margin-top: 4px; color: var(--g-accent-2); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
-.qz-cover-hint { position: relative; padding: 6px 14px; border-radius: 999px; background: rgba(12, 5, 7, 0.78); color: #fff; font-size: 14px; font-weight: 600; text-align: center; }
 .qz-deck { display: flex; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
 .qz-deck .qz-vinyl { width: 72px; }
 .qz-deck .qz-row { flex: 1 1 auto; min-width: 0; }
@@ -204,7 +206,7 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
 .qz-poster.is-open .qz-ring { opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0s 0.4s; }
 .qz-synopsis { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); color: #eadbe0; font-size: 14.5px; }
 .qz-clue { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--g-accent-soft); font-size: 14.5px; }
-.qz-mini-poster { width: 120px; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: #07040a; }
+.qz-mini-poster { width: 96px; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: #07040a; }
 .qz-mini-poster img { width: 100%; height: 100%; object-fit: cover; filter: blur(14px); transform: scale(1.15); }
 
 .qz-side { grid-area: side; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -262,7 +264,7 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
 
 /* ───────── адаптивность ───────── */
 @media (max-width: 900px) {
-  .qz-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "side" "opts" "after"; }
+  .qz-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "side" "opts" "clue" "after"; }
   .qz-stage.is-posters { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "side" "opts" "clue" "after"; }
   .qz-poster, .qz-stage.is-posters .qz-poster { width: min(100%, 240px); }
   .qz-stage.is-posters .qz-side { align-items: center; text-align: center; }
@@ -280,7 +282,6 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
   .qz-poster, .qz-stage.is-posters .qz-poster { width: min(100%, 170px); }
   .qz-poster .qz-ring { width: 72px; }
   .qz-poster .qz-ring b { font-size: 24px; }
-  .qz-cover-hint { font-size: 12.5px; padding: 5px 10px; }
   .qz-modes { grid-template-columns: 1fr; }
   .qz-promo { grid-template-columns: auto minmax(0, 1fr); padding: 16px; gap: 14px; }
   .qz-promo em { grid-column: 1 / -1; text-align: center; }
@@ -289,7 +290,10 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
   .qz-bar .qz-quit { margin-left: 0; }
   .qz-reveal { grid-template-columns: 80px minmax(0, 1fr); }
   .qz-reveal img { width: 80px; }
-  .qz-mini-poster { width: 90px; }
+  .qz-mini-poster { width: 72px; }
+  .qz-clues { gap: 10px; flex-wrap: nowrap; }
+  .qz-clues:has(.qz-synopsis) { flex-wrap: wrap; }
+  .qz-clues > .qz-clue { flex: 1 1 0; min-width: 0; font-size: 13.5px; }
   .qz-deck { gap: 10px; }
   .qz-deck .qz-vinyl { width: 52px; }
   .qz-deck .qz-eq { gap: 3px; height: 36px; }
