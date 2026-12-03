@@ -219,7 +219,8 @@
     app.appendChild(timer);
     r.fill = fill;
 
-    var stage = el('div', 'qz-stage');
+    // сцена: клип/постер и вопрос с подсказками сверху, варианты 2×2 и итог раунда — под ними
+    var stage = el('div', 'qz-stage is-' + game.mode);
     var media = el('div', 'qz-media');
     var side = el('div', 'qz-side');
     stage.append(media, side);
@@ -229,10 +230,19 @@
 
     if (game.mode === 'openings') {
       var player = el('div', 'qz-player');
-      var slot = el('div');
-      slot.id = 'qzYt';
-      player.appendChild(slot);
+      // обложка до ответа: прячет кадры, название ролика и канала; по центру — таймер
+      var cover = el('div', 'qz-cover');
+      cover.style.backgroundImage = 'url("' + ROOT + 'img/quiz-opening-cover.jpg")';
+      var ring = el('div', 'qz-ring');
+      r.coverNum = el('b', null, String(OPENING_TIME));
+      ring.append(r.coverNum, el('small', null, 'сек'));
+      r.coverHint = el('span', 'qz-cover-hint', TOUCH ? '▶ Коснитесь, чтобы слушать' : '▶ Нажмите, чтобы слушать');
+      cover.append(ring, r.coverHint);
+      // на сенсорных экранах касание проходит к кнопке ▶ самого плеера под обложкой (звук без неё браузер не включит)
+      if (!TOUCH) cover.addEventListener('click', function () { playFragment(r); });
+      player.appendChild(cover);
       media.appendChild(player);
+      r.playerBox = player; r.cover = cover; r.ring = ring;
       var deck = el('div', 'qz-deck');
       var vinyl = el('div', 'qz-vinyl');
       var eq = el('div', 'qz-eq');
@@ -241,9 +251,9 @@
       var play = btn('▶ Фрагмент ' + FRAGMENT + ' с', 'is-main', function () { playFragment(r); });
       row.appendChild(play);
       deck.append(vinyl, row, eq);
-      media.appendChild(deck);
       r.vinyl = vinyl; r.eq = eq; r.play = play;
       side.appendChild(el('p', 'qz-question', 'Из какого аниме этот ' + (r.track.kind === 'ED' ? 'эндинг' : 'опенинг') + '?'));
+      side.appendChild(deck);
       r.clue = el('div');
       side.appendChild(r.clue);
       var hints = el('div', 'qz-hints');
@@ -253,7 +263,7 @@
       r.hintPoster.appendChild(el('small', null, '−25%'));
       hints.append(r.hintYear, r.hintPoster);
       side.appendChild(hints);
-      loadClip(r);
+      loadClip(r, false);
     } else {
       var box = el('div', 'qz-poster');
       var img = el('img');
@@ -280,16 +290,19 @@
     r.buttons = r.options.map(function (a) {
       var b = el('button', 'qz-opt');
       b.type = 'button';
-      b.appendChild(document.createTextNode(a.title));
+      b.appendChild(el('span', 'qz-key', 'ABCD'.charAt(r.options.indexOf(a))));
+      var txt = el('span', 'qz-opt-text');
+      b.appendChild(txt);
+      txt.appendChild(document.createTextNode(a.title));
       var sub = a.titleEnglish && norm(a.titleEnglish) !== norm(a.title) ? a.titleEnglish : (a.titleOriginal && norm(a.titleOriginal) !== norm(a.title) ? a.titleOriginal : '');
-      if (sub) b.appendChild(el('small', null, sub));
+      if (sub) txt.appendChild(el('small', null, sub));
       b.addEventListener('click', function () { answer(r, a, b); });
       opts.appendChild(b);
       return b;
     });
-    side.appendChild(opts);
-    r.after = el('div');
-    side.appendChild(r.after);
+    stage.appendChild(opts);
+    r.after = el('div', 'qz-after');
+    stage.appendChild(r.after);
   }
 
   // раунд с недоступным клипом/постером — заменяем другим тайтлом того же режима
@@ -327,23 +340,38 @@
     });
     return ytReady;
   }
-  function loadClip(r) {
+  // full=false — фрагмент под обложкой (без управления и клавиатуры), full=true — после ответа полноценный плеер
+  function loadClip(r, full) {
     loadYT().then(function (YT) {
       if (!game || game.rounds[game.i] !== r) return;
       if (game.yt) { try { game.yt.destroy(); } catch (e) {} game.yt = null; }
+      var old = r.playerBox.querySelector('iframe, #qzYt');
+      if (old) old.remove();
+      var slot = el('div');
+      slot.id = 'qzYt';
+      r.playerBox.insertBefore(slot, r.playerBox.firstChild);
       r.ready = false;
-      game.yt = new YT.Player('qzYt', {
+      // rel=0 — похожие ролики только с того же канала, iv_load_policy=3 — без аннотаций, cc_load_policy=0 — без субтитров,
+      // modestbranding устарел, но не мешает; youtube-nocookie — без cookie до запуска
+      var vars = { start: r.track.start, autoplay: 1, rel: 0, iv_load_policy: 3, modestbranding: 1, cc_load_policy: 0, playsinline: 1, origin: location.origin, widget_referrer: location.href };
+      if (full) { vars.controls = 1; vars.fs = 1; }
+      // на сенсорных экранах браузер может не дать запустить звук кнопкой сайта — нужна кнопка ▶ самого плеера (под обложкой)
+      else { vars.end = r.track.start + FRAGMENT; vars.controls = TOUCH ? 1 : 0; vars.disablekb = 1; vars.fs = 0; }
+      game.yt = new YT.Player(slot, {
         host: 'https://www.youtube-nocookie.com',
         videoId: r.track.youtube,
-        // на сенсорных экранах браузер может не дать запустить звук кнопкой сайта — оставляем кнопку ▶ самого плеера
-        playerVars: { start: r.track.start, end: r.track.start + FRAGMENT, autoplay: 1, controls: TOUCH ? 1 : 0, disablekb: 1, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, fs: 0, origin: location.origin },
+        playerVars: vars,
         events: {
-          onReady: function () { r.ready = true; },
+          onReady: function (e) {
+            r.ready = true;
+            var f = e.target.getIframe && e.target.getIframe();
+            if (f && !full) { f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); }
+          },
           onStateChange: function (e) { onYtState(r, e.data); },
           onError: function () { if (!r.done) { r.track.broken = true; toast('Клип недоступен в вашей стране — раунд заменён'); swapRound(r); } }
         }
       });
-    }).catch(function () { toast('YouTube не загрузился — сыграйте по постерам'); renderMenu(); });
+    }).catch(function () { if (!r.done) { toast('YouTube не загрузился — сыграйте по постерам'); renderMenu(); } });
   }
   function onYtState(r, s) {
     if (!game || game.rounds[game.i] !== r) return;
@@ -351,6 +379,7 @@
     r.vinyl.classList.toggle('is-spinning', playing);
     r.eq.classList.toggle('is-playing', playing);
     if (playing && !r.started) { r.started = true; startClock(r); }
+    if (r.coverHint && !r.done) r.coverHint.textContent = playing ? '♪ Слушайте и выбирайте ответ' : s === 0 ? '↺ Ещё раз — кнопка под клипом' : r.coverHint.textContent;
     if (s === 0 && !r.done) r.play.textContent = '↺ Ещё раз';
   }
   function playFragment(r) {
@@ -370,6 +399,7 @@
       if (!game || game.rounds[game.i] !== r || r.done) return;
       r.left = Math.max(0, total - (Date.now() - started) / 1000);
       r.fill.style.transform = 'scaleX(' + (r.left / total) + ')';
+      if (r.coverNum) { r.coverNum.textContent = String(Math.ceil(r.left)); r.ring.style.setProperty('--p', (r.left / total).toFixed(3)); }
       if (game.mode === 'posters') r.img.style.filter = 'blur(' + Math.round(BLUR_MAX * r.left / total) + 'px)';
       if (r.left <= 0) answer(r, null, null);
     }, 200);
@@ -438,9 +468,11 @@
     if (button && !right) button.classList.add('is-wrong');
     if (r.img) { r.img.style.filter = 'none'; r.box.classList.add('is-open'); }
     [r.hintYear, r.hintPoster, r.hintText].forEach(function (h) { if (h) h.disabled = true; });
-    if (game.mode === 'openings' && game.yt && r.ready) {
-      // после ответа — клип целиком, с узнаваемого места
-      try { game.yt.loadVideoById({ videoId: r.track.youtube, startSeconds: r.track.start }); } catch (e) {}
+    if (game.mode === 'openings') {
+      // после ответа — обложка уходит, клип целиком в полноценном плеере, с узнаваемого места
+      r.cover.classList.add('is-gone');
+      setTimeout(function () { r.cover.remove(); }, 450);
+      loadClip(r, true);
       var again = btn('↺ С начала клипа', null, function () { try { game.yt.seekTo(0, true); game.yt.playVideo(); } catch (e) {} });
       r.play.replaceWith(again);
       r.play = again;

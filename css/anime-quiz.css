@@ -1,7 +1,12 @@
 /* «Угадайка: опенинги и постеры» — pages/quiz.html (js/anime-quiz.js) и карточка на хабе игр.
    Основа — css/games.css (шапка, панели, кнопки); здесь только сама игра. */
 
-body.game-quiz { --g-accent: #ff2440; --g-accent-2: #ffb3c0; --g-accent-soft: rgba(255, 36, 64, 0.16); --g-line: rgba(255, 36, 64, 0.38); }
+body.game-quiz { --g-accent: #ff2440; --g-accent-2: #ffb3c0; --g-accent-soft: rgba(255, 36, 64, 0.16); --g-line: rgba(255, 36, 64, 0.38); --g-wrap: min(1680px, calc(100% - 32px)); }
+/* страница игры шире остальных: меньше внешних полей и внутренних отступов, сцене — вся полезная ширина */
+body.game-quiz .g-hero { margin-top: 16px; padding: 18px 24px; }
+body.game-quiz .g-lead { margin-bottom: 0; }
+body.game-quiz .g-main { margin: 14px auto 36px; }
+body.game-quiz .qz-wrap { padding: 18px 20px; }
 
 /* ───────── карточка на хабе (pages/games.html) ───────── */
 .qz-promo {
@@ -56,7 +61,7 @@ body.game-quiz { --g-accent: #ff2440; --g-accent-2: #ffb3c0; --g-accent-soft: rg
 @keyframes qz-eq { from { height: 15%; } to { height: 100%; } }
 
 /* ───────── экран выбора режима ───────── */
-.qz-wrap { width: var(--g-wrap); margin: 0 auto; }
+.qz-wrap { min-width: 0; }  /* ширину задаёт .g-main — без второго внешнего отступа */
 .qz-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; }
 .qz-stats li { flex: 1 1 150px; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; background: var(--card); }
 .qz-stats b { display: block; color: #fff; font-size: 20px; }
@@ -111,14 +116,61 @@ body.game-quiz { --g-accent: #ff2440; --g-accent-2: #ffb3c0; --g-accent-soft: rg
 .qz-timer { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-bottom: 16px; }
 .qz-timer i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--g-accent), var(--g-accent-2)); transform-origin: left; }
 
-.qz-stage { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-.qz-media { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* сверху — клип/постер и колонка с вопросом и подсказками, ниже на всю ширину — варианты 2×2, под ними — итог раунда */
+.qz-stage {
+  display: grid;
+  /* клип не выше ~half экрана, чтобы варианты ответа были видны без прокрутки */
+  grid-template-columns: minmax(0, calc(46vh * 16 / 9)) minmax(280px, 1fr);
+  grid-template-areas: "media side" "opts opts" "after after";
+  gap: 16px 20px;
+  align-items: start;
+}
+.qz-stage.is-posters { grid-template-columns: minmax(0, min(300px, calc(46vh * 2 / 3))) minmax(0, 1fr); }
+.qz-media { grid-area: media; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.qz-after { grid-area: after; min-width: 0; }
+.qz-after:empty { display: none; }
 
 /* опенинг: плеер виден (правила YouTube), рядом — пластинка и эквалайзер */
 /* YouTube требует окно плеера не меньше 200×200 — на узком экране плеер выше, чем 16:9 */
 .qz-player { position: relative; width: 100%; min-width: 200px; aspect-ratio: 16 / 9; min-height: 200px; border-radius: 14px; overflow: hidden; background: #000; }
-.qz-player iframe, .qz-player > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.qz-deck { display: flex; align-items: center; gap: 16px; }
+.qz-player iframe, .qz-player > #qzYt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* обложка раунда поверх плеера: до ответа не видно ни кадров, ни названия ролика; по центру — таймер */
+.qz-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #0b0507 center / cover no-repeat;
+  cursor: pointer;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+.qz-cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.15) 45%, rgba(0, 0, 0, 0.35)); }
+.qz-cover.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (pointer: coarse) { .qz-cover { pointer-events: none; cursor: default; } }
+.qz-ring {
+  --p: 1;
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: clamp(84px, 19%, 140px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--g-accent) calc(var(--p) * 1turn), rgba(255, 255, 255, 0.16) 0);
+  box-shadow: 0 0 30px rgba(255, 36, 64, 0.45);
+  text-align: center;
+  line-height: 1;
+}
+.qz-ring::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: rgba(12, 5, 7, 0.88); }
+.qz-ring b, .qz-ring small { position: relative; color: #fff; }
+.qz-ring b { font: 700 clamp(28px, 3.4vw, 46px)/1 'Orbitron', sans-serif; }
+.qz-ring small { margin-top: 4px; color: var(--g-accent-2); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.qz-cover-hint { position: relative; padding: 6px 14px; border-radius: 999px; background: rgba(12, 5, 7, 0.78); color: #fff; font-size: 14px; font-weight: 600; text-align: center; }
+.qz-deck { display: flex; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
 .qz-deck .qz-vinyl { width: 72px; }
 .qz-deck .qz-row { flex: 1 1 auto; min-width: 0; }
 .qz-deck .qz-btn { white-space: nowrap; }
@@ -141,22 +193,32 @@ body.game-quiz { --g-accent: #ff2440; --g-accent-2: #ffb3c0; --g-accent-soft: rg
 .qz-mini-poster { width: 120px; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: #07040a; }
 .qz-mini-poster img { width: 100%; height: 100%; object-fit: cover; filter: blur(14px); transform: scale(1.15); }
 
-.qz-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.qz-question { margin: 0; color: #fff; font-size: 18px; }
-.qz-options { display: grid; gap: 10px; }
+.qz-side { grid-area: side; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.qz-question { margin: 0; color: #fff; font-size: 19px; }
+.qz-options { grid-area: opts; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .qz-opt {
-  min-height: 52px;
-  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 16px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
   color: #fff;
   font: inherit;
+  font-size: 16px;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
   overflow-wrap: anywhere;
+  transition: border-color 0.2s, background 0.2s;
 }
-.qz-opt small { display: block; color: var(--muted); font-size: 12.5px; }
+.qz-key { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--g-accent-soft); color: var(--g-accent-2); font: 700 15px/1 'Orbitron', sans-serif; }
+.qz-opt-text { min-width: 0; }
+.qz-opt small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; font-weight: 400; }
+.qz-opt.is-right .qz-key { background: #2fd17b; color: #06140c; }
+.qz-opt.is-wrong .qz-key { background: #ff4d5e; color: #fff; }
 .qz-opt:hover:not(:disabled), .qz-opt:focus-visible { border-color: var(--g-accent); }
 .qz-opt.is-right { border-color: #2fd17b; background: rgba(47, 209, 123, 0.16); }
 .qz-opt.is-wrong { border-color: #ff4d5e; background: rgba(255, 77, 94, 0.16); }
@@ -165,7 +227,7 @@ body.game-quiz { --g-accent: #ff2440; --g-accent-2: #ffb3c0; --g-accent-soft: rg
 .qz-hints .qz-btn { min-height: 38px; padding: 6px 12px; font-size: 14px; }
 
 /* итог раунда */
-.qz-reveal { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 14px; border-radius: 14px; border: 1px solid var(--g-line); background: rgba(255, 255, 255, 0.03); }
+.qz-reveal { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 16px; border-radius: 12px; background: var(--g-accent-soft); }
 .qz-reveal img { width: 110px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; }
 .qz-reveal h3 { margin: 0 0 2px; color: #fff; font-size: 17px; }
 .qz-reveal p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
@@ -186,10 +248,17 @@ body.game-quiz { --g-accent: #ff2440; --g-accent-2: #ffb3c0; --g-accent-soft: rg
 
 /* ───────── адаптивность ───────── */
 @media (max-width: 900px) {
-  .qz-stage { grid-template-columns: 1fr; }
+  .qz-stage, .qz-stage.is-posters { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "side" "opts" "after"; }
   .qz-poster { width: min(100%, 240px); }
 }
 @media (max-width: 640px) {
+  body.game-quiz { --g-wrap: calc(100% - 16px); }
+  body.game-quiz .g-hero { padding: 16px 14px; margin-top: 10px; }
+  body.game-quiz .qz-wrap { padding: 14px 10px; }
+  .qz-options { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .qz-opt { min-height: 58px; padding: 10px 12px; gap: 10px; font-size: 15px; }
+  .qz-key { width: 28px; height: 28px; font-size: 13px; }
+  .qz-cover-hint { font-size: 12.5px; padding: 5px 10px; }
   .qz-modes { grid-template-columns: 1fr; }
   .qz-promo { grid-template-columns: auto minmax(0, 1fr); padding: 16px; gap: 14px; }
   .qz-promo em { grid-column: 1 / -1; text-align: center; }
@@ -207,5 +276,5 @@ body.game-quiz { --g-accent: #ff2440; --g-accent-2: #ffb3c0; --g-accent-soft: rg
 }
 @media (prefers-reduced-motion: reduce) {
   .qz-vinyl.is-spinning, .qz-eq.is-playing i, .qz-combo.is-hot { animation: none; }
-  .qz-promo, .qz-poster img { transition: none; }
+  .qz-promo, .qz-poster img, .qz-cover { transition: none; }
 }
