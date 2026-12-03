@@ -248,7 +248,7 @@
   }
 
   // ───────── таблица лидеров ─────────
-  // Публичная витрина: quiz_leaderboard/{uid} — каждый пишет только свою строку (правило — tools/quiz-leaderboard.rules).
+  // Публичная витрина: quiz_leaderboard/{uid} — каждый пишет только свою строку (правило — блок quiz_leaderboard в firestore.rules).
   // Профили users/{uid} закрыты правилами для чужих глаз, поэтому топ строится по этой коллекции.
   function boardRow(p, uid) {
     var q = normStats(p.quiz);
@@ -363,7 +363,7 @@
           ? 'Общая таблица скоро откроется — ваши результаты уже сохраняются и появятся в ней.'
           : 'Не удалось загрузить таблицу — проверьте подключение.';
         if (err && err.code === 'permission-denied' && window.AnimeOwner && window.AnimeOwner.isOwner())
-          note.textContent += ' (Владельцу: опубликуйте правило из tools/quiz-leaderboard.rules в Firebase Console → Firestore → Rules.)';
+          note.textContent += ' (Владельцу: опубликуйте firestore.rules из репозитория в Firebase Console → Firestore → Rules.)';
       });
     }
     var loaded = false;

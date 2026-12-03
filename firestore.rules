@@ -1,24 +1,35 @@
 rules_version = '2';
 
 // Правила Firestore проекта anime-world-3a951 — полный текст для Firebase Console → Firestore Database → Rules.
-// Файл намеренно НЕ подключён в firebase.json: правила публикуются вручную из консоли.
+// Файл намеренно НЕ подключён в firebase.json: правила публикуются вручную из консоли (вставить целиком → «Опубликовать»).
 //
-//   users/{userId}            — профиль и коллекция AnimeVerse, профиль Игрока, уведомления: только владелец
-//   chat_messages/{messageId} — чат сообщества: читают все, пишут вошедшие от своего имени, удаляет админ
-//   festivals/{festivalId}    — фестивали на pages/news.html: читают все, меняет только админ
-//   всё остальное             — закрыто
+//   users/{userId}             — профиль и коллекция AnimeVerse, профиль Игрока, уведомления, прогресс просмотра:
+//                                только владелец
+//   chat_messages/{messageId}  — чат сообщества: читают все, пишут вошедшие от своего имени, удаляет админ
+//   festivals/{festivalId}     — фестивали на pages/news.html: читают все, меняет только админ
+//   quiz_leaderboard/{userId}  — таблица лидеров «Угадайки»: читают все, каждый пишет только свою строку
+//   всё остальное              — закрыто
+//
+// Аудит (кто что пишет в коде) — tools/FIRESTORE-RULES.md.
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Администратор сайта (Firebase Console → Authentication → UID; тот же UID — в js/chat-core.js → ADMIN_UIDS)
+    // Администратор сайта (Firebase Console → Authentication → UID; тот же UID — в js/chat-core.js → ADMIN_UIDS
+    // и в js/owner-access.js → OWNER_UIDS)
     function isChatAdmin() {
       return request.auth != null && request.auth.uid == 'rZMCKbIfA3NZX7Nj1YiXCB4aib22';
     }
 
+    // Целое число в диапазоне [lo, hi]
+    function intIn(v, lo, hi) {
+      return v is int && v >= lo && v <= hi;
+    }
+
     // ───────── Профиль пользователя ─────────
-    // Пишут: pages/login.html, pages/ssylky.html (AnimeVerse), js/player-core.js, js/player-notify.js —
-    // всегда set(..., { merge: true }) в свой документ.
+    // Пишут: pages/login.html, pages/ssylky.html (AnimeVerse), js/player-core.js, js/player-notify.js,
+    // js/profile-page.js, js/anime-quiz.js (quiz), js/anime-player.js (watch) —
+    // всегда set(..., { merge: true }) в свой документ. Поля свободные: документ видит только сам владелец.
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
@@ -51,10 +62,43 @@ service cloud.firestore {
       allow delete: if isChatAdmin();
     }
 
-    // ───────── Фестивали и премьеры (js/news-page.js — только чтение) ─────────
+    // ───────── Фестивали и премьеры (js/news-page.js — только чтение; наполнение — tools/festivals-seed.mjs
+    // через Admin SDK, который правила не проверяют) ─────────
     match /festivals/{festivalId} {
       allow read: if true;
       allow write: if isChatAdmin();
+    }
+
+    // ───────── Таблица лидеров «Угадайки» (js/anime-quiz.js → boardRow / pushBoard) ─────────
+    // Публичная витрина вместо закрытых профилей: ник, уровень и счёт, без почты.
+    // Документ пишется целиком через set() — после каждой партии и при первом заходе игрока за день.
+    match /quiz_leaderboard/{userId} {
+      allow read: if true;
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'level', 'best', 'bestOpenings', 'bestPosters', 'bestDaily',
+                                                 'bestStreak', 'games', 'dailyDay', 'dailyScore', 'dailyStreak', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['uid', 'name', 'level', 'best', 'bestOpenings', 'bestPosters', 'bestDaily',
+                                                'bestStreak', 'games', 'dailyDay', 'dailyScore', 'dailyStreak', 'updatedAt'])
+        && request.resource.data.uid == userId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 24
+        && intIn(request.resource.data.level, 1, 99)              // уровень Игрока: 1–99 (js/player-core.js)
+        && intIn(request.resource.data.best, 0, 20000)            // партия — максимум ~6 750 очков
+        && intIn(request.resource.data.bestOpenings, 0, 20000)
+        && intIn(request.resource.data.bestPosters, 0, 20000)
+        && intIn(request.resource.data.bestDaily, 0, 20000)
+        && intIn(request.resource.data.bestStreak, 0, 100)        // серия за партию — не больше 10 раундов
+        && intIn(request.resource.data.games, 0, 1000000)
+        && request.resource.data.dailyDay is string
+        && (request.resource.data.dailyDay == '' || request.resource.data.dailyDay.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))
+        && intIn(request.resource.data.dailyScore, 0, 20000)
+        && intIn(request.resource.data.dailyStreak, 0, 100)
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if request.auth != null && (request.auth.uid == userId || isChatAdmin());
     }
   }
 }
