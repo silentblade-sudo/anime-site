@@ -45,3 +45,10 @@ window.WATCH_PLATFORMS = [
   { group: 'Поиск', name: 'Яндекс', url: 'https://yandex.ru/search/?text={q}',      query: 'ru', suffix: 'аниме смотреть' },
   { group: 'Поиск', name: 'Google', url: 'https://www.google.com/search?q={q}',     query: 'ru', suffix: 'аниме смотреть' },
 ];
+
+// Плеер сайта пока закрыт для публики (js/owner-access.js): кнопку ANIME FAN.TV видит только владелец
+(function () {
+  var owner = false;
+  try { owner = localStorage.getItem('aft_owner_dev') === '1' || localStorage.getItem('aft_owner') === '1'; } catch (e) {}
+  if (!owner) window.WATCH_PLATFORMS = window.WATCH_PLATFORMS.filter(function (p) { return p.name !== 'ANIME FAN.TV'; });
+})();

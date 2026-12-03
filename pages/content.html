@@ -620,7 +620,12 @@
             const playBtn = document.getElementById("playBtn");
             playBtn.href = "player.html?anime=" + encodeURIComponent(a.id);
             playBtn.title = `Смотреть «${a.title}» в плеере сайта`;
-            playBtn.hidden = false;
+            // плеер пока закрыт для публики — кнопку видит только владелец (js/owner-access.js)
+            playBtn.setAttribute("data-owner-only", "");
+            const showPlay = () => { const on = !!(window.AnimeOwner && window.AnimeOwner.isOwner()); playBtn.hidden = !on; playBtn.style.display = on ? "" : "none"; };
+            showPlay();
+            if (window.AnimeOwner) window.AnimeOwner.onChange(showPlay);
+            else document.addEventListener("DOMContentLoaded", () => { showPlay(); if (window.AnimeOwner) window.AnimeOwner.onChange(showPlay); });
 
             // Жанры — ссылки на страницы жанров (data/anime.json → genres[id].page)
             let genreLinks = null;
@@ -709,6 +714,7 @@
 <script src="../js/back-to-top.js" defer></script><!-- кнопка «Наверх» -->
 <!-- чат сообщества: кнопка в правом нижнем углу (js/chat-core.js + js/chat-widget.js) -->
 <script src="../js/chat-core.js" defer></script>
+<script src="../js/owner-access.js" defer></script>
 <script src="../js/chat-widget.js" defer></script>
 <!-- профиль Игрока: мини-карточка в шапке, учёт посещений для квестов -->
 <script src="../js/player-core.js" defer></script>

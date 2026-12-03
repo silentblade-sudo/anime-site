@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ANIME FAN.TV — смотреть аниме — Anime Fan Club</title>
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="ANIME FAN.TV: любое аниме из каталога сайта — официальные бесплатные серии, трейлеры и ссылки на легальные площадки.">
   <link rel="icon" href="../img/logo-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="../img/logo-192.png" type="image/png" sizes="192x192">
@@ -17,9 +18,9 @@
   <link rel="stylesheet" href="../css/player.css">
   <link rel="stylesheet" href="../css/chat.css">
   <link rel="stylesheet" href="../css/games.css">
-  <link rel="stylesheet" href="../css/anime-player.css?v=goth1">
+  <link rel="stylesheet" href="../css/anime-player.css?v=own1">
 </head>
-<body>
+<body class="owner-check">
   <header class="site-header">
     <div class="header-actions">
       <a class="logo" href="../index.html" aria-label="Anime Fan Club — на главную">
@@ -29,7 +30,7 @@
       <nav class="top-nav" aria-label="Разделы сайта">
         <a class="btn-home" href="../index.html">На главную</a>
         <a class="btn-home" href="movies.html">Каталог</a>
-        <a class="btn-home" href="player.html" aria-current="page">Видео</a>
+        <a class="btn-home" href="player.html" aria-current="page" data-owner-only hidden style="display:none">Видео</a>
         <a class="btn-home" href="games.html">Аниме игры</a>
         <a class="btn-home" href="chat.html">Чат</a>
       </nav>
@@ -105,13 +106,15 @@
   </footer>
 
   <script src="../js/watch-platforms.js"></script><!-- легальные площадки для тайтлов без открытых серий -->
-  <script src="../js/anime-player.js?v=goth1" defer></script>
+  <!-- доступ только владельцу: chat-core (вход Firebase) и owner-access — до плеера -->
+  <script src="../js/chat-core.js" defer></script>
+  <script src="../js/owner-access.js" defer></script>
+  <script src="../js/anime-player.js?v=own1" defer></script>
   <script src="../js/movies-data.js"></script>
   <script src="../js/anime-search.js"></script>
   <script src="../js/site-search.js"></script>
   <script src="../js/back-to-top.js" defer></script>
 <!-- чат сообщества и профиль Игрока: колокольчик уведомлений в шапке -->
-<script src="../js/chat-core.js" defer></script>
 <script src="../js/chat-widget.js" defer></script>
 <script src="../js/player-core.js" defer></script>
 <script src="../js/player-notify.js" defer></script>

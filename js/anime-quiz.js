@@ -506,7 +506,9 @@
     var watch = el('a', 'qz-btn', '▶ В плеер');
     watch.href = playerUrl(r.answer);
     var last = game.i === game.rounds.length - 1;
-    row.append(btn(last ? 'Итоги →' : 'Дальше →', 'is-main', function () { nextRound(); }), page, watch);
+    row.append(btn(last ? 'Итоги →' : 'Дальше →', 'is-main', function () { nextRound(); }), page);
+    // плеер сайта пока закрыт для публики — кнопку видит только владелец (js/owner-access.js)
+    if (window.AnimeOwner && window.AnimeOwner.isOwner()) row.appendChild(watch);
     info.appendChild(row);
     rv.appendChild(info);
     r.after.appendChild(rv);

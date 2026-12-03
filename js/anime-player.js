@@ -806,9 +806,42 @@
     if (i >= 0) selectEpisode(i, true);
   });
 
-  Promise.all([
-    getJson('data/player-episodes.json'),
-    getJson('data/anime-trailers.json').catch(function () { return null; })
-  ]).then(function (r) { start(r[0], r[1]); })
-    .catch(function () { showMessage('Список видео не загрузился', 'Обновите страницу — файл data/player-episodes.json недоступен.'); });
+  function boot() {
+    Promise.all([
+      getJson('data/player-episodes.json'),
+      getJson('data/anime-trailers.json').catch(function () { return null; })
+    ]).then(function (r) { start(r[0], r[1]); })
+      .catch(function () { showMessage('Список видео не загрузился', 'Обновите страницу — файл data/player-episodes.json недоступен.'); });
+  }
+
+  // Раздел пока закрыт для публики: плеер запускается только у владельца (js/owner-access.js),
+  // остальным — заглушка «готовится к запуску». Пока идёт проверка, плеер скрыт (body.owner-check).
+  function locked() {
+    var wrap = document.querySelector('.ap-wrap');
+    var box = el('section', 'ap-locked');
+    box.setAttribute('aria-labelledby', 'apLockedTitle');
+    box.appendChild(el('p', 'ap-brand', 'ANIME '));
+    box.firstChild.appendChild(el('span', null, 'FAN.TV'));
+    var h = el('h1', null, 'Раздел плеера готовится к запуску');
+    h.id = 'apLockedTitle';
+    box.appendChild(h);
+    box.appendChild(el('p', null, 'Мы наполняем каталог серий и скоро откроем плеер для всех. А пока — загляните в каталог, поиграйте в «Угадайку» или зайдите в чат.'));
+    var row = el('div', 'ap-locked-actions');
+    [['На главную', '../index.html', 'ap-btn is-primary'], ['Каталог', 'movies.html', 'ap-btn'], ['Аниме игры', 'games.html', 'ap-btn']].forEach(function (x) {
+      var a = el('a', x[2], x[0]);
+      a.href = x[1];
+      row.appendChild(a);
+    });
+    box.appendChild(row);
+    if (wrap) wrap.replaceWith(box); else document.body.appendChild(box);
+    document.title = 'ANIME FAN.TV — скоро — Anime Fan Club';
+  }
+  function gate() {
+    var check = window.AnimeOwner ? window.AnimeOwner.verify() : Promise.resolve(false);
+    check.then(function (ok) {
+      document.body.classList.remove('owner-check');
+      if (ok) boot(); else locked();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gate); else gate();
 })();
