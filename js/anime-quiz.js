@@ -22,6 +22,9 @@
   var BLUR_MAX = 28;             // px
   var XP_PER_RIGHT = 3, XP_PERFECT = 10, XP_GAME_MAX = 40, DAILY_XP = 100;
   var EASY_TOP = 300;            // «популярные» — столько самых популярных тайтлов каталога
+  // «Раунд дня»: одинаковые 10 вопросов у всех (зерно — дата), очки ×1.5, опыт — один раз в день и сверх DAILY_XP
+  var DAILY_MULT = 1.5, DAILY_XP_RIGHT = 5, DAILY_XP_PERFECT = 15, DAILY_TZ = 3;
+  var BOARD = 'quiz_leaderboard', BOARD_TOP = 10;
   var LOCAL_KEY = 'animequiz_stats';
   var HINT_TITLE = 'подсказка снижает очки за раунд на 25%';
   var TOUCH = window.matchMedia && matchMedia('(pointer: coarse)').matches;
@@ -48,11 +51,32 @@
     if (onClick) b.addEventListener('click', onClick);
     return b;
   }
-  function shuffle(a) {
-    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  function shuffle(a, rnd) {
+    rnd = rnd || Math.random;
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
+  // Детерминированный генератор (xmur3 → mulberry32): одна строка-зерно — одна и та же последовательность у всех
+  function seeded(str) {
+    var h = 1779033703 ^ str.length;
+    for (var i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+    var s = h >>> 0;
+    return function () {
+      s = s + 0x6D2B79F5 | 0;
+      var t = Math.imul(s ^ s >>> 15, 1 | s);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
   function todayKey() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  // «Раунд дня» меняется в полночь по Москве — так у всех игроков (и в таблице «Сегодня») один и тот же день
+  function dailyKey() { return new Date(Date.now() + DAILY_TZ * 3600e3).toISOString().slice(0, 10); }
+  function dailyLeft() {
+    var ms = 86400e3 - (Date.now() + DAILY_TZ * 3600e3) % 86400e3;
+    var h = Math.floor(ms / 3600e3), m = Math.floor(ms % 3600e3 / 60e3);
+    return h + ' ч ' + String(m).padStart(2, '0') + ' мин';
+  }
+  function popular(n) { return catalog.slice().sort(function (a, b) { return (b.popularity || 0) - (a.popularity || 0); }).slice(0, n); }
   var norm = function (t) { return String(t || '').toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); };
   // «Франшиза» — чтобы среди вариантов не было второго сезона того же аниме
   function franchise(a) {
@@ -72,12 +96,15 @@
   function playerUrl(a) { return 'player.html?anime=' + encodeURIComponent(a.id); }
 
   // ───────── статистика ─────────
-  function emptyStats() { return { games: 0, answered: 0, correct: 0, bestScore: { openings: 0, posters: 0 }, bestStreak: 0, day: '', xpToday: 0, xpTotal: 0 }; }
+  function emptyStats() { return { games: 0, answered: 0, correct: 0, bestScore: { openings: 0, posters: 0 }, bestStreak: 0, bestDaily: 0, day: '', xpToday: 0, xpTotal: 0, daily: null }; }
   function normStats(s) {
     var e = emptyStats();
     s = s && typeof s === 'object' ? s : {};
-    Object.keys(e).forEach(function (k) { if (typeof s[k] === typeof e[k]) e[k] = s[k]; });
+    Object.keys(e).forEach(function (k) { if (e[k] !== null && typeof s[k] === typeof e[k]) e[k] = s[k]; });
     e.bestScore = { openings: (s.bestScore && +s.bestScore.openings) || 0, posters: (s.bestScore && +s.bestScore.posters) || 0 };
+    // результат «Раунда дня» — первая попытка дня: { day, score, correct, streak, xp }
+    var d = s.daily && typeof s.daily === 'object' ? s.daily : {};
+    e.daily = { day: typeof d.day === 'string' ? d.day : '', score: +d.score || 0, correct: +d.correct || 0, streak: +d.streak || 0, xp: +d.xp || 0 };
     if (e.day !== todayKey()) { e.day = todayKey(); e.xpToday = 0; }
     return e;
   }
@@ -92,7 +119,15 @@
         user = u || null;
         profile = null;
         if (!user) { if (!game) renderMenu(); return; }
-        window.AnimePlayer.load(user.uid).then(function (p) { profile = p || {}; if (!game) renderMenu(); }).catch(function () { profile = null; if (!game) renderMenu(); });
+        window.AnimePlayer.load(user.uid).then(function (p) {
+          profile = p || {};
+          // уже игравшие до появления таблицы — попадают в неё при первом заходе
+          var once = 'aft_quiz_board:' + user.uid;
+          var synced = false;
+          try { synced = sessionStorage.getItem(once) === dailyKey(); sessionStorage.setItem(once, dailyKey()); } catch (e) {}
+          if (!synced && profile.quiz && profile.quiz.games) pushBoard(profile).then(function () { if (!game) renderMenu(); }, function () {});
+          if (!game) renderMenu();
+        }).catch(function () { profile = null; if (!game) renderMenu(); });
       });
     }).catch(function () {});
   }
@@ -122,6 +157,8 @@
       app.appendChild(el('p', 'qz-guest', 'Дневной лимит опыта за угадайку (' + DAILY_XP + ' EXP) набран — рекорды и серия по-прежнему считаются, опыт — завтра.'));
     }
 
+    app.appendChild(dailyCard(st));
+
     var modes = el('div', 'qz-modes');
     var m1 = el('article', 'qz-mode');
     var head1 = el('div', 'qz-deck');
@@ -148,10 +185,210 @@
     m2.appendChild(r2);
     modes.appendChild(m2);
     app.appendChild(modes);
+    app.appendChild(renderBoard(st));
+  }
+
+  // ───────── «Раунд дня» ─────────
+  function dailyMax() { return ROUNDS * DAILY_XP_RIGHT + DAILY_XP_PERFECT; }
+  function dailyXpFor(correct, total) { return correct * DAILY_XP_RIGHT + (correct === total ? DAILY_XP_PERFECT : 0); }
+  function dailyCard(st) {
+    var day = dailyKey();
+    var done = st.daily && st.daily.day === day;
+    var card = el('article', 'qz-daily' + (done ? ' is-done' : ''));
+    var head = el('div', 'qz-daily-head');
+    head.appendChild(el('span', 'qz-daily-icon', '☀'));
+    var t = el('div');
+    var date = new Date(day + 'T12:00:00Z').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    t.appendChild(el('h3', null, 'Раунд дня · ' + date));
+    t.appendChild(el('p', null, ROUNDS + ' вопросов, одинаковых сегодня для всех: опенинги и постеры популярных тайтлов. Очки ×' + DAILY_MULT + ', бонус до +' + dailyMax() + ' EXP — один раз в день и сверх дневного лимита.'));
+    head.appendChild(t);
+    card.appendChild(head);
+
+    var status = el('div', 'qz-daily-status');
+    if (done) {
+      var d = st.daily;
+      status.appendChild(el('span', 'qz-badge is-done', '✔ Пройден'));
+      status.appendChild(el('span', null, 'Результат дня: '));
+      status.appendChild(el('b', null, d.score + ' очков'));
+      status.appendChild(el('span', null, '· ' + d.correct + ' / ' + ROUNDS + ' · серия ' + d.streak + (d.xp ? ' · +' + d.xp + ' EXP' : '')));
+    } else {
+      status.appendChild(el('span', 'qz-badge', 'Не пройден'));
+      status.appendChild(el('span', null, user ? 'Опыт начислится за первую попытку дня.' : 'Гостям опыт не начисляется — результат сохранится в этом браузере.'));
+    }
+    card.appendChild(status);
+
+    var row = el('div', 'qz-row');
+    row.appendChild(btn(done ? '↺ Сыграть ещё раз · без опыта' : '☀ Играть раунд дня', done ? null : 'is-main', function () { startGame('daily'); }));
+    row.appendChild(el('span', 'qz-daily-next', 'Новый раунд через ' + dailyLeft()));
+    card.appendChild(row);
+    return card;
+  }
+  // 10 раундов дня: зерно — дата (по Москве), половина — опенинги, половина — постеры из популярных, без повторов франшиз
+  function dailyRounds(day) {
+    var rnd = seeded('aft-quiz:' + day);
+    var used = {}, ops = [], pos = [];
+    var wantOps = tracks.length >= 8 ? Math.floor(ROUNDS / 2) : 0;
+    shuffle(tracks.slice(), rnd).forEach(function (t) {
+      var a = byId[t.catalogId];
+      if (ops.length >= wantOps || !a) return;
+      var f = franchise(a);
+      if (!used[f]) { used[f] = 1; ops.push({ mode: 'openings', track: t, answer: a }); }
+    });
+    var top = popular(EASY_TOP);
+    shuffle(top.slice(), rnd).forEach(function (a) {
+      if (pos.length >= ROUNDS - ops.length) return;
+      var f = franchise(a);
+      if (!used[f]) { used[f] = 1; pos.push({ mode: 'posters', answer: a }); }
+    });
+    var rounds = [];
+    while (ops.length || pos.length) { if (pos.length) rounds.push(pos.shift()); if (ops.length) rounds.push(ops.shift()); }
+    var posterPool = popular(EASY_TOP * 2);
+    rounds.forEach(function (r) { r.options = options(r.answer, r.mode === 'posters' ? posterPool : catalog, rnd); });
+    return rounds;
+  }
+
+  // ───────── таблица лидеров ─────────
+  // Публичная витрина: quiz_leaderboard/{uid} — каждый пишет только свою строку (правило — tools/quiz-leaderboard.rules).
+  // Профили users/{uid} закрыты правилами для чужих глаз, поэтому топ строится по этой коллекции.
+  function boardRow(p, uid) {
+    var q = normStats(p.quiz);
+    var chip = window.AnimePlayer.chipData(uid, p, user);
+    var daily = q.daily.day === dailyKey() ? q.daily : null;
+    return {
+      uid: uid,
+      name: chip.name,
+      level: chip.level || 1,
+      best: Math.max(q.bestScore.openings, q.bestScore.posters, q.bestDaily || 0),
+      bestOpenings: q.bestScore.openings,
+      bestPosters: q.bestScore.posters,
+      bestDaily: q.bestDaily || 0,
+      bestStreak: q.bestStreak,
+      games: q.games,
+      dailyDay: daily ? daily.day : '',
+      dailyScore: daily ? daily.score : 0,
+      dailyStreak: daily ? daily.streak : 0
+    };
+  }
+  function pushBoard(p) {
+    if (!user || !window.AnimeChat) return Promise.reject(new Error('guest'));
+    var uid = user.uid;
+    return window.AnimeChat.services().then(function (s) {
+      var row = boardRow(p, uid);
+      row.updatedAt = s.firebase.firestore.FieldValue.serverTimestamp();
+      return s.db.collection(BOARD).doc(uid).set(row);
+    });
+  }
+  function num(v) { v = +v; return isFinite(v) && v > 0 ? Math.round(v) : 0; }
+  // пустые и старые поля не ломают сортировку: нет best — берём лучший из режимов, ничья — по серии и уровню
+  function scoreOf(d, tab) {
+    if (tab === 'today') return num(d.dailyScore);
+    return num(d.best) || Math.max(num(d.bestOpenings), num(d.bestPosters), num(d.bestDaily));
+  }
+  function streakOf(d, tab) { return tab === 'today' ? num(d.dailyStreak) : num(d.bestStreak); }
+  function sortBoard(list, tab) {
+    return list.filter(function (d) { return scoreOf(d, tab) > 0; }).sort(function (a, b) {
+      return scoreOf(b, tab) - scoreOf(a, tab) || streakOf(b, tab) - streakOf(a, tab) || num(b.level) - num(a.level);
+    }).slice(0, BOARD_TOP);
+  }
+  function fetchBoard(tab) {
+    if (!window.AnimeChat || !window.AnimeChat.services) return Promise.reject(new Error('offline'));
+    return window.AnimeChat.services().then(function (s) {
+      var col = s.db.collection(BOARD);
+      var q = tab === 'today' ? col.where('dailyDay', '==', dailyKey()).limit(100) : col.orderBy('best', 'desc').limit(BOARD_TOP * 3);
+      return q.get().catch(function (err) {
+        if (err && err.code === 'permission-denied') throw err;
+        return col.limit(100).get(); // нет индекса/поля — берём что есть и сортируем на клиенте
+      });
+    }).then(function (snap) {
+      var list = [];
+      snap.forEach(function (doc) { var d = doc.data() || {}; d.uid = d.uid || doc.id; list.push(d); });
+      return sortBoard(list, tab);
+    });
+  }
+  var boardTab = 'all';
+  function renderBoard(st) {
+    var box = el('details', 'qz-board');
+    // на телефоне таблица свёрнута — меню режимов остаётся коротким
+    box.open = !(window.matchMedia && matchMedia('(max-width: 640px)').matches);
+    var sum = el('summary');
+    sum.appendChild(el('span', null, '🏆 Таблица лидеров'));
+    sum.appendChild(el('small', null, 'топ-' + BOARD_TOP));
+    box.appendChild(sum);
+    var tabs = el('div', 'qz-board-tabs');
+    tabs.setAttribute('role', 'tablist');
+    var list = el('ol', 'qz-board-list');
+    var note = el('p', 'qz-board-note');
+    [['all', 'Рекорды'], ['today', 'Раунд дня · сегодня']].forEach(function (t) {
+      var b = btn(t[1], 'qz-tab' + (boardTab === t[0] ? ' is-on' : ''), function () {
+        boardTab = t[0];
+        tabs.querySelectorAll('.qz-tab').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+        load();
+      });
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(boardTab === t[0]));
+      tabs.appendChild(b);
+    });
+    box.append(tabs, list, note);
+
+    function own() {
+      var tab = boardTab;
+      var d = tab === 'today' ? (st.daily.day === dailyKey() ? { dailyScore: st.daily.score, dailyStreak: st.daily.streak } : {}) :
+        { bestOpenings: st.bestScore.openings, bestPosters: st.bestScore.posters, bestDaily: st.bestDaily, bestStreak: st.bestStreak };
+      return { score: scoreOf(d, tab), streak: streakOf(d, tab) };
+    }
+    function load() {
+      var tab = boardTab;
+      list.replaceChildren(el('li', 'qz-board-empty', 'Загружаем…'));
+      note.textContent = '';
+      fetchBoard(tab).then(function (rows) {
+        if (tab !== boardTab) return;
+        list.replaceChildren();
+        if (!rows.length) list.appendChild(el('li', 'qz-board-empty', tab === 'today' ? 'Сегодня раунд дня ещё никто не прошёл — будьте первым!' : 'Пока пусто — сыграйте партию и откройте таблицу.'));
+        var mine = false;
+        rows.forEach(function (d, i) {
+          var me = user && d.uid === user.uid;
+          if (me) mine = true;
+          list.appendChild(rowEl(i + 1, d.name, num(d.level), scoreOf(d, tab), streakOf(d, tab), me));
+        });
+        var o = own();
+        if (!mine && o.score) list.appendChild(rowEl('—', user ? 'Вы' : 'Вы (гость)', 0, o.score, o.streak, true));
+        if (!user) note.textContent = 'Чтобы попасть в таблицу, войдите в аккаунт и сыграйте партию.';
+      }).catch(function (err) {
+        if (tab !== boardTab) return;
+        list.replaceChildren();
+        var o = own();
+        if (o.score) list.appendChild(rowEl('—', 'Ваш результат', 0, o.score, o.streak, true));
+        else list.appendChild(el('li', 'qz-board-empty', 'Ваших результатов пока нет.'));
+        note.textContent = err && err.code === 'permission-denied'
+          ? 'Общая таблица скоро откроется — ваши результаты уже сохраняются и появятся в ней.'
+          : 'Не удалось загрузить таблицу — проверьте подключение.';
+        if (err && err.code === 'permission-denied' && window.AnimeOwner && window.AnimeOwner.isOwner())
+          note.textContent += ' (Владельцу: опубликуйте правило из tools/quiz-leaderboard.rules в Firebase Console → Firestore → Rules.)';
+      });
+    }
+    var loaded = false;
+    if (box.open) { loaded = true; load(); }
+    box.addEventListener('toggle', function () { if (box.open && !loaded) { loaded = true; load(); } });
+    return box;
+  }
+  function rowEl(place, name, level, score, streak, me) {
+    var li = el('li', 'qz-board-row' + (me ? ' is-me' : '') + (place === 1 ? ' is-gold' : place === 2 ? ' is-silver' : place === 3 ? ' is-bronze' : ''));
+    li.appendChild(el('span', 'qz-place', String(place)));
+    var who = el('span', 'qz-who');
+    who.appendChild(el('b', null, String(name || 'Игрок').slice(0, 24)));
+    if (level) who.appendChild(el('small', null, 'LV. ' + level));
+    li.appendChild(who);
+    var sc = el('span', 'qz-score');
+    sc.append(el('b', null, String(score)), el('small', null, 'очков'));
+    li.appendChild(sc);
+    var sk = el('span', 'qz-streak', '🔥 ' + streak);
+    sk.title = 'Лучшая серия верных ответов подряд';
+    li.appendChild(sk);
+    return li;
   }
 
   // ───────── варианты ответа ─────────
-  function options(answer, pool) {
+  function options(answer, pool, rnd) {
     var fr = franchise(answer);
     var near = pool.filter(function (a) {
       return a.id !== answer.id && franchise(a) !== fr && norm(a.title) !== norm(answer.title) &&
@@ -160,18 +397,20 @@
     if (near.length < 12) near = pool.filter(function (a) { return a.id !== answer.id && franchise(a) !== fr; });
     var picked = [], seen = {};
     seen[fr] = 1;
-    shuffle(near.slice()).forEach(function (a) {
+    shuffle(near.slice(), rnd).forEach(function (a) {
       var f = franchise(a);
       if (picked.length < 3 && !seen[f]) { seen[f] = 1; picked.push(a); }
     });
-    return shuffle(picked.concat([answer]));
+    return shuffle(picked.concat([answer]), rnd);
   }
 
   // ───────── партия ─────────
   function startGame(mode, level) {
     stopGame();
     var rounds;
-    if (mode === 'openings') {
+    if (mode === 'daily') {
+      rounds = dailyRounds(dailyKey());
+    } else if (mode === 'openings') {
       rounds = shuffle(tracks.filter(function (t) { return byId[t.catalogId]; }).slice()).slice(0, ROUNDS).map(function (t) { return { track: t, answer: byId[t.catalogId] }; });
     } else {
       var pool = level === 'easy' ? catalog.slice().sort(function (a, b) { return b.popularity - a.popularity; }).slice(0, EASY_TOP) : catalog;
@@ -179,8 +418,8 @@
       rounds = shuffle(pool.slice()).filter(function (a) { var f = franchise(a); if (used[f]) return false; used[f] = 1; return true; }).slice(0, ROUNDS).map(function (a) { return { answer: a }; });
     }
     var optPool = mode === 'posters' && level === 'easy' ? catalog.slice().sort(function (a, b) { return b.popularity - a.popularity; }).slice(0, EASY_TOP * 2) : catalog;
-    rounds.forEach(function (r) { r.options = options(r.answer, optPool); });
-    game = { mode: mode, level: level, rounds: rounds, i: -1, score: 0, streak: 0, bestStreak: 0, correct: 0, yt: null, timer: null, tick: null };
+    if (mode !== 'daily') rounds.forEach(function (r) { r.mode = mode; r.options = options(r.answer, optPool); });
+    game = { kind: mode, day: mode === 'daily' ? dailyKey() : '', mode: rounds[0] ? rounds[0].mode : mode, level: level, rounds: rounds, i: -1, score: 0, streak: 0, bestStreak: 0, correct: 0, yt: null, timer: null, tick: null };
     nextRound();
     // на телефоне шапка и описание занимают весь экран — показываем саму игру
     var top = app.getBoundingClientRect().top;
@@ -199,6 +438,7 @@
     game.i++;
     if (game.i >= game.rounds.length) return finish();
     var r = game.rounds[game.i];
+    game.mode = r.mode; // в «Раунде дня» режим меняется от раунда к раунду
     r.hints = 0;
     r.started = false;
     r.left = game.mode === 'openings' ? OPENING_TIME : POSTER_TIME;
@@ -209,6 +449,7 @@
   function renderRound(r) {
     app.replaceChildren();
     var bar = el('div', 'qz-bar');
+    if (game.kind === 'daily') bar.appendChild(el('span', 'qz-badge is-daily', '☀ Раунд дня · ×' + DAILY_MULT));
     bar.append('Раунд ', el('b', null, (game.i + 1) + ' / ' + game.rounds.length), ' · Очки ', el('b', null, String(game.score)));
     var combo = el('span', 'qz-combo', comboText());
     bar.appendChild(combo);
@@ -324,6 +565,7 @@
       if (a) spare = { answer: a };
     }
     if (!spare) { r.done = true; nextRoundSoon(0); return; }
+    spare.mode = game.mode;
     spare.options = options(spare.answer, catalog);
     game.rounds[game.i] = spare;
     game.i--;
@@ -461,7 +703,7 @@
       game.bestStreak = Math.max(game.bestStreak, game.streak);
       game.correct++;
       var speed = r.total ? r.left / r.total : 1;
-      gained = Math.round((100 + 50 * speed) * Math.pow(0.75, r.hints) * comboMult());
+      gained = Math.round((100 + 50 * speed) * Math.pow(0.75, r.hints) * comboMult() * (game.kind === 'daily' ? DAILY_MULT : 1));
       game.score += gained;
     } else {
       game.streak = 0;
@@ -482,7 +724,7 @@
       r.play.replaceWith(again);
       r.play = again;
     }
-    var bar = app.querySelector('.qz-bar b:nth-of-type(2)');
+    var bar = app.querySelectorAll('.qz-bar > b')[1];
     if (bar) bar.textContent = String(game.score);
     var combo = app.querySelector('.qz-combo');
     if (combo) { combo.textContent = comboText(); combo.classList.remove('is-hot'); void combo.offsetWidth; if (right && game.streak > 1) combo.classList.add('is-hot'); }
@@ -521,63 +763,79 @@
     if (g.yt) { try { g.yt.destroy(); } catch (e) {} g.yt = null; }
     clearInterval(g.tick);
     var st = stats();
-    var newRecord = g.score > (st.bestScore[g.mode] || 0);
-    var xpWanted = Math.min(XP_GAME_MAX, g.correct * XP_PER_RIGHT + (g.correct === g.rounds.length ? XP_PERFECT : 0));
-    var xp = user ? Math.max(0, Math.min(xpWanted, DAILY_XP - st.xpToday)) : 0;
+    var daily = g.kind === 'daily';
+    // в «Раунде дня» в зачёт идёт только первая попытка дня — повторы тренировочные
+    var firstDaily = daily && st.daily.day !== g.day;
+    var newRecord = daily ? firstDaily && st.bestDaily > 0 && g.score > st.bestDaily : g.score > (st.bestScore[g.mode] || 0);
+    var xpWanted = daily ? (firstDaily ? dailyXpFor(g.correct, g.rounds.length) : 0) : Math.min(XP_GAME_MAX, g.correct * XP_PER_RIGHT + (g.correct === g.rounds.length ? XP_PERFECT : 0));
+    // xp(s) — сколько опыта дать по свежей статистике: обычная партия — в пределах дневного лимита, раунд дня — сверх него, один раз
+    var grant = function (s) {
+      if (!user) return 0;
+      if (daily) return s.daily.day === g.day ? 0 : xpWanted;
+      return Math.max(0, Math.min(xpWanted, DAILY_XP - s.xpToday));
+    };
+    var xp = grant(st);
 
     app.replaceChildren();
     var box = el('div', 'qz-final');
     box.appendChild(el('div', 'qz-vinyl is-spinning'));
-    box.appendChild(el('h2', null, newRecord ? '🏆 Новый рекорд!' : 'Партия окончена'));
+    box.appendChild(el('h2', null, newRecord ? '🏆 Новый рекорд!' : daily ? (firstDaily ? '☀ Раунд дня пройден' : 'Тренировка раунда дня') : 'Партия окончена'));
     box.appendChild(el('p', null, 'Верных ответов: ' + g.correct + ' из ' + g.rounds.length));
     var ul = el('ul', 'qz-stats');
     ul.appendChild(statItem(g.score, 'очков'));
     ul.appendChild(statItem(g.bestStreak, 'лучшая серия'));
-    ul.appendChild(statItem(Math.max(g.score, st.bestScore[g.mode] || 0), 'рекорд режима'));
+    if (daily) ul.appendChild(statItem(firstDaily ? g.score : st.daily.score, 'результат дня'));
+    else ul.appendChild(statItem(Math.max(g.score, st.bestScore[g.mode] || 0), 'рекорд режима'));
     box.appendChild(ul);
     var xpLine = el('p', 'qz-xp');
-    if (!user) xpLine.textContent = 'Войдите, чтобы получать опыт (до ' + XP_GAME_MAX + ' EXP за партию).';
+    if (daily && !firstDaily) xpLine.textContent = 'Результат дня уже засчитан (' + st.daily.score + ' очков) — повтор без опыта. Новый раунд через ' + dailyLeft() + '.';
+    else if (!user) xpLine.textContent = 'Войдите, чтобы получать опыт (до ' + (daily ? dailyMax() + ' EXP за раунд дня' : XP_GAME_MAX + ' EXP за партию') + ').';
     else if (!xpWanted) xpLine.textContent = 'Опыт начисляется за верные ответы.';
     else if (!xp) xpLine.textContent = 'Дневной лимит опыта (' + DAILY_XP + ' EXP) уже набран — приходите завтра.';
     else xpLine.textContent = 'Сохраняем +' + xp + ' EXP…';
     box.appendChild(xpLine);
     var row = el('div', 'qz-row');
-    row.append(btn('Ещё раз', 'is-main', function () { startGame(g.mode, g.level); }), btn('Другой режим', null, renderMenu));
+    row.append(btn(daily ? '↺ Ещё раз · без опыта' : 'Ещё раз', daily ? null : 'is-main', function () { startGame(g.kind, g.level); }), btn(daily ? 'В меню' : 'Другой режим', daily ? 'is-main' : null, renderMenu));
     box.appendChild(row);
     app.appendChild(box);
     game = null;
 
-    var upd = function (s) {
+    var upd = function (s, gained) {
       s = normStats(s);
       s.games++;
       s.answered += g.rounds.length;
       s.correct += g.correct;
-      s.bestScore[g.mode] = Math.max(s.bestScore[g.mode] || 0, g.score);
       s.bestStreak = Math.max(s.bestStreak, g.bestStreak);
+      if (!daily) s.bestScore[g.mode] = Math.max(s.bestScore[g.mode] || 0, g.score);
+      else if (s.daily.day !== g.day) {
+        s.daily = { day: g.day, score: g.score, correct: g.correct, streak: g.bestStreak, xp: gained || 0 };
+        s.bestDaily = Math.max(s.bestDaily || 0, g.score);
+      }
+      if (gained) { if (!daily) s.xpToday += gained; s.xpTotal += gained; }
       return s;
     };
     if (!user) {
-      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(upd(localStats()))); } catch (e) {}
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(upd(localStats(), 0))); } catch (e) {}
       return;
     }
-    saveProfile(upd, xp, g.mode).then(function (res) {
-      if (!xp) return;
-      xpLine.textContent = '+' + res.xp + ' EXP в профиль Игрока' + (res.after > res.before ? ' · LEVEL UP! LV. ' + res.before + ' → LV. ' + res.after : '') + ' · сегодня ' + res.today + ' / ' + DAILY_XP;
+    var label = daily ? 'Раунд дня: ' + g.score + ' очков, ' + g.correct + ' / ' + g.rounds.length + '.' : 'Рекорд режима «' + (g.mode === 'openings' ? 'опенинги' : 'постеры') + '»: ';
+    saveProfile(upd, grant, daily ? function () { return label; } : function (q) { return label + q.bestScore[g.mode] + ' очков.'; }).then(function (res) {
+      pushBoard(profile).catch(function () {}); // таблица лидеров — без ожидания; закрытые правила не мешают игре
+      if (!res.xp) { if (xp) xpLine.textContent = daily ? 'Результат дня уже был засчитан на другом устройстве — опыт не начислен.' : 'Дневной лимит опыта (' + DAILY_XP + ' EXP) уже набран — приходите завтра.'; return; }
+      xpLine.textContent = '+' + res.xp + ' EXP в профиль Игрока' + (res.after > res.before ? ' · LEVEL UP! LV. ' + res.before + ' → LV. ' + res.after : '') + (daily ? ' · бонус раунда дня' : ' · сегодня ' + res.today + ' / ' + DAILY_XP);
     }).catch(function (err) {
       xpLine.textContent = 'Не удалось сохранить результат: ' + (err && err.code === 'permission-denied' ? 'нет доступа к профилю.' : 'проверьте подключение.');
     });
   }
 
   // Свежий профиль → статистика и опыт (лимит пересчитывается по свежим данным) → set({ merge: true })
-  function saveProfile(upd, xpWanted, mode) {
+  function saveProfile(upd, grant, text) {
     var P = window.AnimePlayer;
     var uid = user.uid;
     return P.load(uid).then(function (p) {
       p = p || {};
-      var quiz = upd(p.quiz);
-      var xp = Math.max(0, Math.min(xpWanted, DAILY_XP - normStats(p.quiz).xpToday));
-      quiz.xpToday += xp;
-      quiz.xpTotal += xp;
+      var xp = grant(normStats(p.quiz));
+      var quiz = upd(p.quiz, xp);
       var before = P.levelInfo(p.exp).level;
       var patch = { quiz: quiz };
       if (xp) {
@@ -593,7 +851,7 @@
           try { P.publish(P.chipData(uid, profile, user)); } catch (e) {}
           if (window.AnimeNotify) {
             var t = new Date().toISOString();
-            var list = [{ id: 'quiz:' + todayKey() + ':' + quiz.games, cat: 'reward', icon: '🎵', title: 'Угадайка: +' + xp + ' EXP', text: 'Рекорд режима «' + (mode === 'openings' ? 'опенинги' : 'постеры') + '»: ' + quiz.bestScore[mode] + ' очков.', href: 'pages/quiz.html', at: t }];
+            var list = [{ id: 'quiz:' + todayKey() + ':' + quiz.games, cat: 'reward', icon: '🎵', title: 'Угадайка: +' + xp + ' EXP', text: text(quiz), href: 'pages/quiz.html', at: t }];
             if (after > before) list.push({ id: 'level:' + after, cat: 'reward', icon: '⚡', title: 'LEVEL UP! LV. ' + before + ' → LV. ' + after, text: 'Новый уровень Игрока.', href: 'pages/profile.html', at: t });
             try { window.AnimeNotify.push(list); } catch (e) {}
           }

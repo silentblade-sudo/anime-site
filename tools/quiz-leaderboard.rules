@@ -1,0 +1,32 @@
+// Таблица лидеров «Угадайки» (js/anime-quiz.js → коллекция quiz_leaderboard).
+// Профили users/{uid} закрыты для чужих глаз, поэтому топ читается из отдельной публичной витрины:
+// каждый вошедший игрок пишет только свою строку quiz_leaderboard/{свой uid} — ник, уровень и счёт, без почты.
+//
+// Вставьте блок ниже в Firebase Console → Firestore Database → Rules внутрь
+// `match /databases/{database}/documents { … }` (рядом с match /festivals) и нажмите «Опубликовать».
+// Файл firestore.rules в репозитории при этом не меняется автоматически — правила публикуются вручную.
+
+    // ───────── Таблица лидеров «Угадайки» (js/anime-quiz.js) ─────────
+    match /quiz_leaderboard/{userId} {
+      allow read: if true;
+      allow delete: if request.auth != null && (request.auth.uid == userId || isChatAdmin());
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'level', 'best', 'bestOpenings', 'bestPosters', 'bestDaily',
+                                                 'bestStreak', 'games', 'dailyDay', 'dailyScore', 'dailyStreak', 'updatedAt'])
+        && request.resource.data.uid == userId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 24
+        && request.resource.data.level is int && request.resource.data.level >= 1 && request.resource.data.level <= 200
+        && request.resource.data.best is int && request.resource.data.best >= 0 && request.resource.data.best <= 20000
+        && request.resource.data.bestOpenings is int && request.resource.data.bestOpenings <= 20000
+        && request.resource.data.bestPosters is int && request.resource.data.bestPosters <= 20000
+        && request.resource.data.bestDaily is int && request.resource.data.bestDaily <= 20000
+        && request.resource.data.bestStreak is int && request.resource.data.bestStreak <= 100
+        && request.resource.data.games is int
+        && request.resource.data.dailyDay is string && request.resource.data.dailyDay.size() <= 10
+        && request.resource.data.dailyScore is int && request.resource.data.dailyScore <= 20000
+        && request.resource.data.dailyStreak is int && request.resource.data.dailyStreak <= 100
+        && request.resource.data.updatedAt == request.time;
+    }
