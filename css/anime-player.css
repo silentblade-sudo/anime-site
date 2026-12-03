@@ -332,3 +332,23 @@ body.owner-check .ap-wrap { visibility: hidden; }
 .ap-locked-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
 .ap-locked-actions .ap-btn { min-width: 140px; }
 @media (max-width: 640px) { .ap-locked-actions .ap-btn { flex: 1 1 100%; } }
+
+/* ───────── «Продолжаем с ММ:СС» и «Пропустить опенинг» ───────── */
+.ap-resume {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid rgba(255, 36, 64, 0.35);
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(200, 16, 46, 0.22), rgba(200, 16, 46, 0.04));
+  box-shadow: inset 3px 0 0 var(--glow);
+}
+.ap-resume[hidden] { display: none; }
+.ap-resume-text { min-width: 0; font-size: 14px; font-weight: 600; color: #f6e9ea; }
+.ap-resume .ap-btn { min-height: 34px; padding: 5px 12px; font-size: 13px; }
+.ap-skip { font-variant-numeric: tabular-nums; }
+@media (max-width: 1500px) { .ap-skip-long { display: none; } }

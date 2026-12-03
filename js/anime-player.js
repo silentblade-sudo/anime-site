@@ -34,6 +34,7 @@
   var isHls = function (s) { return s.type === 'hls' || /\.m3u8(\?|#|$)/i.test(s.src || ''); };
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('apStage'), msg = $('apMessage'), list = $('apEpisodes');
+  var SKIP_OPENING = 85;   // «Пропустить опенинг» — секунд вперёд
   var state = { series: null, ep: 0, voice: null, server: 0, yt: null, video: null, hls: null, countdown: null, loadTimer: null, saveTimer: null };
   var db = { config: null, trailers: {}, catalog: null, byId: {} };
 
@@ -399,10 +400,79 @@
     var d = 0;
     try { d = state.yt && state.yt.getDuration ? state.yt.getDuration() : (state.video ? state.video.duration : 0); } catch (e) {}
     saved.ep = state.ep;
+    saved.n = episode().n;
     saved.voice = state.voice;
     saved.server = state.server;
     saved.t = d && t > d - 30 ? 0 : Math.floor(t);       // досмотрено — в следующий раз с начала
-    store(key, JSON.stringify(saved));
+    writeSaved(state.series.id, saved);
+  }
+
+  // ───────── прогресс в профиле: Firestore users/{uid}.watch[тайтл] = { ep, n, voice, server, t, at } ─────────
+  // localStorage — основное хранилище (работает и без входа); у вошедшего игрока записи раз в 20 с уходят в профиль,
+  // а при открытии плеера более свежие записи из профиля подтягиваются в localStorage (другое устройство/браузер).
+  var cloud = { uid: null, db: null, timer: null, dirty: {} };
+  function readSaved(id) { try { return JSON.parse(store('animefantv_' + id) || '{}') || {}; } catch (e) { return {}; } }
+  function writeSaved(id, rec) {
+    rec.at = Date.now();
+    store('animefantv_' + id, JSON.stringify(rec));
+    if (!cloud.uid) return;
+    cloud.dirty[id] = rec;
+    if (!cloud.timer) cloud.timer = setTimeout(flushCloud, 20000);
+  }
+  function flushCloud() {
+    clearTimeout(cloud.timer);
+    cloud.timer = null;
+    var ids = Object.keys(cloud.dirty);
+    if (!cloud.uid || !ids.length) return;
+    var patch = { watch: {} };
+    ids.forEach(function (id) { patch.watch[id] = cloud.dirty[id]; });
+    cloud.dirty = {};
+    cloud.db.collection('users').doc(cloud.uid).set(patch, { merge: true }).catch(function () {});
+  }
+  function cloudInit() {
+    if (!window.AnimeChat || !window.AnimeChat.services) return Promise.resolve();
+    var p = window.AnimeChat.services().then(function (s) {
+      return new Promise(function (resolve) {
+        var off = s.auth.onAuthStateChanged(function (u) { try { off(); } catch (e) {} resolve({ s: s, u: u }); });
+      });
+    }).then(function (r) {
+      if (!r.u) return;
+      cloud.uid = r.u.uid;
+      cloud.db = r.s.db;
+      return r.s.db.collection('users').doc(r.u.uid).get().then(function (snap) {
+        var w = (snap.exists && snap.data().watch) || {};
+        Object.keys(w).forEach(function (id) {
+          if (w[id] && (w[id].at || 0) > (readSaved(id).at || 0)) store('animefantv_' + id, JSON.stringify(w[id]));
+        });
+      });
+    }).catch(function () {});
+    // профиль не ответил за 3 с — играем по localStorage, синхронизация догонит позже
+    return Promise.race([p, new Promise(function (r) { setTimeout(r, 3000); })]);
+  }
+  function persistNow() { var t = currentTime(); if (t > 0) saveTime(t); flushCloud(); }
+  window.addEventListener('pagehide', persistNow);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') persistNow(); });
+
+  // ───────── «Продолжаем с ММ:СС» и перемотка ─────────
+  function showResume(t) {
+    var box = $('apResume');
+    box.hidden = !(t > 0);
+    if (t > 0) $('apResumeText').textContent = '▶ Продолжаем с ' + clock(t) + ' — ' + (episode() ? 'серия ' + pad(episode().n) : '') + (voice() ? ', ' + (voice().short || voice().label) : '');
+  }
+  function seekTo(t) {
+    try {
+      if (state.yt && state.yt.seekTo) { state.yt.seekTo(t, true); return true; }
+      if (state.video) { state.video.currentTime = t; return true; }
+    } catch (e) {}
+    return false;
+  }
+  // «Пропустить опенинг»: +85 с через YouTube IFrame API (seekTo(getCurrentTime() + 85, true)) или у файлового плеера
+  function skipAhead(sec) {
+    var cur = currentTime(), d = 0;
+    try { d = state.yt && state.yt.getDuration ? state.yt.getDuration() : (state.video ? state.video.duration : 0); } catch (e) {}
+    var t = cur + sec;
+    if (d) t = Math.min(t, d - 1);
+    if (seekTo(t)) saveTime(t);
   }
 
   // позиция для переключения: из плеера, а у встроенных плееров (они её не сообщают) — последняя сохранённая
@@ -442,6 +512,8 @@
     state.series = series;
     var saved = {};
     try { saved = JSON.parse(store('animefantv_' + series.id) || '{}') || {}; } catch (e) {}
+    // серия из памяти — по номеру (n), если список серий с тех пор пополнился
+    if (saved.n != null) { var byN = series.episodes.findIndex(function (e) { return e.n === saved.n; }); if (byN >= 0) saved.ep = byN; }
     var idx = opts.ep ? series.episodes.findIndex(function (e) { return e.n === opts.ep; }) : -1;
     state.ep = idx >= 0 ? idx : (saved.ep >= 0 && saved.ep < series.episodes.length ? saved.ep : 0);
     state.voice = pickVoice(episode(), opts.voice || saved.voice);
@@ -450,8 +522,10 @@
     state.server = sIdx >= 0 ? sIdx : (keep && saved.server >= 0 && saved.server < servers().length ? saved.server : 0);
     buildList();
     renderPicker($('apPickInput').value);
-    var resume = idx < 0 && saved.ep === state.ep && saved.t > 10 ? saved.t : 0;   // продолжить с того места, где остановились
+    // продолжить с того места, где остановились (и после перезагрузки, когда серия уже в адресе)
+    var resume = saved.ep === state.ep && saved.t > 10 && !(episode() || {}).trailer ? saved.t : 0;
     play(resume, !!opts.autoplay);
+    showResume(resume);
     if (!opts.keepUrl) remember(true);
     var active = list.children[state.ep];
     if (active && active.scrollIntoView && state.ep > 2) active.scrollIntoView({ block: 'nearest' });
@@ -471,6 +545,7 @@
     var cur = currentTime();
     if (cur > 0) saveTime(cur);
     state.ep = i;
+    showResume(0);
     var was = state.voice;
     state.voice = pickVoice(episode(), was);
     if (state.voice !== was || state.server >= servers().length) state.server = 0;
@@ -499,7 +574,7 @@
     if (!urlOnly && episode()) {
       var prev = {};
       try { prev = JSON.parse(store('animefantv_' + state.series.id) || '{}') || {}; } catch (e) {}
-      store('animefantv_' + state.series.id, JSON.stringify({ ep: state.ep, voice: state.voice, server: state.server, t: prev.ep === state.ep ? prev.t || 0 : 0 }));
+      writeSaved(state.series.id, { ep: state.ep, n: episode().n, voice: state.voice, server: state.server, t: prev.ep === state.ep ? prev.t || 0 : 0 });
     }
     var u = new URL(location.href);
     ['series', 'anime', 'q', 'ep', 'voice', 'server'].forEach(function (k) { u.searchParams.delete(k); });
@@ -531,6 +606,8 @@
     $('apPrev').disabled = !ep || state.ep === 0;
     $('apNext').disabled = !ep || state.ep + 1 >= sr.episodes.length;
     var s = servers()[state.server] || {};
+    // перемотка доступна там, где плеер её поддерживает: YouTube IFrame API и файлы; у чужих встроенных плееров — нет
+    $('apSkip').disabled = !ep || s.type === 'iframe';
     $('apYoutube').hidden = !ep;
     if (ep) { $('apYoutube').href = watchUrl(); $('apYoutube').textContent = (s.type === 'video' || s.type === 'hls' ? 'Ссылка' : s.type === 'iframe' ? host(s.src) : 'YouTube') + ' ↗'; }
 
@@ -793,6 +870,8 @@
 
   $('apPrev').addEventListener('click', function () { selectEpisode(state.ep - 1, true); });
   $('apNext').addEventListener('click', function () { selectEpisode(state.ep + 1, true); });
+  $('apSkip').addEventListener('click', function () { skipAhead(SKIP_OPENING); });
+  $('apRestart').addEventListener('click', function () { showResume(0); if (!seekTo(0)) play(0, true); saveTime(0); });
   $('apAutoNext').checked = store('animefantv_autonext') !== '0';
   $('apAutoNext').addEventListener('change', function () { store('animefantv_autonext', this.checked ? '1' : '0'); });
   var t;
@@ -807,10 +886,10 @@
   });
 
   function boot() {
-    Promise.all([
+    cloudInit().then(function () { return Promise.all([
       getJson('data/player-episodes.json'),
       getJson('data/anime-trailers.json').catch(function () { return null; })
-    ]).then(function (r) { start(r[0], r[1]); })
+    ]); }).then(function (r) { start(r[0], r[1]); })
       .catch(function () { showMessage('Список видео не загрузился', 'Обновите страницу — файл data/player-episodes.json недоступен.'); });
   }
 

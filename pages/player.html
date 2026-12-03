@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="../css/player.css">
   <link rel="stylesheet" href="../css/chat.css">
   <link rel="stylesheet" href="../css/games.css">
-  <link rel="stylesheet" href="../css/anime-player.css?v=own1">
+  <link rel="stylesheet" href="../css/anime-player.css?v=resume1">
 </head>
 <body class="owner-check">
   <header class="site-header">
@@ -55,6 +55,11 @@
       </div>
 
       <div class="ap-bar">
+        <!-- «Продолжаем с ММ:СС» — под экраном, плеер не перекрывает -->
+        <div class="ap-resume" id="apResume" hidden>
+          <span class="ap-resume-text" id="apResumeText"></span>
+          <button type="button" class="ap-btn" id="apRestart">↺ С начала</button>
+        </div>
         <div class="ap-row" id="apVoiceRow" hidden>
           <span class="ap-row-label" id="apVoiceLabel">Озвучка</span>
           <div class="ap-voices" id="apVoices" role="group" aria-labelledby="apVoiceLabel"></div>
@@ -66,6 +71,7 @@
         <div class="ap-nav">
           <button type="button" class="ap-btn" id="apPrev">← Пред.</button>
           <button type="button" class="ap-btn" id="apNext">След. →</button>
+          <button type="button" class="ap-btn ap-skip" id="apSkip" title="Пропустить опенинг: перемотать на 85 секунд вперёд" aria-label="Пропустить опенинг: плюс 85 секунд">⏭ <span class="ap-skip-long">Пропустить опенинг </span>+85 сек</button>
           <label class="ap-auto"><input type="checkbox" id="apAutoNext" checked> Автопереход</label>
           <a class="ap-btn" id="apYoutube" href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
           <button type="button" class="ap-btn" id="apPickBtn">☰ Выбрать аниме</button>
@@ -109,7 +115,7 @@
   <!-- доступ только владельцу: chat-core (вход Firebase) и owner-access — до плеера -->
   <script src="../js/chat-core.js" defer></script>
   <script src="../js/owner-access.js" defer></script>
-  <script src="../js/anime-player.js?v=own1" defer></script>
+  <script src="../js/anime-player.js?v=resume1" defer></script>
   <script src="../js/movies-data.js"></script>
   <script src="../js/anime-search.js"></script>
   <script src="../js/site-search.js"></script>
