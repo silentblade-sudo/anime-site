@@ -141,6 +141,13 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
 .qz-clues > .qz-clue { flex: 0 1 auto; }
 .qz-clues > .qz-mini-poster { order: -1; flex-shrink: 0; }
 .qz-clues:empty { display: none; }
+/* опенинги на ноутбуке/десктопе: открытые подсказки — в правой колонке под кнопками, рядом с обложкой;
+   на узких экранах (до 900px) — под вариантами ответа, чтобы не сдвигать их */
+@media (min-width: 901px) {
+  .qz-stage.is-openings { grid-template-areas: "media side" "media clue" "opts opts" "after after"; grid-template-rows: auto 1fr; }
+  .qz-stage.is-openings .qz-clues { align-self: start; flex-wrap: nowrap; }
+  .qz-stage.is-openings .qz-clues > .qz-clue { flex: 0 1 auto; min-width: 0; }
+}
 .qz-media { grid-area: media; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .qz-after { grid-area: after; min-width: 0; }
 .qz-after:empty { display: none; }
