@@ -81,6 +81,13 @@
     avatar_pin_bloody_lace: { type: 'avatar', hidden: true, cat: 'heroine', file: 'pin-bloody-lace.svg', name: 'Кровавое кружево', rarity: 'epic', desc: 'Белый хвост, алые розы и кружевной ворот.' },
     avatar_pin_raven_queen: { type: 'avatar', hidden: true, cat: 'heroine', file: 'pin-raven-queen.svg', name: 'Королева воронов', rarity: 'legendary', desc: 'Корона из тьмы и аура цвета запёкшейся крови.' },
     avatar_pin_mono_angel: { type: 'avatar', hidden: true, cat: 'heroine', file: 'pin-mono-angel.svg', name: 'Монохромный ангел', rarity: 'legendary', desc: 'Белые крылья, нимб и чёрно-белый мир.' },
+    // пользовательские аватарки (арт из img/avatars/*.webp) — доступны всем с 1 уровня
+    avatar_crimson_horn: { type: 'avatar', cat: 'hunter', file: 'crimson-horn.webp', name: 'Алый рог', rarity: 'rare', desc: 'Чёрные пряди, алые рога и черепок на воротнике.' },
+    avatar_violet_phantom: { type: 'avatar', cat: 'hunter', file: 'violet-phantom.webp', name: 'Фиолетовый фантом', rarity: 'epic', desc: 'Горящий лиловый глаз и тени за спиной.' },
+    avatar_quiet_melody: { type: 'avatar', cat: 'hunter', file: 'quiet-melody.webp', name: 'Тихая мелодия', rarity: 'common', desc: 'Наушники, чёрное худи и снег за окном.' },
+    avatar_monochrome_dreamer: { type: 'avatar', cat: 'hunter', file: 'monochrome-dreamer.webp', name: 'Монохромный мечтатель', rarity: 'rare', desc: 'Задумчивый взгляд в чёрно-белом мире.' },
+    avatar_tattooed_wanderer: { type: 'avatar', cat: 'hunter', file: 'tattooed-wanderer.webp', name: 'Татуированный странник', rarity: 'epic', desc: 'Длинные волосы, татуировки и спокойная усмешка.' },
+    avatar_tactical_ghost: { type: 'avatar', cat: 'hunter', file: 'tactical-ghost.webp', name: 'Тактический призрак', rarity: 'rare', desc: 'Шлем, очки и маска — лицо скрыто, взгляд нет.' },
     // личная аватарка владельца сайта: видна и доступна только аккаунту с этим UID (exclusive),
     // арт показывается целиком (fit: contain), без обрезки цепей и роз
     avatar_exclusive_crimson_moon: { type: 'avatar', cat: 'heroine', file: 'exclusive-crimson-moon.webp', fit: 'contain', exclusive: 'rZMCKbIfA3NZX7Nj1YiXCB4aib22', name: 'Алая луна', rarity: 'legendary', desc: 'Личная аватарка владельца Anime Fan Club.' },
@@ -111,7 +118,7 @@
 
   // Награды за уровень (открываются сами); на 1-м — стартовые рамка и аватарки (без званий!)
   var LEVEL_REWARDS = [
-    { level: 1, rewards: ['frame_common', 'avatar_awakened_hunter', 'avatar_night_blade', 'avatar_scarlet_valkyrie', 'avatar_night_kitsune', 'avatar_initial', 'avatar_pin_white_reaper', 'avatar_pin_noir_gothic', 'avatar_pin_crimson_smile'] },
+    { level: 1, rewards: ['frame_common', 'avatar_awakened_hunter', 'avatar_night_blade', 'avatar_scarlet_valkyrie', 'avatar_night_kitsune', 'avatar_initial', 'avatar_pin_white_reaper', 'avatar_pin_noir_gothic', 'avatar_pin_crimson_smile', 'avatar_crimson_horn', 'avatar_violet_phantom', 'avatar_quiet_melody', 'avatar_monochrome_dreamer', 'avatar_tattooed_wanderer', 'avatar_tactical_ghost'] },
     { level: 5, rewards: ['title_rank_d'] },
     { level: 10, rewards: ['title_rank_c', 'artifact_dragon_heart', 'avatar_dragon_heart'] },
     { level: 15, rewards: ['title_rank_b', 'avatar_pin_raven_queen'] },
