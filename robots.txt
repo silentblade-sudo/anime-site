@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+# Плеер сайта закрыт для публики (доступ только владельцу)
+Disallow: /pages/player.html
+# Личные страницы: вход, профиль, избранное
+Disallow: /pages/login.html
+Disallow: /pages/profile.html
+Disallow: /pages/favorites.html
+
+Sitemap: https://anime-world-3a951.web.app/sitemap.xml
