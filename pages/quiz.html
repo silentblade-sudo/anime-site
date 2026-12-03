@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Угадайка: опенинги и постеры — Anime Fan Club</title>
+  <meta name="description" content="Мини-игра Anime Fan Club: угадайте аниме по опенингу или по постеру из каталога. Очки, комбо и опыт в профиль Игрока.">
+  <link rel="icon" href="../img/logo-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../img/logo-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../img/logo-180.png">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site-search.css">
+  <link rel="stylesheet" href="../css/back-to-top.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/palette.css">
+  <link rel="stylesheet" href="../css/player.css">
+  <link rel="stylesheet" href="../css/chat.css">
+  <link rel="stylesheet" href="../css/games.css">
+  <link rel="stylesheet" href="../css/anime-quiz.css?v=3">
+</head>
+<body class="game-hub game-quiz">
+  <header class="site-header">
+    <div class="header-actions">
+      <a class="logo" href="../index.html" aria-label="Anime Fan Club — на главную">
+        <img class="logo-img" src="../img/logo-header.webp" alt="" width="44" height="44">
+        <span class="logo-text">Anime Fan Club</span>
+      </a>
+      <nav class="top-nav" aria-label="Разделы сайта">
+        <a class="btn-home" href="../index.html">На главную</a>
+        <a class="btn-home" href="movies.html">Каталог</a>
+        <a class="btn-home" href="games.html" aria-current="page">Аниме игры</a>
+        <a class="btn-home" href="chat.html">Чат</a>
+      </nav>
+      <a class="player-chip is-guest" data-player-chip href="login.html">👤 Вход</a>
+      <div data-site-search></div>
+    </div>
+  </header>
+
+  <section class="g-hero" aria-labelledby="gameTitle" style="grid-template-columns:1fr">
+    <div>
+      <p class="g-crumbs"><a href="../index.html">Главная</a> / <a href="games.html">Аниме игры</a> / Угадайка</p>
+      <h1 id="gameTitle">Угадайка: <span>опенинги и постеры</span></h1>
+      <p class="g-lead">Узнайте аниме по опенингу или эндингу с официальных каналов или по постеру из каталога сайта. Отвечайте быстрее — получите больше очков, держите серию — растёт комбо. Опыт идёт в профиль Игрока.</p>
+    </div>
+  </section>
+
+  <main class="g-main">
+    <section class="g-panel qz-wrap" id="qzApp" aria-live="polite">
+      <p class="qz-guest">Загружаем каталог…</p>
+    </section>
+  </main>
+
+  <footer class="g-footer">
+    <p>&copy; 2026 Anime Fan Club · <a href="../index.html">На главную</a> · <a href="games.html">Аниме игры</a> · <a href="movies.html">Каталог</a></p>
+    <p>Клипы — с официальных YouTube-каналов правообладателей, постеры и описания — из каталога сайта (AniList).</p>
+  </footer>
+
+  <script src="../js/movies-data.js"></script>
+  <script src="../js/anime-search.js"></script>
+  <script src="../js/site-search.js"></script>
+  <script src="../js/back-to-top.js" defer></script>
+  <script src="../js/chat-core.js" defer></script>
+  <script src="../js/chat-widget.js" defer></script>
+  <script src="../js/player-core.js" defer></script>
+  <script src="../js/player-notify.js" defer></script>
+  <script src="../js/player-chip.js" defer></script>
+  <script src="../js/anime-quiz.js?v=3" defer></script>
+</body>
+</html>

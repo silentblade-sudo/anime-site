@@ -1,0 +1,211 @@
+/* «Угадайка: опенинги и постеры» — pages/quiz.html (js/anime-quiz.js) и карточка на хабе игр.
+   Основа — css/games.css (шапка, панели, кнопки); здесь только сама игра. */
+
+body.game-quiz { --g-accent: #ff2440; --g-accent-2: #ffb3c0; --g-accent-soft: rgba(255, 36, 64, 0.16); --g-line: rgba(255, 36, 64, 0.38); }
+
+/* ───────── карточка на хабе (pages/games.html) ───────── */
+.qz-promo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  max-width: 1040px;
+  margin: 0 auto 22px;
+  padding: 20px 24px;
+  border: 1px solid var(--g-line);
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgba(255, 36, 64, 0.16), rgba(20, 9, 11, 0.6) 60%), var(--card);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.qz-promo:hover, .qz-promo:focus-visible { border-color: var(--g-accent); transform: translateY(-2px); }
+.qz-promo b { display: block; color: #fff; font-size: 20px; line-height: 1.3; }
+.qz-promo div span { display: block; margin-top: 4px; color: var(--muted); font-size: 14.5px; }
+.qz-promo em { font-style: normal; padding: 10px 18px; border-radius: 12px; background: var(--red); color: #fff; font-weight: 700; white-space: nowrap; }
+.qz-promo .qz-vinyl { width: 84px; }
+
+/* ───────── пластинка и эквалайзер ───────── */
+.qz-vinyl {
+  position: relative;
+  width: 150px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--g-accent) 0 15%, #1b0a0d 15.5% 17%, transparent 17.5%),
+    repeating-radial-gradient(circle, #111 0 2px, #1d1d1f 2px 4px);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+.qz-vinyl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 30deg, transparent 0 20%, rgba(255, 255, 255, 0.12) 25%, transparent 32% 70%, rgba(255, 255, 255, 0.08) 75%, transparent 82%);
+}
+.qz-vinyl.is-spinning { animation: qz-spin 1.8s linear infinite; }
+@keyframes qz-spin { to { transform: rotate(360deg); } }
+
+.qz-eq { display: flex; align-items: flex-end; gap: 4px; height: 44px; }
+.qz-eq i { width: 7px; height: 20%; border-radius: 3px; background: linear-gradient(var(--g-accent-2), var(--g-accent)); }
+.qz-eq.is-playing i { animation: qz-eq 0.9s ease-in-out infinite alternate; }
+.qz-eq.is-playing i:nth-child(2n) { animation-duration: 0.6s; }
+.qz-eq.is-playing i:nth-child(3n) { animation-duration: 0.75s; animation-delay: -0.3s; }
+.qz-eq.is-playing i:nth-child(5n) { animation-duration: 1.1s; animation-delay: -0.5s; }
+@keyframes qz-eq { from { height: 15%; } to { height: 100%; } }
+
+/* ───────── экран выбора режима ───────── */
+.qz-wrap { width: var(--g-wrap); margin: 0 auto; }
+.qz-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; }
+.qz-stats li { flex: 1 1 150px; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; background: var(--card); }
+.qz-stats b { display: block; color: #fff; font-size: 20px; }
+.qz-stats span { color: var(--muted); font-size: 13px; }
+.qz-guest { margin: 0 0 18px; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--g-line); color: var(--muted); font-size: 14px; }
+
+.qz-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.qz-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: var(--card);
+}
+.qz-mode h3 { margin: 0; color: #fff; font-size: 19px; }
+.qz-mode p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.qz-mode .qz-row { margin-top: auto; }
+.qz-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.qz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--g-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.qz-btn:hover, .qz-btn:focus-visible { border-color: var(--g-accent); background: var(--g-accent-soft); }
+.qz-btn.is-main { background: var(--red); border-color: var(--red); }
+.qz-btn.is-main:hover, .qz-btn.is-main:focus-visible { background: var(--glow); }
+.qz-btn:disabled { opacity: 0.45; cursor: default; }
+.qz-btn small { color: var(--g-accent-2); font-weight: 500; }
+
+/* ───────── партия ───────── */
+.qz-bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 12px; font-size: 15px; color: var(--muted); }
+.qz-bar b { color: #fff; }
+.qz-combo { color: var(--g-accent-2); font-weight: 700; }
+.qz-combo.is-hot { animation: qz-pop 0.4s ease; }
+@keyframes qz-pop { 50% { transform: scale(1.25); } }
+.qz-bar .qz-quit { margin-left: auto; min-height: 36px; padding: 6px 12px; font-size: 14px; }
+.qz-timer { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-bottom: 16px; }
+.qz-timer i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--g-accent), var(--g-accent-2)); transform-origin: left; }
+
+.qz-stage { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.qz-media { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+/* опенинг: плеер виден (правила YouTube), рядом — пластинка и эквалайзер */
+/* YouTube требует окно плеера не меньше 200×200 — на узком экране плеер выше, чем 16:9 */
+.qz-player { position: relative; width: 100%; min-width: 200px; aspect-ratio: 16 / 9; min-height: 200px; border-radius: 14px; overflow: hidden; background: #000; }
+.qz-player iframe, .qz-player > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.qz-deck { display: flex; align-items: center; gap: 16px; }
+.qz-deck .qz-vinyl { width: 72px; }
+.qz-deck .qz-row { flex: 1 1 auto; min-width: 0; }
+.qz-deck .qz-btn { white-space: nowrap; }
+.qz-deck .qz-eq { flex-shrink: 0; }
+
+/* постер: снимаем размытие постепенно */
+.qz-poster {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 2 / 3;
+  margin: 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #07040a;
+}
+.qz-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.12); transition: filter 0.6s linear, transform 0.6s; }
+.qz-poster.is-open img { transform: none; }
+.qz-synopsis { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); color: #eadbe0; font-size: 14.5px; }
+.qz-clue { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--g-accent-soft); font-size: 14.5px; }
+.qz-mini-poster { width: 120px; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: #07040a; }
+.qz-mini-poster img { width: 100%; height: 100%; object-fit: cover; filter: blur(14px); transform: scale(1.15); }
+
+.qz-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.qz-question { margin: 0; color: #fff; font-size: 18px; }
+.qz-options { display: grid; gap: 10px; }
+.qz-opt {
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.qz-opt small { display: block; color: var(--muted); font-size: 12.5px; }
+.qz-opt:hover:not(:disabled), .qz-opt:focus-visible { border-color: var(--g-accent); }
+.qz-opt.is-right { border-color: #2fd17b; background: rgba(47, 209, 123, 0.16); }
+.qz-opt.is-wrong { border-color: #ff4d5e; background: rgba(255, 77, 94, 0.16); }
+.qz-opt:disabled { cursor: default; }
+.qz-hints { display: flex; flex-wrap: wrap; gap: 8px; }
+.qz-hints .qz-btn { min-height: 38px; padding: 6px 12px; font-size: 14px; }
+
+/* итог раунда */
+.qz-reveal { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 14px; border-radius: 14px; border: 1px solid var(--g-line); background: rgba(255, 255, 255, 0.03); }
+.qz-reveal img { width: 110px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; }
+.qz-reveal h3 { margin: 0 0 2px; color: #fff; font-size: 17px; }
+.qz-reveal p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.qz-reveal .qz-row .qz-btn { min-height: 38px; padding: 6px 12px; font-size: 14px; }
+.qz-verdict { font-weight: 700; }
+.qz-verdict.is-right { color: #2fd17b; }
+.qz-verdict.is-wrong { color: #ff6b78; }
+
+/* итог партии */
+.qz-final { text-align: center; }
+.qz-final .qz-vinyl { width: 110px; margin: 0 auto 12px; }
+.qz-final h2 { margin: 0 0 6px; color: #fff; }
+.qz-final .qz-stats { justify-content: center; margin-top: 16px; }
+.qz-final .qz-row { justify-content: center; margin-top: 16px; }
+.qz-xp { color: var(--g-accent-2); font-weight: 700; }
+
+.qz-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 12px; background: #1b0a0d; border: 1px solid var(--g-line); color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+
+/* ───────── адаптивность ───────── */
+@media (max-width: 900px) {
+  .qz-stage { grid-template-columns: 1fr; }
+  .qz-poster { width: min(100%, 240px); }
+}
+@media (max-width: 640px) {
+  .qz-modes { grid-template-columns: 1fr; }
+  .qz-promo { grid-template-columns: auto minmax(0, 1fr); padding: 16px; gap: 14px; }
+  .qz-promo em { grid-column: 1 / -1; text-align: center; }
+  .qz-promo .qz-vinyl { width: 60px; }
+  .qz-promo b { font-size: 17px; }
+  .qz-bar .qz-quit { margin-left: 0; }
+  .qz-reveal { grid-template-columns: 80px minmax(0, 1fr); }
+  .qz-reveal img { width: 80px; }
+  .qz-mini-poster { width: 90px; }
+  .qz-deck { gap: 10px; }
+  .qz-deck .qz-vinyl { width: 52px; }
+  .qz-deck .qz-eq { gap: 3px; height: 36px; }
+  .qz-deck .qz-eq i { width: 4px; }
+  .qz-deck .qz-btn { padding: 10px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qz-vinyl.is-spinning, .qz-eq.is-playing i, .qz-combo.is-hot { animation: none; }
+  .qz-promo, .qz-poster img { transition: none; }
+}

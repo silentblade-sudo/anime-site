@@ -239,6 +239,26 @@ function checkTrailers(t, ids) {
   if (validIso(t.generatedAt) && (Date.now() - Date.parse(t.generatedAt)) / 86400000 > 60) warn(f, 'трейлерам больше 60 дней — обновите: node tools/build-trailers.mjs');
 }
 
+// Угадайка (pages/quiz.html): официальные опенинги/эндинги — id каталога, ролик YouTube, таймкод фрагмента
+function checkQuiz(q, ids) {
+  const F = 'openings-quiz.json';
+  if (!q) return;
+  if (!Array.isArray(q.tracks)) { err(F, 'нужен массив tracks'); return; }
+  const seen = new Set();
+  q.tracks.forEach((t, i) => {
+    const at = `tracks[${i}]`;
+    if (!isStr(t.catalogId) || !ids.has(t.catalogId)) err(F, `${at}: catalogId «${t.catalogId}» нет в каталоге`);
+    if (!/^[\w-]{11}$/.test(t.youtube || '')) err(F, `${at}: youtube — ID ролика из 11 символов`);
+    else if (seen.has(t.youtube)) err(F, `${at}: ролик ${t.youtube} повторяется`);
+    seen.add(t.youtube);
+    if (!['OP', 'ED'].includes(t.kind)) err(F, `${at}: kind — OP или ED`);
+    if (!isInt(t.start) || t.start < 0) err(F, `${at}: start — секунда начала фрагмента`);
+    if (isInt(t.duration) && t.start + 20 > t.duration) err(F, `${at}: фрагмент (start + 20 с) выходит за конец ролика (${t.duration} с)`);
+    if (!isStr(t.channel)) warn(F, `${at}: не указан канал правообладателя (channel)`);
+  });
+  if (q.tracks.length < 4) err(F, 'нужно хотя бы 4 трека');
+}
+
 async function main() {
   const files = (await readdir(DATA)).filter((n) => n.endsWith('.json'));
   const parsed = {};
@@ -249,6 +269,7 @@ async function main() {
   await checkSiteEvents(parsed['site-events.json']);
   checkPlayer(parsed['player-episodes.json'], ids);
   checkTrailers(parsed['anime-trailers.json'], ids);
+  checkQuiz(parsed['openings-quiz.json'], ids);
   if (!parsed['schedule.json']) err('schedule.json', 'нужен для «Графика выхода» и ленты уведомлений');
 
   const s = parsed['schedule.json'];
@@ -260,6 +281,7 @@ async function main() {
     const ru = ser.filter((s) => (s.voices || []).some((v) => ((parsed['player-episodes.json'].voiceTypes || {})[typeof v === 'string' ? v : v.id] || v).lang === 'ru'));
     console.log(`• плеер ANIME FAN.TV: тайтлов с сериями ${ser.length} (с русской озвучкой/субтитрами ${ru.length}), серий ${ser.reduce((n, s) => n + (s.episodes || []).length, 0)}`);
   }
+  if (parsed['openings-quiz.json']) console.log(`• угадайка: опенингов/эндингов ${parsed['openings-quiz.json'].tracks.length} из ${new Set(parsed['openings-quiz.json'].tracks.map((t) => t.catalogId)).size} тайтлов`);
   if (parsed['site-events.json']) console.log(`• событий сайта: ${(parsed['site-events.json'].events || []).length}`);
   warnings.forEach((w) => console.log('⚠️ ', w));
   errors.forEach((e) => console.error('❌', e));
