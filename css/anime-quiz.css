@@ -125,7 +125,11 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
   gap: 16px 20px;
   align-items: start;
 }
-.qz-stage.is-posters { grid-template-columns: minmax(0, min(300px, calc(46vh * 2 / 3))) minmax(0, 1fr); }
+/* постеры: постер и колонка с вопросом/описанием — единым блоком по центру, варианты под ними той же ширины */
+.qz-stage.is-posters { grid-template-columns: auto minmax(0, 560px); justify-content: center; gap: 18px 28px; }
+.qz-stage.is-posters .qz-poster { width: min(300px, calc(46vh * 2 / 3)); }
+.qz-stage.is-posters .qz-side { align-self: center; }
+.qz-stage.is-posters .qz-options, .qz-stage.is-posters .qz-after { width: min(100%, 1100px); justify-self: center; }
 .qz-media { grid-area: media; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .qz-after { grid-area: after; min-width: 0; }
 .qz-after:empty { display: none; }
@@ -188,6 +192,8 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
 }
 .qz-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.12); transition: filter 0.6s linear, transform 0.6s; }
 .qz-poster.is-open img { transform: none; }
+.qz-poster .qz-ring { position: absolute; left: 50%; top: 50%; width: 92px; transform: translate(-50%, -50%); transition: opacity 0.4s; }
+.qz-poster.is-open .qz-ring { opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0s 0.4s; }
 .qz-synopsis { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); color: #eadbe0; font-size: 14.5px; }
 .qz-clue { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--g-accent-soft); font-size: 14.5px; }
 .qz-mini-poster { width: 120px; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: #07040a; }
@@ -249,15 +255,22 @@ body.game-quiz .qz-wrap { padding: 18px 20px; }
 /* ───────── адаптивность ───────── */
 @media (max-width: 900px) {
   .qz-stage, .qz-stage.is-posters { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "side" "opts" "after"; }
-  .qz-poster { width: min(100%, 240px); }
+  .qz-poster, .qz-stage.is-posters .qz-poster { width: min(100%, 240px); }
+  .qz-stage.is-posters .qz-side { align-items: center; text-align: center; }
+  .qz-stage.is-posters .qz-synopsis { text-align: left; }
 }
 @media (max-width: 640px) {
   body.game-quiz { --g-wrap: calc(100% - 16px); }
   body.game-quiz .g-hero { padding: 16px 14px; margin-top: 10px; }
   body.game-quiz .qz-wrap { padding: 14px 10px; }
-  .qz-options { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .qz-opt { min-height: 58px; padding: 10px 12px; gap: 10px; font-size: 15px; }
-  .qz-key { width: 28px; height: 28px; font-size: 13px; }
+  /* варианты — 2×2 и на телефоне: буква сверху, название под ней с переносами */
+  .qz-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .qz-opt { flex-direction: column; align-items: flex-start; gap: 6px; min-height: 92px; padding: 9px 10px; font-size: 13.5px; line-height: 1.25; hyphens: auto; }
+  .qz-key { width: 24px; height: 24px; border-radius: 6px; font-size: 11px; }
+  .qz-opt small { font-size: 11px; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .qz-poster, .qz-stage.is-posters .qz-poster { width: min(100%, 200px); }
+  .qz-poster .qz-ring { width: 72px; }
+  .qz-poster .qz-ring b { font-size: 24px; }
   .qz-cover-hint { font-size: 12.5px; padding: 5px 10px; }
   .qz-modes { grid-template-columns: 1fr; }
   .qz-promo { grid-template-columns: auto minmax(0, 1fr); padding: 16px; gap: 14px; }

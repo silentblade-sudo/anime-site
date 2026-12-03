@@ -275,7 +275,12 @@
       img.addEventListener('error', function () { if (!r.done) { toast('Постер не загрузился — раунд заменён'); swapRound(r); } });
       box.appendChild(img);
       media.appendChild(box);
-      r.img = img; r.box = box;
+      // таймер по центру постера — то же кольцо, что на обложке опенингов
+      var pring = el('div', 'qz-ring');
+      r.coverNum = el('b', null, String(POSTER_TIME));
+      pring.append(r.coverNum, el('small', null, 'сек'));
+      box.appendChild(pring);
+      r.img = img; r.box = box; r.ring = pring;
       side.appendChild(el('p', 'qz-question', 'Что это за аниме?'));
       r.clue = el('div');
       side.appendChild(r.clue);
