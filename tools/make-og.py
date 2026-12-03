@@ -78,7 +78,7 @@ def text_block(img, title, accent, sub, x=64, max_w=600, title_size=72):
 
 
 def save(img, name):
-    img.convert('RGB').save(os.path.join(OUT, name), 'JPEG', quality=86, optimize=True, progressive=True)
+    img.convert('RGB').save(os.path.join(OUT, name), 'JPEG', quality=85, optimize=True, progressive=False)  # baseline: Telegram и часть мессенджеров не показывают progressive JPEG
     print(name, os.path.getsize(os.path.join(OUT, name)) // 1024, 'КБ')
 
 
