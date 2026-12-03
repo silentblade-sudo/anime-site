@@ -291,6 +291,26 @@
     });
   }
 
+  // Атомарное изменение профиля: свежий документ → fn(data) → patch (или null — ничего не писать) → set merge.
+  // Транзакция повторяется, если документ успели изменить в другой вкладке/скрипте, — опыт и награды не теряются
+  // (например, квест в профиле и партия в угадайке одновременно). fn должна быть чистой: её могут вызвать повторно.
+  function mutate(uid, fn) {
+    return services().then(function (s) {
+      var ref = s.db.collection('users').doc(uid);
+      var result = { patch: null, data: {} };
+      return s.db.runTransaction(function (tx) {
+        return tx.get(ref).then(function (snap) {
+          var data = snap.exists ? snap.data() : {};
+          var patch = fn(data);
+          result = { patch: patch, data: data };
+          if (!patch) return;
+          var out = Object.assign({}, patch, { playerUpdatedAt: s.firebase.firestore.FieldValue.serverTimestamp() });
+          tx.set(ref, out, { merge: true });
+        });
+      }).then(function () { return result; });
+    });
+  }
+
   function chatCount(uid) {
     return services().then(function (s) {
       return s.db.collection('chat_messages').where('uid', '==', uid).limit(10).get().then(function (q) { return q.size; });
@@ -334,7 +354,7 @@
     expToNext: expToNext, levelInfo: levelInfo, rankFor: rankFor,
     questStates: questStates, computeUnlocked: computeUnlocked, rewardSource: rewardSource,
     collectionCount: collectionCount, todayKey: todayKey, yesterdayKey: yesterdayKey,
-    services: services, load: load, save: save, chatCount: chatCount,
+    services: services, load: load, save: save, mutate: mutate, chatCount: chatCount,
     chipData: chipData, publish: publish, cached: cached, clearCache: clearCache,
     readVisits: readVisits
   };

@@ -856,11 +856,14 @@
   function saveProfile(upd, grant, text) {
     var P = window.AnimePlayer;
     var uid = user.uid;
-    return P.load(uid).then(function (p) {
+    var xp = 0, quiz = null, before = 1;
+    // статистика и опыт считаются от свежего документа в транзакции (P.mutate) — параллельные начисления
+    // (квест в профиле, другая вкладка) не теряются; fn может выполниться повторно, поэтому без побочных эффектов
+    var build = function (p) {
       p = p || {};
-      var xp = grant(normStats(p.quiz));
-      var quiz = upd(p.quiz, xp);
-      var before = P.levelInfo(p.exp).level;
+      xp = grant(normStats(p.quiz));
+      quiz = upd(p.quiz, xp);
+      before = P.levelInfo(p.exp).level;
       var patch = { quiz: quiz };
       if (xp) {
         P.setViewer(uid);
@@ -868,7 +871,15 @@
         patch.level = P.levelInfo(patch.exp).level;
         patch.unlockedRewards = P.computeUnlocked(Object.assign({}, p, patch));
       }
-      return P.save(uid, patch).then(function () {
+      return patch;
+    };
+    var run = P.mutate ? P.mutate(uid, build) : P.load(uid).then(function (p) {
+      var patch = build(p);
+      return P.save(uid, patch).then(function () { return { patch: patch, data: p || {} }; });
+    });
+    return run.then(function (res) {
+      var p = res.data, patch = res.patch;
+      return Promise.resolve().then(function () {
         profile = Object.assign({}, p, patch);
         var after = P.levelInfo(profile.exp).level;
         if (xp) {

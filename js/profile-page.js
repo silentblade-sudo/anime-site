@@ -256,27 +256,45 @@
     var st = P.questStates(player, { chatCount: chatCount }).filter(function (s) { return s.quest.id === q.id; })[0];
     if (!st || !st.done || st.claimed) return;
     busy = true;
-    var before = P.levelInfo(player.exp).level;
-    var unlockedBefore = unlockedSet();
-    var patch = {};
-    var gained = q.daily ? dailyExp() : q.exp;
-    if (q.daily) {
-      patch.dailyStreak = player.lastDailyClaim === P.yesterdayKey() ? (player.dailyStreak || 0) + 1 : 1;
-      patch.dailyTotal = (player.dailyTotal || 0) + 1;
-      patch.lastDailyClaim = P.todayKey();
-    } else {
-      var claimed = Object.assign({}, player.claimedQuests || {});
-      claimed[q.id] = new Date().toISOString();
-      patch.claimedQuests = claimed;
-    }
-    patch.exp = (player.exp || 0) + gained;
-    var next = Object.assign({}, player, patch);
-    patch.level = P.levelInfo(patch.exp).level;
-    patch.unlockedRewards = P.computeUnlocked(next);
-    // новое звание Система надевает сама (последнее из полученных)
-    var newTitles = patch.unlockedRewards.filter(function (id) { return !unlockedBefore[id] && P.REWARDS[id].type === 'title'; });
-    if (newTitles.length) patch.selectedTitle = newTitles[newTitles.length - 1];
-    P.save(user.uid, patch).then(function () {
+    var before, unlockedBefore, gained;
+    // опыт считается от свежего документа в транзакции: начисления из угадайки или другой вкладки,
+    // сделанные после открытия профиля, не затираются, а квест нельзя получить дважды
+    var build = function (data) {
+      var cur = Object.assign({}, player, data);
+      cur.exp = cur.exp || 0;
+      if (q.daily ? cur.lastDailyClaim === P.todayKey() : (cur.claimedQuests || {})[q.id]) return null; // уже получено
+      before = P.levelInfo(cur.exp).level;
+      unlockedBefore = {};
+      P.computeUnlocked(cur).forEach(function (id) { unlockedBefore[id] = 1; });
+      var streak = cur.lastDailyClaim === P.yesterdayKey() ? (cur.dailyStreak || 0) + 1 : 1;
+      gained = q.daily ? 50 + 10 * (Math.min(streak, 7) - 1) : q.exp;
+      var patch = {};
+      if (q.daily) {
+        patch.dailyStreak = streak;
+        patch.dailyTotal = (cur.dailyTotal || 0) + 1;
+        patch.lastDailyClaim = P.todayKey();
+      } else {
+        var claimed = Object.assign({}, cur.claimedQuests || {});
+        claimed[q.id] = new Date().toISOString();
+        patch.claimedQuests = claimed;
+      }
+      patch.exp = cur.exp + gained;
+      patch.level = P.levelInfo(patch.exp).level;
+      patch.unlockedRewards = P.computeUnlocked(Object.assign({}, cur, patch));
+      // новое звание Система надевает сама (последнее из полученных)
+      var newTitles = patch.unlockedRewards.filter(function (id) { return !unlockedBefore[id] && P.REWARDS[id].type === 'title'; });
+      if (newTitles.length) patch.selectedTitle = newTitles[newTitles.length - 1];
+      return patch;
+    };
+    // P.mutate — в js/player-core.js; старый закэшированный скрипт без него — чтение и запись по отдельности
+    var run = P.mutate ? P.mutate(user.uid, build) : P.load(user.uid).then(function (data) {
+      var patch = build(data || {});
+      return (patch ? P.save(user.uid, patch) : Promise.resolve()).then(function () { return { patch: patch, data: data || {} }; });
+    });
+    run.then(function (res) {
+      Object.assign(player, res.data);
+      if (!res.patch) { renderAll(); publishChip(); toast('Награда за этот квест уже получена.'); return; }
+      var patch = res.patch;
       Object.assign(player, patch);
       var fresh = patch.unlockedRewards.filter(function (id) { return !unlockedBefore[id]; });
       renderAll();
@@ -451,7 +469,8 @@
       var unlocked = P.computeUnlocked(player);
       var level = P.levelInfo(player.exp).level;
       if (player.level !== level || String(player.unlockedRewards || []) !== String(unlocked)) {
-        P.save(u.uid, { level: level, unlockedRewards: unlocked, exp: player.exp }).catch(function () {});
+        // exp не переписываем: его могла увеличить угадайка в другой вкладке уже после загрузки профиля
+        P.save(u.uid, { level: level, unlockedRewards: unlocked }).catch(function () {});
         player.level = level;
         player.unlockedRewards = unlocked;
       }
