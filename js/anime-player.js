@@ -254,7 +254,9 @@
         videoId: s.videoId || s.id,
         width: '100%',
         height: '100%',
-        playerVars: { autoplay: autoplay ? 1 : 0, start: Math.floor(startAt || 0), rel: 0, playsinline: 1, modestbranding: 1, origin: location.origin },
+        // rel=0 — похожие ролики только с того же канала, iv_load_policy=3 — без аннотаций, modestbranding устарел, но не мешает;
+        // плеер ничем не перекрыт: метка озвучки и номер серии — в шапке над экраном
+        playerVars: { autoplay: autoplay ? 1 : 0, start: Math.floor(startAt || 0), rel: 0, iv_load_policy: 3, modestbranding: 1, playsinline: 1, fs: 1, enablejsapi: 1, origin: location.origin, widget_referrer: location.href },
         events: {
           onReady: function (e) {
             clearTimeout(state.loadTimer);
@@ -262,7 +264,7 @@
             if (autoplay) { try { e.target.playVideo(); } catch (err) {} }
           },
           onStateChange: function (e) {
-            if (e.data === YT.PlayerState.PLAYING) { clearTimeout(state.loadTimer); stage.classList.remove('is-loading'); hideMessage(); $('apTag').hidden = true; remember(); startSaving(); }
+            if (e.data === YT.PlayerState.PLAYING) { clearTimeout(state.loadTimer); stage.classList.remove('is-loading'); hideMessage(); remember(); startSaving(); }
             if (e.data === YT.PlayerState.ENDED) { saveTime(0); onEnded(); }
           },
           onError: function (e) {
@@ -314,7 +316,7 @@
       if (autoplay) v.play().catch(function () {});
     }
     v.addEventListener('loadedmetadata', begin);
-    v.addEventListener('playing', function () { stage.classList.remove('is-loading'); $('apTag').hidden = true; remember(); startSaving(); });
+    v.addEventListener('playing', function () { stage.classList.remove('is-loading'); remember(); startSaving(); });
     v.addEventListener('ended', function () { saveTime(0); onEnded(); });
     var fail = function () {
       stage.classList.remove('is-loading');
@@ -556,6 +558,7 @@
     tag.className = 'ap-tag' + (ep && ep.trailer ? ' is-trailer' : v && v.lang === 'ru' ? ' is-ru' : '');
     tag.textContent = !ep ? '' : ep.trailer ? 'ТРЕЙЛЕР' : v ? (v.short || v.label) : '';
     if (!tag.textContent) tag.hidden = true;
+    $('apNow').textContent = !ep ? '' : (ep.trailer ? 'Трейлер' : 'Серия ' + pad(ep.n)) + (ep.title && !ep.trailer && !/^(серия|episode|ep\.?)\s*\d+$/i.test(ep.title.trim()) ? ' · ' + ep.title : '');
 
     Array.prototype.forEach.call(list.children, function (li, i) {
       li.classList.toggle('is-active', i === state.ep);

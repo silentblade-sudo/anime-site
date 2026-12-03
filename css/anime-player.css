@@ -13,19 +13,48 @@
 .ap-brand { margin: 0 0 4px; font: 700 13px 'Orbitron', sans-serif; letter-spacing: 0.2em; color: var(--glow); }
 .ap-brand span { color: #fff; }
 
-/* ───────── экран ───────── */
-.ap-main { min-width: 0; display: grid; gap: 14px; }
+/* ───────── общий язык: угольные панели с багровой кромкой ───────── */
+.ap-wrap {
+  --ap-panel: linear-gradient(180deg, #170a0d 0%, #0e0608 100%);
+  --ap-edge: rgba(150, 12, 30, 0.55);
+  --ap-edge-hot: rgba(255, 36, 64, 0.7);
+  --ap-btn: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  --ap-on: linear-gradient(180deg, #e3173a 0%, #9c0f25 100%);
+  --ap-on-glow: 0 0 18px rgba(255, 36, 64, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* ───────── экран: шапка, плеер и панель управления — одна «консоль» ───────── */
+.ap-main { min-width: 0; display: grid; gap: 16px; }
+.ap-console {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ap-edge);
+  border-radius: 16px;
+  background: var(--ap-panel);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 42px rgba(200, 16, 46, 0.1);
+}
+.ap-screen-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--ap-edge);
+  background: linear-gradient(90deg, rgba(200, 16, 46, 0.24), rgba(200, 16, 46, 0.04) 55%, transparent);
+}
+.ap-live { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 10px var(--glow); animation: ap-pulse 2.4s ease-in-out infinite; }
+@keyframes ap-pulse { 50% { opacity: 0.35; } }
+.ap-head-brand { flex: none; font: 700 12px 'Orbitron', sans-serif; letter-spacing: 0.18em; color: var(--glow); }
+.ap-head-brand b { color: #fff; }
+.ap-now { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; color: var(--muted); }
 .ap-screen {
   position: relative;
   width: 100%;
-  max-width: calc((100vh - 120px) * 16 / 9);   /* целиком помещается по высоте окна */
+  max-width: calc((100vh - 170px) * 16 / 9);   /* целиком помещается по высоте окна */
   margin: 0 auto;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid rgba(255, 36, 64, 0.35);
-  border-radius: 14px;
   background: #000;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
 }
 .ap-stage, .ap-stage > *, .ap-stage iframe, .ap-video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .ap-video { background: #000; object-fit: contain; }
@@ -71,9 +100,8 @@
   justify-content: space-between;
   gap: 10px 14px;
   padding: 12px 14px;
-  border: 1px solid var(--line-soft);
-  border-radius: 12px;
-  background: var(--panel);
+  border-top: 1px solid var(--ap-edge);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent 70%);
 }
 .ap-servers, .ap-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ap-server, .ap-btn {
@@ -83,22 +111,23 @@
   gap: 6px;
   min-height: 40px;
   padding: 7px 14px;
-  border: 1px solid rgba(255, 36, 64, 0.4);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  color: #fff;
+  border: 1px solid rgba(255, 36, 64, 0.3);
+  border-radius: 9px;
+  background: var(--ap-btn);
+  color: #f6e9ea;
   font: 600 14px 'Roboto', sans-serif;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 .ap-server small { font-weight: 400; font-size: 11.5px; color: var(--muted); }
-.ap-server:hover, .ap-btn:hover { background: rgba(255, 36, 64, 0.16); }
-.ap-server[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+.ap-server:hover, .ap-btn:hover { border-color: var(--ap-edge-hot); background-color: rgba(255, 36, 64, 0.1); }
+.ap-server:focus-visible, .ap-btn:focus-visible, .ap-voice:focus-visible, .ap-ep-btn:focus-visible, .ap-pick-btn:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+.ap-server[aria-pressed="true"], .ap-btn.is-primary { background: var(--ap-on); border-color: #ff3d57; color: #fff; box-shadow: var(--ap-on-glow); }
 .ap-server[aria-pressed="true"] small { color: #ffd6dc; }
-.ap-btn.is-primary { background: var(--red); border-color: var(--red); }
 .ap-btn:disabled { opacity: 0.4; cursor: default; }
-.ap-auto { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.ap-auto { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.ap-auto:has(input:checked) { color: #f6e9ea; border-color: rgba(255, 36, 64, 0.3); }
 .ap-auto input { width: 18px; height: 18px; accent-color: var(--glow); }
 
 /* ───────── озвучка и сервер ───────── */
@@ -114,9 +143,9 @@
   gap: 2px 8px;
   min-height: 44px;
   padding: 6px 14px 6px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 36, 64, 0.22);
+  border-radius: 10px;
+  background: var(--ap-btn);
   color: #fff;
   font: 600 14px 'Roboto', sans-serif;
   text-align: left;
@@ -124,14 +153,14 @@
   transition: background-color 0.2s, border-color 0.2s;
 }
 .ap-voice small { flex-basis: 100%; padding-left: 2px; font-weight: 400; font-size: 11.5px; color: var(--muted); }
-.ap-voice:hover { background: rgba(255, 36, 64, 0.14); }
-.ap-voice[aria-pressed="true"] { border-color: var(--glow); background: rgba(200, 16, 46, 0.32); box-shadow: 0 0 0 1px var(--glow) inset; }
+.ap-voice:hover { border-color: var(--ap-edge-hot); }
+.ap-voice[aria-pressed="true"] { border-color: #ff3d57; background: linear-gradient(180deg, rgba(227, 23, 58, 0.4), rgba(120, 12, 30, 0.35)); box-shadow: 0 0 16px rgba(255, 36, 64, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
 .ap-voice-tag, .ap-ep-voices i, .ap-tag { font: normal 700 10.5px/1.7 'Orbitron', sans-serif; letter-spacing: 0.06em; }
 .ap-voice-tag { padding: 0 6px; border-radius: 5px; background: rgba(255, 255, 255, 0.12); }
 .ap-voice.is-ru .ap-voice-tag, .ap-ep-voices i.is-ru, .ap-tag.is-ru { background: #1f6fd1; color: #fff; }
 
-/* метка в углу экрана: озвучка или «ТРЕЙЛЕР» */
-.ap-tag { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 2px 9px; border-radius: 6px; background: rgba(0, 0, 0, 0.7); color: #fff; pointer-events: none; }
+/* метка озвучки или «ТРЕЙЛЕР» — в шапке консоли, плеер ею не перекрывается */
+.ap-tag { flex: none; padding: 1px 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); color: #fff; }
 .ap-tag[hidden] { display: none; }
 .ap-tag.is-trailer { background: #c98a12; color: #160b00; }
 .ap-embed { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -144,7 +173,7 @@
 .ap-card .ap-msg-actions { justify-content: flex-start; }
 
 /* ───────── о серии ───────── */
-.ap-info { padding: 16px 18px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--panel); }
+.ap-info { padding: 18px 20px; border: 1px solid var(--ap-edge); border-radius: 14px; background: var(--ap-panel); box-shadow: inset 3px 0 0 var(--glow); }
 .ap-info h1 { margin: 0; font: 700 clamp(20px, 2.4vw, 26px)/1.25 'Orbitron', 'Roboto', sans-serif; color: #fff; }
 .ap-info h2 { margin: 6px 0 0; font-size: 16px; font-weight: 600; color: var(--g-accent-2, #ff8a99); }
 .ap-info .ap-orig { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
@@ -153,7 +182,7 @@
 .ap-source a, .ap-info a { color: var(--glow); }
 
 /* ───────── статус тайтла: полные серии / трейлер / нет видео ───────── */
-.ap-status { display: grid; gap: 6px; margin-top: 12px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-soft); background: rgba(255, 255, 255, 0.03); }
+.ap-status { display: grid; gap: 6px; margin-top: 12px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.07); background: rgba(0, 0, 0, 0.25); }
 .ap-status b { font-size: 14.5px; }
 .ap-status.is-full b { color: #8fe3a8; }
 .ap-status.is-trailer b { color: #ffd98a; }
@@ -174,9 +203,9 @@
   width: 100%;
   min-height: 42px;
   padding: 8px 12px;
-  border: 1px solid rgba(255, 36, 64, 0.4);
+  border: 1px solid rgba(255, 36, 64, 0.3);
   border-radius: 10px;
-  background: rgba(10, 5, 6, 0.9);
+  background: rgba(6, 2, 3, 0.85);
   color: #fff;
   font: 16px 'Roboto', sans-serif;
   box-sizing: border-box;
@@ -184,10 +213,13 @@
 .ap-pick-search input:focus { outline: none; border-color: var(--glow); box-shadow: 0 0 12px rgba(255, 36, 64, 0.35); }
 .ap-pick-hint { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
 .ap-pick-list { list-style: none; margin: 0; padding: 6px; max-height: 360px; overflow-y: auto; overscroll-behavior: contain; }
+.ap-list, .ap-pick-list { scrollbar-width: thin; scrollbar-color: rgba(200, 16, 46, 0.55) transparent; }
+.ap-list::-webkit-scrollbar, .ap-pick-list::-webkit-scrollbar { width: 6px; }
+.ap-list::-webkit-scrollbar-thumb, .ap-pick-list::-webkit-scrollbar-thumb { border-radius: 3px; background: rgba(200, 16, 46, 0.55); }
 .ap-pick-btn { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; padding: 6px; border: 1px solid transparent; border-radius: 10px; background: none; color: inherit; text-align: left; cursor: pointer; }
-.ap-pick-btn:hover { background: rgba(255, 36, 64, 0.1); }
-.ap-pick-item.is-active .ap-pick-btn { border-color: var(--red); background: rgba(200, 16, 46, 0.18); }
-.ap-pick-poster { display: block; width: 44px; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 6px; background: #120709; }
+.ap-pick-btn:hover, .ap-ep-btn:hover { background: rgba(255, 36, 64, 0.07); border-color: rgba(255, 36, 64, 0.18); }
+.ap-pick-item.is-active .ap-pick-btn, .ap-ep.is-active .ap-ep-btn { border-color: rgba(255, 36, 64, 0.5); background: linear-gradient(90deg, rgba(200, 16, 46, 0.3), rgba(200, 16, 46, 0.05)); box-shadow: inset 3px 0 0 var(--glow); }
+.ap-pick-poster { display: block; width: 44px; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 6px; background: #120709; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06); }
 .ap-pick-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ap-pick-text { min-width: 0; }
 .ap-pick-text b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: #fff; }
@@ -207,11 +239,11 @@
 .ap-empty { padding: 16px 10px; text-align: center; font-size: 13.5px; color: var(--muted); }
 
 /* ───────── список серий ───────── */
-.ap-side { border: 1px solid var(--line-soft); border-radius: 12px; background: var(--panel); overflow: hidden; }
-.ap-side-head { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); font: 700 13px 'Orbitron', sans-serif; letter-spacing: 0.12em; color: #fff; }
+.ap-side { border: 1px solid var(--ap-edge); border-radius: 14px; background: var(--ap-panel); overflow: hidden; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); }
+.ap-side-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--ap-edge); background: linear-gradient(90deg, rgba(200, 16, 46, 0.22), transparent 70%); box-shadow: inset 3px 0 0 var(--glow); font: 700 13px 'Orbitron', sans-serif; letter-spacing: 0.14em; color: #fff; }
 .ap-side-head span { font: 500 12.5px 'Roboto', sans-serif; letter-spacing: 0; color: var(--muted); }
 .ap-side-tools { display: inline-flex; align-items: center; gap: 8px; }
-.ap-jump { width: 64px; height: 28px; padding: 2px 8px; border: 1px solid rgba(255, 36, 64, 0.4); border-radius: 7px; background: rgba(10, 5, 6, 0.9); color: #fff; font: 13px 'Roboto', sans-serif; box-sizing: border-box; }
+.ap-jump { width: 64px; height: 28px; padding: 2px 8px; border: 1px solid rgba(255, 36, 64, 0.3); border-radius: 7px; background: rgba(6, 2, 3, 0.85); color: #fff; font: 13px 'Roboto', sans-serif; box-sizing: border-box; }
 .ap-jump[hidden] { display: none; }
 .ap-jump:focus { outline: none; border-color: var(--glow); }
 .ap-list { list-style: none; margin: 0; padding: 6px; max-height: min(420px, calc(100vh - 480px)); min-height: 120px; overflow-y: auto; overscroll-behavior: contain; }
@@ -229,11 +261,11 @@
   text-align: left;
   cursor: pointer;
 }
-.ap-ep-btn:hover { background: rgba(255, 36, 64, 0.1); }
-.ap-ep.is-active .ap-ep-btn { border-color: var(--red); background: rgba(200, 16, 46, 0.18); }
-.ap-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 7px; background: #120709; }
+.ap-ep + .ap-ep { margin-top: 2px; }
+.ap-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 7px; background: #120709; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.ap-ep.is-active .ap-thumb { box-shadow: 0 0 0 1px var(--glow), 0 0 12px rgba(255, 36, 64, 0.35); }
 .ap-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ap-thumb-n { position: absolute; right: 4px; bottom: 4px; padding: 0 6px; border-radius: 4px; background: rgba(0, 0, 0, 0.75); font: 700 11px/1.6 'Orbitron', sans-serif; color: #fff; }
+.ap-thumb-n { position: absolute; right: 4px; bottom: 4px; padding: 0 6px; border-radius: 4px; background: rgba(12, 4, 6, 0.85); font: 700 11px/1.6 'Orbitron', sans-serif; color: #fff; }
 .ap-ep-text b { display: block; font-size: 14px; color: #fff; }
 .ap-ep-text small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--muted); }
 .ap-ep.is-active .ap-ep-text b { color: var(--glow); }
@@ -248,7 +280,12 @@
 }
 @media (max-width: 640px) {
   .ap-wrap { width: calc(100% - 24px); margin: 14px auto 30px; gap: 14px; }
-  .ap-screen { max-width: none; border-radius: 10px; }
+  .ap-screen { max-width: none; }
+  .ap-console, .ap-side, .ap-info { border-radius: 12px; }
+  .ap-screen-head { padding: 8px 10px; gap: 8px; }
+  .ap-head-brand { font-size: 10.5px; letter-spacing: 0.12em; }
+  .ap-now { font-size: 12.5px; }
+  .ap-auto { flex: 1 1 auto; justify-content: center; }
   .ap-bar { padding: 10px; }
   .ap-servers, .ap-nav, .ap-row { width: 100%; }
   .ap-servers, .ap-voices { flex: 1 1 100%; }
@@ -265,7 +302,7 @@
   .ap-nav .ap-btn { flex: 1 1 auto; }
   .ap-ep-btn { grid-template-columns: 96px minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .ap-stage.is-loading::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ap-stage.is-loading::after, .ap-live { animation: none; } }
 
 /* подсказка поверх встроенного стороннего плеера: куда перемотать */
 .ap-note { position: absolute; left: 50%; bottom: 56px; z-index: 2; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px); padding: 8px 8px 8px 14px; border-radius: 10px; background: rgba(8, 3, 5, 0.9); border: 1px solid var(--glow); color: #fff; font-size: 13.5px; transform: translateX(-50%); box-sizing: border-box; }

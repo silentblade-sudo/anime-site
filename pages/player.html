@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="../css/player.css">
   <link rel="stylesheet" href="../css/chat.css">
   <link rel="stylesheet" href="../css/games.css">
-  <link rel="stylesheet" href="../css/anime-player.css?v=fill1">
+  <link rel="stylesheet" href="../css/anime-player.css?v=goth1">
 </head>
 <body>
   <header class="site-header">
@@ -40,9 +40,16 @@
 
   <div class="ap-wrap">
     <main class="ap-main">
+      <div class="ap-console">
+      <!-- шапка экрана: метка озвучки/трейлера и текущая серия — над плеером, не поверх него -->
+      <div class="ap-screen-head">
+        <span class="ap-live" aria-hidden="true"></span>
+        <span class="ap-head-brand">ANIME <b>FAN.TV</b></span>
+        <span class="ap-now" id="apNow"></span>
+        <span class="ap-tag" id="apTag" hidden></span>
+      </div>
       <div class="ap-screen">
         <div class="ap-stage" id="apStage" aria-label="Видеоплеер"></div>
-        <span class="ap-tag" id="apTag" hidden></span>
         <div class="ap-msg" id="apMessage" role="status" hidden></div>
       </div>
 
@@ -62,6 +69,7 @@
           <a class="ap-btn" id="apYoutube" href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
           <button type="button" class="ap-btn" id="apPickBtn">☰ Выбрать аниме</button>
         </div>
+      </div>
       </div>
 
       <section class="ap-info" aria-labelledby="apSeries">
@@ -97,7 +105,7 @@
   </footer>
 
   <script src="../js/watch-platforms.js"></script><!-- легальные площадки для тайтлов без открытых серий -->
-  <script src="../js/anime-player.js?v=fill1" defer></script>
+  <script src="../js/anime-player.js?v=goth1" defer></script>
   <script src="../js/movies-data.js"></script>
   <script src="../js/anime-search.js"></script>
   <script src="../js/site-search.js"></script>
