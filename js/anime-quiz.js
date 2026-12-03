@@ -573,6 +573,18 @@
   }
   function nextRoundSoon(ms) { setTimeout(function () { if (game) nextRound(); }, ms); }
 
+  // start — секунда начала фрагмента (data/openings-quiz.json). Строка, пусто, 0, отрицательное число или выход
+  // за длину ролика не ломают раунд: приводим к числу и держим фрагмент целиком внутри ролика.
+  function fixStart(t) {
+    var dur = Math.floor(Number(t.duration)) || 0;
+    var s = t.start === null || t.start === '' || t.start === undefined ? NaN : Math.floor(Number(t.start));
+    // нет таймкода, мусор или первые секунды (тихое интро) — середина ролика, где в TV-версии обычно припев
+    if (!isFinite(s) || s < 5) s = dur ? Math.round(dur * 0.45) : 40;
+    if (dur && s + FRAGMENT > dur) s = Math.max(0, dur - FRAGMENT - 1);
+    t.start = s;
+    return t;
+  }
+
   // ───────── опенинги: YouTube ─────────
   var ytReady = null;
   function loadYT() {
@@ -627,6 +639,14 @@
     r.vinyl.classList.toggle('is-spinning', playing);
     r.eq.classList.toggle('is-playing', playing);
     if (playing && !r.started) { r.started = true; startClock(r); }
+    // некоторые браузеры и плееры (iOS, медленная сеть, буферизация) игнорируют startSeconds и стартуют с 0 —
+    // до ответа возвращаем фрагмент на его таймкод
+    if (playing && !r.done) {
+      try {
+        var t = game.yt.getCurrentTime();
+        if (t < r.track.start - 2 || t > r.track.start + FRAGMENT + 1) game.yt.seekTo(r.track.start, true);
+      } catch (e) {}
+    }
     if (s === 0 && !r.done) r.play.textContent = '↺ Ещё раз';
   }
   function playFragment(r) {
@@ -648,6 +668,10 @@
       r.fill.style.transform = 'scaleX(' + (r.left / total) + ')';
       if (r.coverNum) { r.coverNum.textContent = String(Math.ceil(r.left)); r.ring.style.setProperty('--p', (r.left / total).toFixed(3)); }
       if (game.mode === 'posters') r.img.style.filter = 'blur(' + Math.round(BLUR_MAX * r.left / total) + 'px)';
+      // фрагмент не дольше FRAGMENT секунд, даже если плеер проигнорировал endSeconds (касание кнопки ▶ самого плеера)
+      else if (game.yt && r.track && game.yt.getCurrentTime) {
+        try { if (game.yt.getCurrentTime() > r.track.start + FRAGMENT + 0.5 && game.yt.getPlayerState() === 1) game.yt.pauseVideo(); } catch (e) {}
+      }
       if (r.left <= 0) answer(r, null, null);
     }, 200);
   }
@@ -870,7 +894,7 @@
     Object.keys(d.genres || {}).forEach(function (k) { genreNames[k] = d.genres[k].name; });
     catalog = (d.anime || []).filter(function (a) { return a.poster && a.title && Array.isArray(a.genres); });
     catalog.forEach(function (a) { byId[a.id] = a; });
-    tracks = (res[1].tracks || []).filter(function (t) { return byId[t.catalogId] && t.youtube; });
+    tracks = (res[1].tracks || []).filter(function (t) { return byId[t.catalogId] && t.youtube; }).map(fixStart);
     renderMenu();
     watchAuth();
   }).catch(function () {

@@ -1,6 +1,6 @@
 {
  "updatedAt": "2026-12-03",
- "note": "Угадайка (pages/quiz.html): опенинги и эндинги с официальных YouTube-каналов правообладателей. Каждый ролик проверен встраиванием (YouTube IFrame API, воспроизведение началось). start — секунда начала 20-секундного фрагмента: по структуре TV-версии (≈ середина ролика — припев), можно поправить вручную.",
+ "note": "Угадайка (pages/quiz.html): опенинги и эндинги с официальных YouTube-каналов правообладателей. Каждый ролик проверен встраиванием (YouTube IFrame API, воспроизведение началось). start — секунда начала 20-секундного фрагмента: начало самого пересматриваемого 20-секундного окна по графику YouTube «Most replayed» (обычно припев), не раньше 10 с и не позже duration − 23 с; duration — длина ролика в секундах. Можно поправить вручную.",
  "tracks": [
   {
    "catalogId": "hell-s-paradise-128893",
@@ -9,7 +9,7 @@
    "song": "W●RK",
    "artist": "millennium parade × Ringo Sheena",
    "youtube": "yRAHUJQjCVU",
-   "start": 43,
+   "start": 50,
    "duration": 90,
    "channel": "MAPPA CHANNEL"
   },
@@ -31,7 +31,7 @@
    "song": "Heart Realize",
    "artist": "Tia",
    "youtube": "inWYbShD54s",
-   "start": 45,
+   "start": 64,
    "duration": 93,
    "channel": "avex pictures"
   },
@@ -42,8 +42,8 @@
    "song": "*~Asterisk~",
    "artist": "ORANGE RANGE",
    "youtube": "wW9TwZdWpjw",
-   "start": 46,
-   "duration": 95,
+   "start": 56,
+   "duration": 96,
    "channel": "vizmedia"
   },
   {
@@ -53,7 +53,7 @@
    "song": "RISE",
    "artist": "MADKID",
    "youtube": "MM5sYPakr7k",
-   "start": 43,
+   "start": 54,
    "duration": 90,
    "channel": "KADOKAWAanime"
   },
@@ -64,7 +64,7 @@
    "song": "Love Dramatic",
    "artist": "Masayuki Suzuki feat. Rikka Ihara",
    "youtube": "6vRxlXHH4H8",
-   "start": 43,
+   "start": 65,
    "duration": 90,
    "channel": "アニプレックス チャンネル"
   },
@@ -75,7 +75,7 @@
    "song": "DADDY! DADDY! DO!",
    "artist": "Masayuki Suzuki feat. Airi Suzuki",
    "youtube": "4NEbSnuL6GA",
-   "start": 43,
+   "start": 55,
    "duration": 90,
    "channel": "アニプレックス チャンネル"
   },
@@ -108,7 +108,7 @@
    "song": "Good Morning World!",
    "artist": "BURNOUT SYNDROMES",
    "youtube": "tF4faMbs5oQ",
-   "start": 43,
+   "start": 51,
    "duration": 90,
    "channel": "TOHO animation チャンネル"
   },
@@ -119,7 +119,7 @@
    "song": "Rakuen",
    "artist": "Fujifabric",
    "youtube": "34wlhlQpidc",
-   "start": 43,
+   "start": 55,
    "duration": 90,
    "channel": "TOHO animation チャンネル"
   },
@@ -130,7 +130,7 @@
    "song": "Aozora no Rhapsody",
    "artist": "fhána",
    "youtube": "Ku5fgOHy1JY",
-   "start": 50,
+   "start": 65,
    "duration": 105,
    "channel": "Crunchyroll"
   },
@@ -141,7 +141,7 @@
    "song": "Hana ni Natte",
    "artist": "Ryokuoushoku Shakai",
    "youtube": "z9JZB08qy44",
-   "start": 43,
+   "start": 51,
    "duration": 90,
    "channel": "TOHO animation チャンネル"
   },
@@ -152,7 +152,7 @@
    "song": "HIGHEST",
    "artist": "OxT",
    "youtube": "xT7EkRCGO8I",
-   "start": 43,
+   "start": 60,
    "duration": 90,
    "channel": "KADOKAWAanime"
   },
@@ -185,7 +185,7 @@
    "song": "Tank!",
    "artist": "SEATBELTS",
    "youtube": "vyyrv7qNAfY",
-   "start": 56,
+   "start": 65,
    "duration": 116,
    "channel": "Netflix Anime"
   },
@@ -207,7 +207,7 @@
    "song": "Sansan Days",
    "artist": "Spira Spica",
    "youtube": "oG4eu4HMtbo",
-   "start": 43,
+   "start": 52,
    "duration": 90,
    "channel": "アニプレックス チャンネル"
   },
@@ -240,7 +240,7 @@
    "song": "99",
    "artist": "MOB CHOIR feat. sajou no hana",
    "youtube": "pUdaXUUDUew",
-   "start": 44,
+   "start": 55,
    "duration": 92,
    "channel": "Warner Bros. Japan Anime"
   },
@@ -251,7 +251,7 @@
    "song": "99.9",
    "artist": "MOB CHOIR feat. sajou no hana",
    "youtube": "Q7vz84o_2_c",
-   "start": 54,
+   "start": 49,
    "duration": 112,
    "channel": "Warner Bros. Japan Anime"
   },
@@ -273,7 +273,7 @@
    "song": "THE DAY",
    "artist": "Porno Graffitti",
    "youtube": "BGBQkvPAzSY",
-   "start": 47,
+   "start": 56,
    "duration": 97,
    "channel": "TOHO animation チャンネル"
   },
@@ -284,7 +284,7 @@
    "song": "Peace Sign",
    "artist": "Kenshi Yonezu",
    "youtube": "iQGAPewPH1s",
-   "start": 44,
+   "start": 54,
    "duration": 92,
    "channel": "TOHO animation チャンネル"
   },
@@ -295,7 +295,7 @@
    "song": "ODD FUTURE",
    "artist": "UVERworld",
    "youtube": "FNgZ72EV9ls",
-   "start": 46,
+   "start": 59,
    "duration": 95,
    "channel": "TOHO animation チャンネル"
   },
@@ -317,7 +317,7 @@
    "song": "No.1",
    "artist": "DISH//",
    "youtube": "jlwOlzVK5kY",
-   "start": 46,
+   "start": 55,
    "duration": 96,
    "channel": "TOHO animation チャンネル"
   },
@@ -328,7 +328,7 @@
    "song": "Closer",
    "artist": "Joe Inoue",
    "youtube": "BTLFZ2DCjn0",
-   "start": 48,
+   "start": 54,
    "duration": 100,
    "channel": "Crunchyroll"
   },
@@ -339,7 +339,7 @@
    "song": "JoJo ~Sono Chi no Sadame~",
    "artist": "Hiroaki \"TOMMY\" Tominaga",
    "youtube": "BW4H15rK6iI",
-   "start": 44,
+   "start": 59,
    "duration": 92,
    "channel": "Warner Bros. Japan Anime"
   },
@@ -350,7 +350,7 @@
    "song": "STAND PROUD",
    "artist": "Jin Hashimoto",
    "youtube": "dfFfMRC3E1g",
-   "start": 44,
+   "start": 48,
    "duration": 92,
    "channel": "Warner Bros. Japan Anime"
   },
@@ -372,7 +372,7 @@
    "song": "Seishun wa Zankoku ja Nai",
    "artist": "",
    "youtube": "4GNTfA-seHY",
-   "start": 43,
+   "start": 50,
    "duration": 89,
    "channel": "Crunchyroll"
   },
@@ -383,7 +383,7 @@
    "song": "Papermoon",
    "artist": "Tommy heavenly6",
    "youtube": "-eYK3YP524A",
-   "start": 43,
+   "start": 37,
    "duration": 89,
    "channel": "Crunchyroll"
   },
@@ -417,7 +417,7 @@
    "artist": "People In The Box",
    "youtube": "kSkSvK6Zx_I",
    "start": 44,
-   "duration": 92,
+   "duration": 93,
    "channel": "Crunchyroll"
   },
   {
@@ -438,7 +438,7 @@
    "song": "Yūsha",
    "artist": "YOASOBI",
    "youtube": "QoGM9hCxr4k",
-   "start": 45,
+   "start": 59,
    "duration": 93,
    "channel": "TOHO animation チャンネル"
   },
@@ -449,7 +449,7 @@
    "song": "Yasashisa no Riyū",
    "artist": "ChouCho",
    "youtube": "RpqqaNJuopc",
-   "start": 43,
+   "start": 55,
    "duration": 90,
    "channel": "KADOKAWAanime"
   },
@@ -460,7 +460,7 @@
    "song": "KICK BACK",
    "artist": "Kenshi Yonezu",
    "youtube": "dFlDRhvM4L0",
-   "start": 43,
+   "start": 61,
    "duration": 90,
    "channel": "MAPPA CHANNEL"
   },
@@ -471,7 +471,7 @@
    "song": "JUSTadICE",
    "artist": "Seiko Oomori",
    "youtube": "fFd1VkGc-SI",
-   "start": 43,
+   "start": 52,
    "duration": 90,
    "channel": "Crunchyroll"
   },
@@ -482,7 +482,7 @@
    "song": "Skyreach",
    "artist": "Sora Amamiya",
    "youtube": "_zjESTJnO2w",
-   "start": 44,
+   "start": 36,
    "duration": 91,
    "channel": "TOHO animation チャンネル"
   },
@@ -504,7 +504,7 @@
    "song": "staple stable",
    "artist": "Chiwa Saitō",
    "youtube": "YgzFgtmx4jA",
-   "start": 43,
+   "start": 58,
    "duration": 90,
    "channel": "アニプレックス チャンネル"
   },
@@ -515,7 +515,7 @@
    "song": "Chaos ga Kiwamaru",
    "artist": "UNISON SQUARE GARDEN",
    "youtube": "5Iv3Fi8eb7w",
-   "start": 48,
+   "start": 60,
    "duration": 100,
    "channel": "Crunchyroll"
   },
@@ -526,7 +526,7 @@
    "song": "Kibō no Uta",
    "artist": "ultra tower",
    "youtube": "lblD_eFlJ38",
-   "start": 44,
+   "start": 55,
    "duration": 92,
    "channel": "Warner Bros. Japan Anime"
   },
@@ -548,7 +548,7 @@
    "song": "Inside Identity",
    "artist": "Black Raison d'être",
    "youtube": "3JrYHtWSgaI",
-   "start": 48,
+   "start": 67,
    "duration": 100,
    "channel": "Crunchyroll"
   },
@@ -581,7 +581,7 @@
    "song": "Realize",
    "artist": "Konomi Suzuki",
    "youtube": "V7ZEEymq0DQ",
-   "start": 43,
+   "start": 53,
    "duration": 90,
    "channel": "KADOKAWAanime"
   },
@@ -592,7 +592,7 @@
    "song": "Long shot",
    "artist": "Mayu Maeshima",
    "youtube": "uQfd61IZjMM",
-   "start": 43,
+   "start": 54,
    "duration": 89,
    "channel": "KADOKAWAanime"
   },
@@ -603,7 +603,7 @@
    "song": "ReawakeR",
    "artist": "LiSA feat. Felix of Stray Kids",
    "youtube": "sgnYEfM7U2U",
-   "start": 43,
+   "start": 53,
    "duration": 90,
    "channel": "アニプレックス チャンネル"
   },
@@ -614,7 +614,7 @@
    "song": "LEveL",
    "artist": "SawanoHiroyuki[nZk]:TOMORROW X TOGETHER",
    "youtube": "9KBl_UurkEc",
-   "start": 43,
+   "start": 31,
    "duration": 90,
    "channel": "アニプレックス チャンネル"
   },
@@ -625,7 +625,7 @@
    "song": "SOUVENIR",
    "artist": "BUMP OF CHICKEN",
    "youtube": "YOIJOJsUkUg",
-   "start": 43,
+   "start": 56,
    "duration": 90,
    "channel": "TOHO animation チャンネル"
   },
@@ -636,7 +636,7 @@
    "song": "ZERO!!",
    "artist": "Minami Kuribayashi",
    "youtube": "oe9gQt-x_BE",
-   "start": 43,
+   "start": 48,
    "duration": 90,
    "channel": "Crunchyroll"
   },
@@ -647,7 +647,7 @@
    "song": "Touch off",
    "artist": "UVERworld",
    "youtube": "iIH38n1o6Kg",
-   "start": 43,
+   "start": 59,
    "duration": 90,
    "channel": "アニプレックス チャンネル"
   },
@@ -658,7 +658,7 @@
    "song": "Munō",
    "artist": "österreich",
    "youtube": "qM8wxM_mcRw",
-   "start": 43,
+   "start": 52,
    "duration": 90,
    "channel": "Crunchyroll"
   }
