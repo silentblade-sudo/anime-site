@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Содержание — Anime Fan Club</title>
+    <!-- description, canonical и OG ниже — общие; скрипт страницы подставляет их под конкретный тайтл (setSeo) -->
+    <meta name="description" content="Карточка аниме или фильма на Anime Fan Club: описание, постер, жанры, студия, год выхода и ссылки на легальный просмотр.">
+    <meta property="og:site_name" content="Anime Fan Club">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Аниме и фильмы — Anime Fan Club">
+    <meta property="og:description" content="Карточка аниме или фильма на Anime Fan Club: описание, постер, жанры, студия, год выхода и ссылки на легальный просмотр.">
+    <meta property="og:image" content="https://anime-world-3a951.web.app/img/og/og-catalog.jpg?v=2">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Аниме и фильмы — Anime Fan Club">
+    <meta name="twitter:description" content="Карточка аниме или фильма на Anime Fan Club: описание, постер, жанры, студия, год выхода и ссылки на легальный просмотр.">
+    <meta name="twitter:image" content="https://anime-world-3a951.web.app/img/og/og-catalog.jpg?v=2">
     <link rel="icon" href="../img/logo-32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="../img/logo-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="../img/logo-180.png">
@@ -569,8 +581,38 @@
             favBtn.hidden = false;
         }
 
+        // SEO под конкретный тайтл: canonical (?anime=<id> / ?id=<id>, как в sitemap.xml), description, OG и Twitter
+        const SITE = "https://anime-world-3a951.web.app/";
+        function setMeta(attr, key, value) {
+            let m = document.head.querySelector(`meta[${attr}="${key}"]`);
+            if (!m) { m = document.createElement("meta"); m.setAttribute(attr, key); document.head.appendChild(m); }
+            m.setAttribute("content", value);
+        }
+        function setSeo(query, title, text, poster) {
+            const url = SITE + "pages/content.html?" + query;
+            let link = document.head.querySelector('link[rel="canonical"]');
+            if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); }
+            link.href = url;
+            let desc = String(text || "").replace(/\s+/g, " ").trim();
+            if (desc.length > 160) desc = desc.slice(0, 157).replace(/\s+\S*$/, "") + "…";
+            if (!desc) desc = `${title} — описание, постер и где посмотреть легально на Anime Fan Club.`;
+            setMeta("name", "description", desc);
+            setMeta("property", "og:title", document.title);
+            setMeta("property", "og:description", desc);
+            setMeta("property", "og:url", url);
+            setMeta("name", "twitter:title", document.title);
+            setMeta("name", "twitter:description", desc);
+            if (poster) {
+                const img = new URL(posterSrc(poster), location.href).href;
+                setMeta("property", "og:image", img);
+                setMeta("name", "twitter:image", img);
+                setMeta("name", "twitter:card", "summary");
+            }
+        }
+
         function renderNotFound(text) {
             document.title = "Не найдено — Anime Fan Club";
+            setMeta("name", "robots", "noindex"); // пустая карточка не должна попадать в поиск
             document.getElementById("movieTitle").textContent = "Тайтл не найден";
             document.getElementById("movieMeta").textContent = text;
             document.getElementById("infoBox").hidden = true;
@@ -599,6 +641,7 @@
             ]);
             setAltTitles(movie.title, [movie.titleEn, movie.titleOrig]);
             renderDescription(toParagraphs(movie.description));
+            setSeo("id=" + encodeURIComponent(movie.id || movieId), movie.title, toParagraphs(movie.description).join(" "), movie.poster);
             renderPoster(posterSrc(movie.poster), movie.poster ? `Постер: ${movie.title}` : "");
             setupWatch(movie.title, movie.titleEn, movie.titleOrig, movie.year);
             // Избранное фильмов — отдельный список (js/movie-favorites.js)
@@ -652,6 +695,7 @@
             setAltTitles(a.title, [a.titleEnglish, a.titleOriginal]);
 
             renderDescription(splitSynopsis(a.synopsis || a.synopsisEn));
+            setSeo("anime=" + encodeURIComponent(a.id || animeId), a.title, splitSynopsis(a.synopsis || a.synopsisEn).join(" "), a.poster);
 
             // Источник данных: описание в базе бывает сокращённым — даём ссылку на полную карточку
             const source = document.getElementById("movieSource");
