@@ -88,6 +88,8 @@
     avatar_monochrome_dreamer: { type: 'avatar', cat: 'hunter', file: 'monochrome-dreamer.webp', name: 'Монохромный мечтатель', rarity: 'rare', desc: 'Задумчивый взгляд в чёрно-белом мире.' },
     avatar_tattooed_wanderer: { type: 'avatar', cat: 'hunter', file: 'tattooed-wanderer.webp', name: 'Татуированный странник', rarity: 'epic', desc: 'Длинные волосы, татуировки и спокойная усмешка.' },
     avatar_tactical_ghost: { type: 'avatar', cat: 'hunter', file: 'tactical-ghost.webp', name: 'Тактический призрак', rarity: 'rare', desc: 'Шлем, очки и маска — лицо скрыто, взгляд нет.' },
+    avatar_black_cat_keeper: { type: 'avatar', cat: 'heroine', file: 'black-cat-keeper.webp', name: 'Хозяйка чёрного кота', rarity: 'epic', desc: 'Серебряные волосы, алый взгляд и верный чёрный котик.' },
+    avatar_twilight_dreamer: { type: 'avatar', cat: 'heroine', file: 'twilight-dreamer.webp', name: 'Сумеречная мечтательница', rarity: 'rare', desc: 'Каштановые пряди, лепестки и тихий сумеречный взгляд.' },
     // личная аватарка владельца сайта: видна и доступна только аккаунту с этим UID (exclusive),
     // арт показывается целиком (fit: contain), без обрезки цепей и роз
     avatar_exclusive_crimson_moon: { type: 'avatar', cat: 'heroine', file: 'exclusive-crimson-moon.webp', fit: 'contain', exclusive: 'rZMCKbIfA3NZX7Nj1YiXCB4aib22', name: 'Алая луна', rarity: 'legendary', desc: 'Личная аватарка владельца Anime Fan Club.' },
@@ -118,7 +120,7 @@
 
   // Награды за уровень (открываются сами); на 1-м — стартовые рамка и аватарки (без званий!)
   var LEVEL_REWARDS = [
-    { level: 1, rewards: ['frame_common', 'avatar_awakened_hunter', 'avatar_night_blade', 'avatar_scarlet_valkyrie', 'avatar_night_kitsune', 'avatar_initial', 'avatar_pin_white_reaper', 'avatar_pin_noir_gothic', 'avatar_pin_crimson_smile', 'avatar_crimson_horn', 'avatar_violet_phantom', 'avatar_quiet_melody', 'avatar_monochrome_dreamer', 'avatar_tattooed_wanderer', 'avatar_tactical_ghost'] },
+    { level: 1, rewards: ['frame_common', 'avatar_awakened_hunter', 'avatar_night_blade', 'avatar_scarlet_valkyrie', 'avatar_night_kitsune', 'avatar_initial', 'avatar_pin_white_reaper', 'avatar_pin_noir_gothic', 'avatar_pin_crimson_smile', 'avatar_crimson_horn', 'avatar_violet_phantom', 'avatar_quiet_melody', 'avatar_monochrome_dreamer', 'avatar_tattooed_wanderer', 'avatar_tactical_ghost', 'avatar_black_cat_keeper', 'avatar_twilight_dreamer'] },
     { level: 5, rewards: ['title_rank_d'] },
     { level: 10, rewards: ['title_rank_c', 'artifact_dragon_heart', 'avatar_dragon_heart'] },
     { level: 15, rewards: ['title_rank_b', 'avatar_pin_raven_queen'] },
